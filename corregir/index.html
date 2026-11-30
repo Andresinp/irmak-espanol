@@ -48,7 +48,7 @@ h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--warm)
 </style></head>
 <body><div class="wrap">
 <header><div class="k">Irmak · Español B1–B2</div><h1>Corrige el texto</h1>
-<p>Cada texto tiene 6 errores de subjuntivo. Toca las frases que creas que están mal. Antes de comprobar, escribe en papel la frase correcta y la regla, como en el examen.</p>
+<p>Cada texto tiene 6 errores de subjuntivo; el texto 4 es más difícil. Toca las frases que creas que están mal. Antes de comprobar, escribe en papel la frase correcta y la regla, como en el examen.</p>
 <a class="back" href="../">← Volver</a></header>
 <nav id="tabs"></nav>
 <main id="main"></main>
@@ -115,11 +115,32 @@ const TEXTS = [
   ],
   traps: [["Creo que compramos demasiado", "<i>Creo que</i> afirmativo → indicativo."],
           ["Si tengo dudas, espero a enero", "Condición real: <i>si</i> + presente de indicativo."]]
+},
+{
+  tab: "Texto 4 · más difícil",
+  title: "Enero en el gimnasio: ¿por qué lo dejamos en febrero?",
+  kind: "Reportaje con testimonios · personas ficticias · ojo: a veces el error es que <b>sobra</b> el subjuntivo",
+  paras: [
+    "Cada enero pasa lo mismo. / Cuando {{empiece|empezó|0}} enero el año pasado, los gimnasios de Madrid se llenaron de gente con zapatillas nuevas y muchas ganas. / Es cierto que la mayoría {{abandone|abandona|1}} antes de marzo, pero los expertos dicen que la culpa no es solo nuestra.",
+    "**Marta Gil, entrenadora:** «No es que la gente no {{tiene|tenga|2}} tiempo; es que se pone objetivos imposibles. / Me gustaría que mis clientes {{vengan|vinieran|3}} dos veces por semana todo el año, no seis veces en enero. / A no ser que {{sabes|sepas|4}} exactamente para qué vas, lo dejarás. / Cuando llegue febrero, verás quién sigue.»",
+    "**Clara, 29 años:** «La app que {{use|uso|5}} desde septiembre me manda un aviso si falto dos días. / Aunque a veces me cuesta, funciona. / Ojalá este año llegue a junio.»"
+  ],
+  errors: [
+    ["<i>Cuando</i> + algo que ya pasó → indicativo. El subjuntivo solo va con <i>cuando</i> + futuro (<i>cuando llegue febrero</i>).", "<i>When January <b>started</b> last year</i>: aquí sobra el subjuntivo."],
+    ["<i>Es cierto que</i> afirma un hecho → indicativo. Solo negado (<i>no es cierto que</i>) pide subjuntivo.", "<i>It's true that most people <b>give up</b></i>: aquí sobra el subjuntivo."],
+    ["<i>No es que…</i> rechaza una explicación → subjuntivo; la explicación buena va en indicativo (<i>es que se pone</i>).", "<i>It's not that people <b>don't have</b> time</i>."],
+    ["<i>Me gustaría que</i>: el condicional manda imp. subj., aunque el deseo sea para el futuro.", "<i>I'd like my clients <b>to come</b></i>."],
+    ["<i>A no ser que</i> (= salvo que) → siempre subjuntivo. <i>Saber</i> es irregular: <i>sepa, sepas</i>.", "<i>Unless you <b>know</b></i>: en inglés presente normal."],
+    ["Relativo con algo concreto que ya tienes (la app de tu móvil) → indicativo. Subjuntivo solo si aún no lo tienes: <i>busco una app que me avise</i>.", "<i>The app I <b>use</b></i>: aquí sobra el subjuntivo."]
+  ],
+  traps: [["Cuando llegue febrero, verás quién sigue", "<i>Cuando</i> + futuro → pres. subj. Correcto."],
+          ["Aunque a veces me cuesta", "<i>Aunque</i> + hecho real → indicativo."],
+          ["Ojalá este año llegue a junio", "Deseo posible: <i>ojalá</i> + pres. subj. (con imp. subj. sonaría casi imposible)."]]
 }];
 
 let cur = 0;
 const nav = document.getElementById('tabs'), main = document.getElementById('main');
-TEXTS.forEach((t, i) => { const b = document.createElement('button'); b.textContent = 'Texto ' + (i + 1); b.onclick = () => show(i); nav.appendChild(b); });
+TEXTS.forEach((t, i) => { const b = document.createElement('button'); b.textContent = t.tab || 'Texto ' + (i + 1); b.onclick = () => show(i); nav.appendChild(b); });
 
 function plain(s){ return s.replace(/\{\{([^|]+)\|[^|]+\|\d+\}\}/g, '$1').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
 
