@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Irmak · Corrige el texto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF8F2;--card:#FFFFFF;--ink:#1D2733;--soft:#667080;--line:#E6E0D4;--acc:#0F6E6E;--accbg:#E3F1EF;
+  --warm:#C0533A;--warmbg:#FBE9E3;--cream:#F5EFE4;--pick:#FFF1C9;--pickline:#E0B43A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#13181F;--card:#1B222B;--ink:#E8EAED;--soft:#9AA3AF;
+  --line:#2C3540;--acc:#4FC1B5;--accbg:#173431;--warm:#F08A6E;--warmbg:#3A2219;--cream:#222A33;--pick:#3D3417;--pickline:#C9A23B}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#13181F;--card:#1B222B;--ink:#E8EAED;--soft:#9AA3AF;--line:#2C3540;--acc:#4FC1B5;--accbg:#173431;
+  --warm:#F08A6E;--warmbg:#3A2219;--cream:#222A33;--pick:#3D3417;--pickline:#C9A23B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.55}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 80px}
+header .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+header h1{font-size:28px;line-height:1.15;margin:4px 0 6px}
+header p{color:var(--soft);margin:0 0 14px;font-size:15px}
+a.back{color:var(--acc);font-weight:600;text-decoration:none;font-size:14px}
+nav{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
+nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;cursor:pointer}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
+h2{font-size:21px;margin:0 0 2px;line-height:1.25}
+h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--warm);margin:0 0 8px}
+.muted{color:var(--soft);font-size:14px}
+.article p{margin:12px 0 0;font-size:17px;line-height:1.8}
+.s{cursor:pointer;border-radius:4px;padding:1px 0}
+.s:hover{background:var(--cream)}
+.s.picked{background:var(--pick);box-shadow:0 2px 0 var(--pickline)}
+.s.hit{background:var(--accbg);box-shadow:0 2px 0 var(--acc)}
+.s.miss{background:var(--warmbg);box-shadow:0 2px 0 var(--warm)}
+.s.false{text-decoration:underline wavy var(--soft)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.btn{border:0;background:var(--acc);color:#fff;font:inherit;font-weight:600;padding:10px 18px;border-radius:10px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--soft);border:1px solid var(--line)}
+.count{font-weight:600;margin:0 0 10px}
+.row{border-top:1px solid var(--line);padding:12px 0}
+.row:first-of-type{border-top:0}
+.wr{text-decoration:line-through;color:var(--warm)}
+.ok{color:var(--acc);font-weight:600}
+.why{margin:4px 0 0;font-size:15px}
+.en{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;margin-left:6px;vertical-align:1px}
+.tag.y{background:var(--accbg);color:var(--acc)}.tag.n{background:var(--warmbg);color:var(--warm)}
+.hidden{display:none}
+@media (max-width:520px){header h1{font-size:23px}.article p{font-size:16px}}
+</style></head>
+<body><div class="wrap">
+<header><div class="k">Irmak · Español B1–B2</div><h1>Corrige el texto</h1>
+<p>Cada texto tiene 6 errores de subjuntivo. Toca las frases que creas que están mal. Antes de comprobar, escribe en papel la frase correcta y la regla, como en el examen.</p>
+<a class="back" href="../">← Volver</a></header>
+<nav id="tabs"></nav>
+<main id="main"></main>
+</div>
+<script>
+// {{wrong|right|n}}: n = index in errors. Sentences split by " / ".
+const TEXTS = [
+{
+  title: "Madrid enciende las luces de Navidad",
+  kind: "Noticia adaptada · datos ficticios",
+  paras: [
+    "Madrid encendió ayer sus luces de Navidad con un concierto en la Puerta del Sol. / Este año el Ayuntamiento quiere que los visitantes {{disfrutan|disfruten|0}} del centro sin coches los fines de semana.",
+    "Los comerciantes están contentos, y muchos esperan que este año {{venderán|vendan|1}} más que en 2025. / Es verdad que cada diciembre hay más turistas en la ciudad. / Cuando {{llegará|llegue|2}} el puente de la Constitución, las calles estarán llenas.",
+    "No todo el mundo está entusiasmado. / Pilar, una vecina de Malasaña, no cree que las luces {{son|sean|3}} tan bonitas como antes. / «Si yo {{sería|fuera|4}} alcaldesa, pondría menos luces y más bancos para sentarse», dice.",
+    "El año pasado el alcalde pidió a las tiendas que {{apaguen|apagaran|5}} los escaparates a medianoche para ahorrar energía, y la medida se repetirá este año."
+  ],
+  errors: [
+    ["<i>Querer que</i> + otra persona = influencia → pres. subj.", "<i>The council wants visitors <b>to enjoy</b></i>: el infinitivo inglés no se traduce con indicativo."],
+    ["<i>Esperar que</i> (deseo) → subjuntivo, nunca futuro.", "<i>They hope they <b>will sell</b> more</i>: el <i>will</i> inglés es la trampa."],
+    ["<i>Cuando</i> + futuro → pres. subj.; la consecuencia va en futuro (<i>estarán</i>).", "<i>When the long weekend <b>comes</b></i>: en inglés presente, en español pres. subj."],
+    ["Opinión negada (<i>no cree que</i>) → subjuntivo.", "<i>She doesn't think they <b>are</b></i>: en inglés el verbo no cambia."],
+    ["Hipótesis: <i>si</i> + imp. subj. → condicional (<i>pondría</i>). Nunca condicional después de <i>si</i>.", "<i>If I <b>were</b> mayor, I <b>would</b> put…</i>"],
+    ["Correlación: el primer verbo manda. <i>Pidió</i> (pasado) → imp. subj.", "<i>He asked the shops <b>to switch off</b></i>."]
+  ],
+  traps: [["Es verdad que cada diciembre hay más turistas", "<i>Es verdad que</i> afirma un hecho → indicativo."],
+          ["la medida se repetirá este año", "Futuro normal: no hay <i>si</i> ni <i>cuando</i>."]]
+},
+{
+  title: "Cenar sin móvil: la nueva moda en los restaurantes",
+  kind: "Reportaje con testimonios · personas ficticias",
+  paras: [
+    "Cada vez más restaurantes de Madrid y Londres piden a los clientes que {{dejan|dejen|0}} el móvil en una caja al entrar. / El dueño de uno de ellos, en el barrio de Salamanca, explica que lo hace para que la gente {{habla|hable|1}} más y mire menos la pantalla.",
+    "**Lucía, 28 años:** «La primera noche me sentí como si {{estoy|estuviera|2}} desnuda. / Aunque al principio me costó, ahora no quiero volver a cenar con el móvil en la mesa.»",
+    "**Tom, 31 años:** «Me molesta que la gente {{hace|haga|3}} fotos de cada plato antes de probarlo. / Ojalá mi novia {{apagaría|apagara|4}} el móvil también en casa.»",
+    "Los expertos creen que la moda va a durar. / Muchos jóvenes buscan ahora un sitio donde {{pueden|puedan|5}} hablar tranquilos sin notificaciones."
+  ],
+  errors: [
+    ["<i>Pedir que</i> + otra persona → pres. subj. (<i>piden</i> está en presente).", "<i>They ask customers <b>to leave</b> their phones</i>."],
+    ["<i>Para que</i> (finalidad con otro sujeto) → siempre subjuntivo.", "<i>So that people <b>talk</b> more</i>: en inglés indicativo."],
+    ["<i>Como si</i> → siempre imp. subj., aunque hable del presente.", "<i>I felt <b>as if I were</b> naked</i>."],
+    ["Emoción o reacción (<i>me molesta que</i>) → subjuntivo.", "<i>It annoys me that people <b>take</b> photos</i>."],
+    ["Deseo difícil: <i>ojalá</i> + imp. subj. Nunca condicional.", "<i>I wish she <b>would</b> switch off</i>: el <i>would</i> inglés no se traduce con condicional."],
+    ["Lugar que no se conoce todavía (lo buscan) → subjuntivo.", "<i>A place where they <b>can</b> talk</i>: no es un sitio concreto."]
+  ],
+  traps: [["Aunque al principio me costó", "<i>Aunque</i> + hecho real y pasado → indicativo."],
+          ["Los expertos creen que la moda va a durar", "<i>Creer que</i> en afirmativo → indicativo."]]
+},
+{
+  title: "¿Black Friday o Black Month?",
+  kind: "Columna de opinión",
+  paras: [
+    "Es normal que las tiendas {{quieren|quieran|0}} vender más antes de Navidad. / Pero no me parece lógico que el Black Friday {{dura|dure|1}} ya un mes entero.",
+    "Creo que compramos demasiado. / Dudo que mucha gente {{necesita|necesite|2}} otra freidora de aire, y sin embargo se venden miles cada noviembre. / Si las rebajas {{serían|fueran|3}} solo un día, compraríamos con más cabeza.",
+    "Yo tengo un truco: antes de que {{empiezan|empiecen|4}} las ofertas, hago una lista y no salgo de ella. / Lo aprendí de mi madre, que siempre me decía que no {{compre|comprara|5}} nada que no necesitara.",
+    "Si tengo dudas, espero a enero. / Casi siempre está más barato."
+  ],
+  errors: [
+    ["Valoración (<i>es normal que</i>) → subjuntivo.", "<i>It's normal that shops <b>want</b></i>."],
+    ["Valoración negada (<i>no me parece lógico que</i>) → subjuntivo.", "<i>It doesn't seem logical that it <b>lasts</b></i>."],
+    ["Duda (<i>dudo que</i>) → subjuntivo.", "<i>I doubt many people <b>need</b></i>."],
+    ["Hipótesis: <i>si</i> + imp. subj. → condicional (<i>compraríamos</i>).", "<i>If sales <b>were</b> just one day, we <b>would</b> buy…</i>"],
+    ["<i>Antes de que</i> → siempre subjuntivo.", "<i>Before the offers <b>start</b></i>."],
+    ["<i>Decir que</i> como orden/consejo → subjuntivo; <i>decía</i> está en pasado → imp. subj. (como <i>necesitara</i>).", "<i>She told me <b>not to buy</b> anything</i>."]
+  ],
+  traps: [["Creo que compramos demasiado", "<i>Creo que</i> afirmativo → indicativo."],
+          ["Si tengo dudas, espero a enero", "Condición real: <i>si</i> + presente de indicativo."]]
+}];
+
+let cur = 0;
+const nav = document.getElementById('tabs'), main = document.getElementById('main');
+TEXTS.forEach((t, i) => { const b = document.createElement('button'); b.textContent = 'Texto ' + (i + 1); b.onclick = () => show(i); nav.appendChild(b); });
+
+function plain(s){ return s.replace(/\{\{([^|]+)\|[^|]+\|\d+\}\}/g, '$1').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+
+function show(i){
+  cur = i;
+  [...nav.children].forEach((b, j) => b.classList.toggle('on', j === i));
+  const t = TEXTS[i];
+  let html = `<div class="card article"><h2>${t.title}</h2><div class="muted">${t.kind}</div>`;
+  t.paras.forEach(p => {
+    html += '<p>' + p.split(' / ').map(s => {
+      const m = s.match(/\{\{[^|]+\|[^|]+\|(\d+)\}\}/);
+      return `<span class="s" data-e="${m ? m[1] : ''}">${plain(s)}</span>`;
+    }).join(' ') + '</p>';
+  });
+  html += `<div class="btns"><button class="btn" id="check">Comprobar</button><button class="btn ghost" id="reset">Empezar de nuevo</button></div></div>
+  <div id="sol" class="hidden"></div>`;
+  main.innerHTML = html;
+  main.querySelectorAll('.s').forEach(s => s.onclick = () => { if (!main.dataset.done) s.classList.toggle('picked'); });
+  document.getElementById('check').onclick = check;
+  document.getElementById('reset').onclick = () => { delete main.dataset.done; show(cur); };
+  delete main.dataset.done;
+}
+
+function check(){
+  main.dataset.done = 1;
+  const t = TEXTS[cur]; let hits = 0, falses = 0; const found = [];
+  main.querySelectorAll('.s').forEach(s => {
+    const err = s.dataset.e !== '', picked = s.classList.contains('picked');
+    s.classList.remove('picked');
+    if (err) { s.classList.add(picked ? 'hit' : 'miss'); if (picked) { hits++; found[+s.dataset.e] = true; } }
+    else if (picked) { s.classList.add('false'); falses++; }
+  });
+  let sents = [];
+  t.paras.forEach(p => p.split(' / ').forEach(s => { const m = s.match(/\{\{([^|]+)\|([^|]+)\|(\d+)\}\}/); if (m) sents[+m[3]] = s; }));
+  let html = `<div class="card"><h3>Soluciones</h3><p class="count">Has encontrado ${hits} de 6${falses ? ` · ${falses} frase${falses > 1 ? 's' : ''} correcta${falses > 1 ? 's' : ''} marcada${falses > 1 ? 's' : ''} como error` : ''}.</p>`;
+  t.errors.forEach(([why, en], k) => {
+    const s = sents[k].replace(/\*\*(.+?)\*\*/g, '$1')
+      .replace(/\{\{([^|]+)\|([^|]+)\|\d+\}\}/, '<span class="wr">$1</span> <span class="ok">$2</span>');
+    html += `<div class="row"><div>${k + 1}. ${s}<span class="tag ${found[k] ? 'y' : 'n'}">${found[k] ? 'encontrado' : 'no lo viste'}</span></div>
+      <p class="why">${why}</p><p class="en">🇬🇧 ${en}</p></div>`;
+  });
+  html += `</div><div class="card"><h3>Parecen errores, pero están bien</h3>` +
+    t.traps.map(([s, w]) => `<div class="row"><div><i>${s}</i></div><p class="why">${w}</p></div>`).join('') + '</div>';
+  const sol = document.getElementById('sol'); sol.innerHTML = html; sol.classList.remove('hidden');
+  sol.scrollIntoView({behavior: 'smooth'});
+}
+show(0);
+</script>
+</body></html>
