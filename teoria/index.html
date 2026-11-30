@@ -1,0 +1,681 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Irmak · Teoría del examen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Same fonts as ../index.html. Pastel colour per part of the article:
+   intro = blue, problema = rose, soluciones = mint, conclusión = lavender, gramática = butter, conectores = peach */
+:root{
+  --board:#e3e8ed; --dots:#c9d1d9; --surface:#ffffff; --ink:#17212b; --muted:#55636f; --line:#d3dbe2;
+  --in:#2b5a9e; --in-s:#dce8fa;
+  --pr:#a43a2d; --pr-s:#fbe0db;
+  --so:#22744a; --so-s:#d8efe1;
+  --co:#5a44a6; --co-s:#e7e0f9;
+  --gr:#835c00; --gr-s:#fbf0cb;
+  --cn:#a0501a; --cn-s:#fde3cf;
+  --display:"Poppins","Avenir Next",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+}
+/* Always light: brighter for studying, whatever the device setting. */
+:root{color-scheme:light}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;margin:0}
+body{background:var(--board);color:var(--ink);font-family:var(--body);-webkit-text-size-adjust:100%;overscroll-behavior:none}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+
+/* ---------- bars ---------- */
+.top{position:fixed;left:0;right:0;top:0;z-index:20;padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 8px;
+  display:flex;gap:10px;align-items:center;background:color-mix(in srgb,var(--board) 96%,transparent);
+  border-bottom:1px solid var(--line)}
+.top a.back{color:var(--muted);text-decoration:none;font-size:.9rem;white-space:nowrap}
+.top .ttl{font-family:var(--display);font-weight:800;font-size:1.1rem;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{font:inherit;font-size:.95rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap;min-height:40px}
+.btn.main{background:var(--ink);color:var(--surface);border-color:var(--ink);font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible{outline:2px solid var(--in);outline-offset:2px}
+.nav{position:fixed;left:0;bottom:0;z-index:20;right:0;padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 8px);
+  display:flex;gap:8px;align-items:center;background:color-mix(in srgb,var(--board) 96%,transparent);
+  border-top:1px solid var(--line)}
+.nav .go{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.nav .go::-webkit-scrollbar{display:none}
+.nav .go button{font:inherit;font-size:.9rem;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap;color:var(--ink);background:var(--surface);min-height:40px}
+.nav .go button[data-k="in"]{background:var(--in-s)} .nav .go button[data-k="pr"]{background:var(--pr-s)}
+.nav .go button[data-k="so"]{background:var(--so-s)} .nav .go button[data-k="co"]{background:var(--co-s)}
+.nav .go button[data-k="cn"]{background:var(--cn-s)} .nav .go button[data-k="gr"]{background:var(--gr-s)}
+.nav .go button[data-k="w"]{background:var(--ink);color:var(--surface);font-weight:700}
+.zoom{display:flex;gap:4px}
+.zoom .btn{width:40px;padding:0;font-size:1.2rem;font-weight:700}
+@media (max-width:520px){.top .ttl{visibility:hidden}}
+
+/* ---------- board ---------- */
+#view{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab;
+  background-color:var(--board);background-image:radial-gradient(var(--dots) 1.4px,transparent 1.6px);background-size:28px 28px}
+#view.grabbing{cursor:grabbing}
+#board{position:absolute;left:0;top:0;transform-origin:0 0;display:grid;padding:80px;
+  grid-template-columns:740px 1040px 740px;gap:90px 110px;align-items:start;font-size:21px;line-height:1.5}
+#board.moving{will-change:transform}
+.col{display:grid;gap:40px;align-content:start}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px 28px;display:grid;gap:14px;align-content:start;
+  box-shadow:0 1px 0 rgba(0,0,0,.03),0 8px 24px -14px rgba(20,33,43,.25);cursor:zoom-in}
+.card > h3{font-size:32px;font-weight:800;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.card > h3 small{font:400 18px/1.3 var(--body);color:var(--muted)}
+.kick{font:800 15px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sec{display:grid;gap:4px}
+.sec .kick{margin-bottom:2px}
+.sec h2{font-size:52px;font-weight:800;letter-spacing:-.02em}
+.in .sec .kick,.in h2{color:var(--in)} .pr .sec .kick,.pr h2{color:var(--pr)}
+.so .sec .kick,.so h2{color:var(--so)} .co .sec .kick,.co h2{color:var(--co)}
+.in{border-top:8px solid var(--in)} .pr{border-top:8px solid var(--pr)} .so{border-top:8px solid var(--so)} .co{border-top:8px solid var(--co)}
+.gr{background:var(--gr-s);border-color:transparent}
+.cn{background:var(--cn-s);border-color:transparent}
+
+/* plain tappable list */
+.ls{display:grid;gap:2px}
+.ls .ph{position:relative;padding:6px 10px 6px 30px;border-radius:10px;font-weight:700;font-size:23px;line-height:1.35;cursor:pointer}
+.ls .ph::before{content:"";position:absolute;left:10px;top:.72em;width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.55}
+.in .ls .ph{color:var(--in)} .pr .ls .ph{color:var(--pr)} .so .ls .ph{color:var(--so)} .co .ls .ph{color:var(--co)}
+.ph:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+.ph.flash{background:color-mix(in srgb,var(--so) 22%,transparent)}
+.ls .ph i{font-style:normal;font-weight:400;color:var(--muted);font-size:18px}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--surface);border-radius:999px;padding:5px 14px;font-size:19px;cursor:pointer;border:1px solid var(--line)}
+.gr .chip,.cn .chip{border-color:transparent}
+.chip b{font-weight:700}
+.chip i{font-style:normal;color:var(--muted);font-size:16px;margin-left:4px}
+.cn .chip b{color:var(--cn)}
+.stem{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.end{color:var(--gr);font-weight:800}
+.formula{font-family:var(--display);font-size:26px;font-weight:800;line-height:1.3}
+.formula .p{color:var(--in)} .formula .f{color:var(--gr)}
+.note{font-size:18px;color:var(--muted)}
+
+/* ---------- writing page (centre) ---------- */
+#k-write{cursor:auto;padding:34px 40px;gap:16px;border:2px solid var(--ink);box-shadow:0 20px 60px -30px rgba(20,33,43,.5)}
+#k-write h2{font-size:48px;font-weight:800}
+.parts{display:flex;flex-wrap:wrap;gap:8px}
+.parts span{border-radius:999px;padding:4px 14px;font-size:18px;font-weight:700}
+.parts .pa{background:var(--in-s);color:var(--in)} .parts .pb{background:var(--pr-s);color:var(--pr)}
+.parts .pc{background:var(--so-s);color:var(--so)} .parts .pd{background:var(--co-s);color:var(--co)}
+#draft{width:100%;min-height:460px;font:22px/1.75 var(--body);color:var(--ink);border:0;border-radius:12px;padding:20px 24px;resize:none;overflow:hidden;
+  background:repeating-linear-gradient(to bottom,transparent 0 calc(1.75em - 1px),var(--line) calc(1.75em - 1px) 1.75em) var(--board);
+  background-attachment:local;background-position:0 20px}
+#draft:focus-visible{outline:3px solid var(--in);outline-offset:2px}
+.wbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.wc{font-variant-numeric:tabular-nums;font-weight:700;padding:6px 14px;border-radius:999px;font-size:19px;background:var(--board)}
+.wc.ok{background:var(--so-s);color:var(--so)} .wc.over{background:var(--pr-s);color:var(--pr)}
+.paras{font-size:18px;color:var(--muted)}
+#k-write .btn{font-size:18px}
+
+/* ---------- info band (top) ---------- */
+#info{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:40px;align-items:start}
+.band-h{grid-column:1/-1;display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
+.band-h h2{font-size:64px;font-weight:800;letter-spacing:-.02em}
+.band-h p{font-size:24px;color:var(--muted)}
+.mr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mr > div{border-radius:14px;padding:12px 14px;background:var(--board);display:grid;gap:4px;font-size:18px}
+.mr .t{font:800 14px/1 var(--display);letter-spacing:.12em;text-transform:uppercase}
+.mr .no p{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
+.mr .yes .t{color:var(--pr)} .mr .yes p{font-weight:700}
+.big{font-family:var(--display);font-size:28px;font-weight:800;line-height:1.2}
+.big em{font-style:normal;color:var(--pr)}
+.bars{display:grid;gap:8px}
+.b{display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:center;font-size:18px}
+.b .track{position:relative;height:26px}
+.b .fill{height:100%;border-radius:0 6px 6px 0;background:var(--pr);min-width:4px}
+.b.other .fill{background:var(--muted);opacity:.45}
+.b.car .fill{background:repeating-linear-gradient(135deg,var(--pr) 0 6px,color-mix(in srgb,var(--pr) 55%,var(--surface)) 6px 12px)}
+.b .v{position:absolute;top:50%;transform:translateY(-50%);font-weight:700;font-variant-numeric:tabular-nums;padding-left:8px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--muted)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.chain{display:grid;gap:0}
+.chain .s{font-weight:700;font-size:20px;padding:6px 0}
+.chain .s.hot{color:var(--pr);font-family:var(--display);font-size:26px;font-weight:800}
+.chain .ar{color:var(--pr);font:800 22px/1 var(--display);padding-left:4px}
+.life{display:grid;gap:12px}
+.life > div{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;font-size:19px}
+.life .dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 20px/1 var(--display);color:#fff}
+.life > div:nth-child(odd) .dot{background:#2a9d8f} .life > div:nth-child(even) .dot{background:#e8924a}
+.tbx{overflow:hidden;border-radius:14px}
+.all{border-collapse:collapse;width:100%;font-size:18px;line-height:1.35}
+.all th,.all td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.all thead th{font:800 15px/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.all thead th span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;margin-right:6px;letter-spacing:0}
+.all thead th:nth-child(2) span,.all thead th:nth-child(4) span{background:#2a9d8f}
+.all thead th:nth-child(3) span,.all thead th:nth-child(5) span{background:#e8924a}
+.all tbody th{font-family:var(--display);font-size:20px;white-space:nowrap}
+.all tr:last-child td,.all tr:last-child th{border-bottom:0}
+.all td.max{background:var(--pr-s);font-weight:700}
+.all td.max::after{content:" ●";color:var(--pr)}
+
+/* who can do what */
+.who{display:grid;gap:14px}
+.who .lvl{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:6px}
+.who .lvl b{font-family:var(--display);font-size:22px}
+.who .lvl span{font-size:15px;color:var(--muted);white-space:nowrap}
+.meter{display:inline-flex;gap:3px;vertical-align:middle;margin-right:6px}
+.meter i{width:12px;height:12px;border-radius:3px;background:var(--line)}
+.meter i.on{background:var(--so)}
+.who .chip{background:var(--so-s);border-color:transparent;color:var(--so);font-weight:700}
+
+/* model */
+.para{padding:10px 14px;border-radius:12px;border-left:6px solid;font-size:19px;line-height:1.6}
+.para.p1{border-color:var(--in);background:var(--in-s)} .para.p2{border-color:var(--pr);background:var(--pr-s)}
+.para.p3{border-color:var(--so);background:var(--so-s)} .para.p4{border-color:var(--co);background:var(--co-s)}
+.mt{font-family:var(--display);font-size:28px;font-weight:800}
+.st{font-weight:700}
+.c{color:var(--cn);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.vf{color:var(--gr);font-weight:700}
+.vc{color:var(--so);font-weight:700}
+.mkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--muted)}
+.mold .ph{padding:6px 10px;border-radius:10px;font-size:19px;cursor:pointer}
+.mold .ph u{text-decoration:none;color:var(--muted)}
+.mold h4{font:800 14px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;margin-top:6px}
+.checks{display:grid;gap:4px}
+.checks li{position:relative;padding-left:32px;font-size:19px}
+.checks li::before{content:"☐";position:absolute;left:0;top:-3px;font-size:23px;color:var(--co)}
+
+/* toast + help */
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 70px);transform:translate(-50%,-10px);z-index:40;background:var(--ink);color:var(--surface);
+  padding:8px 16px;border-radius:999px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.help{position:fixed;z-index:25;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 76px);transform:translateX(-50%);background:var(--surface);border:1px solid var(--line);
+  border-radius:16px;padding:12px 16px;display:flex;gap:12px;align-items:center;font-size:.95rem;box-shadow:0 10px 30px -16px rgba(0,0,0,.4);width:min(600px,calc(100vw - 32px))}
+.help p{flex:1;line-height:1.4}
+.two{position:fixed;inset:0;z-index:15;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:color-mix(in srgb,var(--ink) 38%,transparent)}
+.two.on{opacity:1}
+.two p{background:var(--surface);color:var(--ink);border-radius:18px;padding:16px 22px;font:700 1.15rem/1.3 var(--body);display:flex;gap:12px;align-items:center;
+  box-shadow:0 12px 40px -16px rgba(0,0,0,.5);max-width:calc(100vw - 32px)}
+.two p span{font-size:1.8rem}
+@media (prefers-reduced-motion: reduce){.toast,.two{transition:none}}
+
+.dict{position:relative;flex:0 1 330px;min-width:0}
+.dict input{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:999px;padding:9px 16px 9px 40px;min-height:40px;outline:none;-webkit-appearance:none;appearance:none}
+.dict input:focus{border-color:var(--in)}
+.dict .dico{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;pointer-events:none;color:var(--muted)}
+.dres{position:absolute;right:0;top:calc(100% + 8px);width:min(400px,calc(100vw - 32px));background:var(--surface);
+  border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 36px rgba(29,36,51,.18);overflow:hidden;z-index:30}
+.dres .dh{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font-size:13px;color:var(--muted);
+  letter-spacing:.06em;text-transform:uppercase;font-weight:700;border-bottom:1px solid var(--line)}
+.dres .dl{max-height:min(50vh,420px);overflow-y:auto}
+.dres button.dr{display:flex;width:100%;gap:10px;align-items:baseline;text-align:left;border:0;background:none;font:inherit;
+  padding:10px 14px;cursor:pointer;color:var(--ink);border-bottom:1px solid var(--line)}
+.dres button.dr:hover,.dres button.dr:focus-visible{background:var(--board);outline:none}
+.dres .es{font-weight:700;font-size:18px}
+.dres .es small{font-weight:400;color:var(--muted);font-size:15px;margin-right:4px}
+.dres .en{color:var(--muted);font-size:15px;margin-left:auto;text-align:right}
+.dres .none{padding:12px 14px;color:var(--muted);font-size:15px}
+.dres a.wr.wr2{font-weight:400;font-size:13.5px;padding:7px 14px;color:var(--muted);border-top:1px solid var(--line)}
+.dres a.wr{display:block;padding:11px 14px;background:var(--board);color:var(--in);font-weight:700;font-size:15px;text-decoration:none}
+@media (max-width:520px){.top .ttl{display:none}.dict{flex:1}}
+@media (max-width:760px){.dres{position:fixed;left:16px;right:16px;width:auto;top:calc(env(safe-area-inset-top,0px) + 64px)}}
+
+/* theory cards */
+.tc{gap:16px}
+.tc > h3 .n{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;color:#fff;font-size:28px;flex:none}
+.tc.in > h3 .n{background:var(--in)} .tc.so > h3 .n{background:var(--so)} .tc.co > h3 .n{background:var(--co)}
+.tc > h3{font-size:34px;align-items:center}
+.rw{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:start}
+.lab{font:800 14px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;padding:6px 0 0;color:var(--muted)}
+.rw.no .lab{color:var(--pr)}
+.how{font-size:21px;line-height:1.55}
+.how i{color:var(--muted)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.steps span{background:var(--gr-s);border-radius:10px;padding:4px 12px;font-size:19px;font-weight:700}
+.why{font-size:20px;color:var(--ink)}
+.nos{display:grid;gap:8px}
+.nos div{background:var(--pr-s);border-radius:12px;padding:8px 12px;font-size:19px;line-height:1.4}
+.nos s{color:var(--pr);text-decoration-thickness:2px}
+.nos .ok{color:var(--so);font-weight:700}
+.nos .ok::before{content:"✓ ";}
+.nos small{display:block;color:var(--muted);font-size:16px}
+.exs{display:grid;gap:2px}
+.exs .ph{position:relative;padding:6px 10px 6px 30px;border-radius:10px;font-size:20px;line-height:1.4;cursor:pointer}
+.exs .ph::before{content:"";position:absolute;left:10px;top:.75em;width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.5}
+.tc.in .exs .ph{color:var(--in)} .tc.so .exs .ph{color:var(--so)} .tc.co .exs .ph{color:var(--co)}
+.xtra{font-size:18px;color:var(--muted);border-left:4px solid var(--gr);padding-left:12px}
+.src{font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.idea{display:flex;flex-wrap:wrap;gap:14px}
+.idea span{font:800 30px/1.2 var(--display);padding:10px 22px;border-radius:16px;background:var(--surface)}
+.idea span b{color:var(--so)}
+.clues{border-collapse:collapse;width:100%;font-size:20px}
+.clues td{padding:8px 10px;border-bottom:1px solid color-mix(in srgb,var(--gr) 25%,transparent)}
+.clues td.t{width:220px;font-weight:700;color:var(--gr)}
+.clues tr:last-child td{border-bottom:0}
+.meth{display:grid;gap:8px;counter-reset:m}
+.meth li{position:relative;padding-left:44px;font-size:20px}
+.meth li::before{counter-increment:m;content:counter(m);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--gr);color:#fff;display:grid;place-items:center;font:800 17px/1 var(--display)}
+.top a.btn{text-decoration:none}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="back" href="../">← Irmak</a>
+  <span class="ttl">Teoría del examen · 9 temas</span>
+  <div class="dict" id="dict"><span class="dico">📖</span><input id="dq" type="search" placeholder="Diccionario · English ⇄ español" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Diccionario inglés español">
+  <div class="dres" id="dres" hidden><div class="dh"><span>Toca una palabra: va a tu texto</span></div><div class="dl" id="dl"></div><a class="wr" id="dwr" target="_blank" rel="noopener">WordReference</a><a class="wr wr2" id="dwr2" target="_blank" rel="noopener"></a></div></div>
+  <a class="btn" href="../examen/">Practicar →</a>
+  <button class="btn main" data-go="k-write" type="button">✍︎ Mis notas</button>
+</div>
+<div id="view" aria-label="Mapa: dos dedos para moverte y hacer zoom">
+<div id="board">
+  <div id="info">
+    <div class="band-h"><h2>Las formas del verbo</h2>
+      <div class="idea"><span><b>-ando / -iendo</b> = en curso</span><span><b>-ado / -ido</b> = terminado</span><span><b>-ar / -er / -ir</b> = todavía no</span></div></div>
+    <div class="card tc so" id="t2">
+  <h3><span class="n">2</span>Gerundio = acción en curso</h3>
+  <div class="rw"><div class="lab">Cómo</div><div class="how"><b>estar</b> + gerundio → ahora mismo<br><b>llevar</b> + tiempo + gerundio → desde hace… hasta hoy<br><b>seguir</b> + gerundio → todavía</div></div>
+  <div class="rw"><div class="lab">Por qué</div><div class="why">El gerundio mira la acción <b>por dentro, mientras pasa</b>: no se ve ni el principio ni el final.</div></div>
+  <div class="rw no"><div class="lab">✗ No</div><div class="nos"><div><s>Corriendo</s> es sano → <span class='ok'>Correr es sano</span><small>el -ing inglés como nombre = infinitivo</small></div><div><s>Sigo no entendiendo</s> → <span class='ok'>Sigo sin entender</span><small>«todavía no» = seguir sin + inf.</small></div><div><s>Llevo trabajar</s> aquí tres años → <span class='ok'>Llevo trabajando</span><small>llevar + gerundio</small></div></div></div>
+  <div class="rw"><div class="lab">Ejemplos</div><ul class="exs"><li class='ph' data-ins='Estoy cocinando, te llamo luego.
+'>Estoy cocinando, te llamo luego.</li><li class='ph' data-ins='Llevo dos años viviendo en Londres.
+'>Llevo dos años viviendo en Londres.</li><li class='ph' data-ins='Sigue lloviendo en Madrid.
+'>Sigue lloviendo en Madrid.</li></ul></div>
+  <div class="src">📚 Students' Basic Grammar 24E p. 100, 39C–D pp. 188–190; Aula Plus 3 U2</div>
+</div><div class="card tc so" id="t3">
+  <h3><span class="n">3</span>Participio = acción terminada</h3>
+  <div class="rw"><div class="lab">Cómo</div><div class="how"><b>tener</b> + participio → lo tengo hecho<br><b>llevar</b> + cantidad + participio → llevo leídas 50 páginas<br><b>estar</b> + participio → está cerrado</div></div>
+  <div class="rw"><div class="lab">Por qué</div><div class="why">El participio mira el <b>resultado</b>: la acción ya terminó. Funciona como un adjetivo, por eso <b>concuerda</b> con la cosa.</div></div>
+  <div class="rw no"><div class="lab">✗ No</div><div class="nos"><div>Tengo <s>hecho</s> las maletas → <span class='ok'>hechas</span><small>concuerda con «las maletas»</small></div><div>La tienda está <s>cerrado</s> → <span class='ok'>cerrada</span><small>concuerda con «la tienda»</small></div></div></div>
+  <div class="rw"><div class="lab">Ejemplos</div><ul class="exs"><li class='ph' data-ins='Ya tengo hechas las maletas.
+'>Ya tengo hechas las maletas.</li><li class='ph' data-ins='Llevo vendidas veinte entradas.
+'>Llevo vendidas veinte entradas.</li><li class='ph' data-ins='La cocina ya está recogida.
+'>La cocina ya está recogida.</li></ul></div>
+  <div class='xtra'>Con <b>haber</b> no cambia nunca: he hecho las maletas.</div><div class="src">📚 Students' Basic Grammar 24G p. 102</div>
+</div><div class="card tc so" id="t4">
+  <h3><span class="n">4</span>Infinitivo = todavía no</h3>
+  <div class="rw"><div class="lab">Cómo</div><div class="how"><b>ir a</b> → plan · <b>tener que</b> → obligación · <b>estar a punto de</b> → ya casi<br><b>empezar a / ponerse a</b> → inicio · <b>volver a</b> → otra vez · <b>acabar de</b> → hace un momento</div></div>
+  <div class="rw"><div class="lab">Por qué</div><div class="why">El infinitivo es la acción <b>vista desde fuera</b>, sin hacer. El verbo de delante dice en qué punto estamos.</div></div>
+  <div class="rw no"><div class="lab">✗ No</div><div class="nos"><div><s>Empecé correr</s> / <s>Empecé corriendo</s> → <span class='ok'>Empecé a correr</span><small>«started running»: ni -ing ni sin a</small></div><div>Estoy <s>a punto abrir</s> → <span class='ok'>a punto de abrir</span><small>la preposición es obligatoria</small></div></div></div>
+  <div class="rw"><div class="lab">Ejemplos</div><ul class="exs"><li class='ph' data-ins='Voy a apuntarme al gimnasio.
+'>Voy a apuntarme al gimnasio.</li><li class='ph' data-ins='Estoy a punto de salir.
+'>Estoy a punto de salir.</li><li class='ph' data-ins='He vuelto a comer pan.
+'>He vuelto a comer pan.</li><li class='ph' data-ins='Acabo de llegar a casa.
+'>Acabo de llegar a casa.</li></ul></div>
+  <div class="src">📚 Students' Basic Grammar 39A–B pp. 185–187; Aula Plus 3 U2</div>
+</div><div class="card tc so" id="t5">
+  <h3><span class="n">5</span>Dejar +</h3>
+  <div class="rw"><div class="lab">Cómo</div><div class="how"><b>dejar de</b> + infinitivo → parar <i>(stop)</i><br><b>dejar</b> + infinitivo → permitir <i>(let)</i><br><b>dejar</b> + participio → dejar algo hecho <i>(leave ready)</i><br><b>dejar</b> + nombre → abandonar <i>(leave)</i></div></div>
+  <div class="rw"><div class="lab">Por qué</div><div class="why">El mismo verbo con las tres formas: <b>de</b> + infinitivo corta algo, el infinitivo solo da permiso, el participio deja un resultado.</div></div>
+  <div class="rw no"><div class="lab">✗ No</div><div class="nos"><div>He <s>dejado fumar</s> → <span class='ok'>dejado de fumar</span><small>stop = dejar de</small></div><div>Mi jefe no me deja <s>de salir</s> → <span class='ok'>no me deja salir</span><small>let = dejar, sin de</small></div><div><s>Dejé de mi trabajo</s> → <span class='ok'>Dejé mi trabajo</span><small>con un nombre, sin de</small></div></div></div>
+  <div class="rw"><div class="lab">Ejemplos</div><ul class="exs"><li class='ph' data-ins='Dejé de comer azúcar en enero.
+'>Dejé de comer azúcar en enero.</li><li class='ph' data-ins='Mis padres no me dejaban salir.
+'>Mis padres no me dejaban salir.</li><li class='ph' data-ins='Dejo preparada la comida por la noche.
+'>Dejo preparada la comida por la noche.</li><li class='ph' data-ins='Dejó su trabajo en el bufete.
+'>Dejó su trabajo en el bufete.</li></ul></div>
+  <div class="src">📚 Aula Plus 3 U2, «Dejar y dejar de»</div>
+</div>
+  </div>
+  <div class="col"><div class="card tc in" id="t1">
+  <h3><span class="n">1</span>Discurso referido</h3>
+  <div class="rw"><div class="lab">Cómo</div><div class="how"><b>dijo / contó / preguntó que</b> + el tiempo da <b>un paso atrás</b>:<div class='steps'><span>presente → imperfecto</span><span>perfecto / indefinido → pluscuamperfecto</span><span>futuro → condicional</span><span>va a → iba a</span></div>Preguntas: <b>si</b> (sí / no) · <b>qué, dónde, cuándo</b>. Peticiones: <b>pidió que</b> + imp. subj.</div></div>
+  <div class="rw"><div class="lab">Por qué</div><div class="why">Cuentas las palabras desde otro momento. Si lo que dijo ya no es válido, el tiempo retrocede. Si todavía es verdad, puedes dejar el presente.</div></div>
+  <div class="rw no"><div class="lab">✗ No</div><div class="nos"><div>Me dijo que <s>vendrá</s> el lunes (y no vino) → <span class='ok'>vendría</span><small>futuro → condicional</small></div><div>Me preguntó <s>quería</s> un café → <span class='ok'>si quería</span><small>pregunta de sí / no → si</small></div></div></div>
+  <div class="rw"><div class="lab">Ejemplos</div><ul class="exs"><li class='ph' data-ins='«Estoy cansada.» → Me dijo que estaba cansada.
+'>«Estoy cansada.» → Me dijo que estaba cansada.</li><li class='ph' data-ins='«¿Has comido?» → Me preguntó si había comido.
+'>«¿Has comido?» → Me preguntó si había comido.</li><li class='ph' data-ins='«Iré mañana.» → Dijo que iría al día siguiente.
+'>«Iré mañana.» → Dijo que iría al día siguiente.</li><li class='ph' data-ins='«Llámame.» → Me pidió que la llamara.
+'>«Llámame.» → Me pidió que la llamara.</li></ul></div>
+  <div class="src">📚 Aula Plus 4, «Discurso referido», pp. 190–192</div>
+</div><div class="card tc in" id="t6">
+  <h3><span class="n">6</span>Cuando: hábito o una vez</h3>
+  <div class="rw"><div class="lab">Cómo</div><div class="how"><b>cuando</b> + imperfecto → <b>hábito</b> (siempre, todos los…)<br><b>cuando</b> + indefinido → <b>una vez</b> (un día, en 2020)<br><b>cuando</b> + pres. subj. → futuro (la otra mitad en futuro)</div></div>
+  <div class="rw"><div class="lab">Por qué</div><div class="why">El imperfecto describe la costumbre o el fondo. El indefinido cuenta un hecho con principio y final.</div></div>
+  <div class="rw no"><div class="lab">✗ No</div><div class="nos"><div>Cuando era niña, <s>fui</s> a la playa todos los veranos → <span class='ok'>iba</span><small>hábito → imperfecto</small></div><div>Cuando <s>empezaba</s> a trabajar, en 2011… → <span class='ok'>empecé</span><small>una vez → indefinido</small></div><div>Cuando <s>llegaré</s> a Madrid… → <span class='ok'>llegue</span><small>futuro → pres. subj.</small></div></div></div>
+  <div class="rw"><div class="lab">Ejemplos</div><ul class="exs"><li class='ph' data-ins='Cuando vivía en Estambul, iba a Bebek los domingos.
+'>Cuando vivía en Estambul, iba a Bebek los domingos.</li><li class='ph' data-ins='Cuando llegué a Londres, no conocía a nadie.
+'>Cuando llegué a Londres, no conocía a nadie.</li><li class='ph' data-ins='Cuando termine el máster, me mudaré a Madrid.
+'>Cuando termine el máster, me mudaré a Madrid.</li></ul></div>
+  <div class='xtra'>Trampa del inglés: <i>when I was a kid I <b>went</b></i> sirve para hábitos; el indefinido, no.</div><div class="src">📚 Students' Basic Grammar pp. 126–132 y 42E p. 235</div>
+</div></div>
+  <div class="col">
+    <div class="card gr" id="k-how">
+      <h3>Cómo corregir en el examen <small>9 errores, uno de cada tema</small></h3>
+      <ol class="meth"><li>Lee el texto entero una vez, sin corregir.</li><li>Busca las pistas de la tabla: cada una te lleva a un tema.</li>
+        <li>Copia la frase, corrígela y explica la regla. Si el error viene del inglés, dilo.</li><li>Ojo: a veces el error es que <b>sobra</b> el subjuntivo o la preposición.</li></ol>
+      <table class="clues"><tr><td class='t'>Tema 1 · Discurso referido</td><td>dijo · contó · preguntó</td></tr><tr><td class='t'>Tema 2 · Gerundio</td><td>estar / llevar / seguir + -ando, -iendo</td></tr><tr><td class='t'>Tema 3 · Participio</td><td>tener / llevar / estar + -ado, -ido</td></tr><tr><td class='t'>Tema 4 · Infinitivo</td><td>a / de + infinitivo (empezar, volver, a punto)</td></tr><tr><td class='t'>Tema 5 · Dejar +</td><td>dejar</td></tr><tr><td class='t'>Tema 6 · Cuando</td><td>cuando + pasado</td></tr><tr><td class='t'>Tema 7 · Expectativa y deseo</td><td>espero · quiero · ojalá + que</td></tr><tr><td class='t'>Tema 8 · Pasado irreal</td><td>si / ojalá + pasado</td></tr><tr><td class='t'>Tema 9 · Cambio del subjuntivo</td><td>pidió · quería · gustaría + que</td></tr></table>
+    </div>
+    <div class="card" id="k-write">
+      <h2>✍︎ Mis notas</h2>
+      <p class="note">Toca un ejemplo de cualquier tarjeta y aparece aquí. Escribe tus propios ejemplos debajo.</p>
+      <textarea id="draft" placeholder="Mis ejemplos…" spellcheck="true" lang="es"></textarea>
+      <div class="wbar"><span class="wc" id="wc"></span><span class="paras" id="paras"></span>
+        <button class="btn" id="undoBtn" type="button" disabled>↶ Deshacer</button><button class="btn" id="copyBtn" type="button">Copiar</button></div>
+    </div>
+  </div>
+  <div class="col"><div class="card tc co" id="t7">
+  <h3><span class="n">7</span>Expectativa y deseo</h3>
+  <div class="rw"><div class="lab">Cómo</div><div class="how"><b>espero que · quiero que · me gustaría que · ojalá</b> + subjuntivo<br>1.º verbo en presente → pres. subj. · en pasado o condicional → imp. subj.<br><b>(no) esperaba que</b> + imp. subj.</div></div>
+  <div class="rw"><div class="lab">Por qué</div><div class="why">Lo que deseas o esperas <b>todavía no es real</b>, y el subjuntivo es el modo de lo no real. Si el sujeto es el mismo, infinitivo: <i>espero aprobar</i>.</div></div>
+  <div class="rw no"><div class="lab">✗ No</div><div class="nos"><div>Espero que <s>aprobaré</s> → <span class='ok'>apruebe</span><small>«I hope I will»: el will es la trampa</small></div><div>Espero que <s>apruebo</s> (yo) → <span class='ok'>Espero aprobar</span><small>mismo sujeto → infinitivo</small></div><div>No esperaba que <s>hacía</s> tanto frío → <span class='ok'>hiciera</span><small>pasado → imp. subj.</small></div></div></div>
+  <div class="rw"><div class="lab">Ejemplos</div><ul class="exs"><li class='ph' data-ins='Espero que te guste.
+'>Espero que te guste.</li><li class='ph' data-ins='Ojalá haga sol el sábado.
+'>Ojalá haga sol el sábado.</li><li class='ph' data-ins='No esperaba que fuera tan caro.
+'>No esperaba que fuera tan caro.</li><li class='ph' data-ins='Me gustaría que vinieras.
+'>Me gustaría que vinieras.</li></ul></div>
+  <div class="src">📚 Students' Basic Grammar 33B p. 158; Aula Plus 4</div>
+</div><div class="card tc co" id="t8">
+  <h3><span class="n">8</span>Pasado irreal</h3>
+  <div class="rw"><div class="lab">Cómo</div><div class="how"><b>si</b> + hubiera + participio → <b>habría</b> + participio<br><b>ojalá</b> + hubiera + participio<br>Mezcla: si hubiera… → <b>ahora</b> + condicional</div></div>
+  <div class="rw"><div class="lab">Por qué</div><div class="why">Hablas de un pasado que <b>no pasó</b> y ya no se puede cambiar: por eso los dos verbos van en tiempos compuestos.</div></div>
+  <div class="rw no"><div class="lab">✗ No</div><div class="nos"><div>Si <s>habría sabido</s>… → <span class='ok'>Si hubiera sabido</span><small>nunca habría después de si</small></div><div>Ojalá <s>habría venido</s> → <span class='ok'>hubiera venido</span><small>ojalá + hubiera</small></div></div></div>
+  <div class="rw"><div class="lab">Ejemplos</div><ul class="exs"><li class='ph' data-ins='Si hubiera estudiado más, habría aprobado.
+'>Si hubiera estudiado más, habría aprobado.</li><li class='ph' data-ins='Ojalá me lo hubieras dicho antes.
+'>Ojalá me lo hubieras dicho antes.</li><li class='ph' data-ins='Si me hubiera quedado en Estambul, ahora no hablaría español.
+'>Si me hubiera quedado en Estambul, ahora no hablaría español.</li></ul></div>
+  <div class='xtra'>Trampa del inglés: <i>if I had known, I <b>would</b> have…</i>: el <i>would</i> va solo en la otra mitad.</div><div class="src">📚 Students' Basic Grammar 29C p. 150; Aula Plus 5</div>
+</div><div class="card tc co" id="t9">
+  <h3><span class="n">9</span>Cambio del subjuntivo</h3>
+  <div class="rw"><div class="lab">Cómo</div><div class="how"><div class='steps'><span>1.º verbo presente / futuro → <b>pres. subj.</b></span><span>1.º verbo pasado / condicional → <b>imp. subj.</b></span></div></div></div>
+  <div class="rw"><div class="lab">Por qué</div><div class="why"><b>El primer verbo manda</b>: el segundo se pone en su mismo tiempo.</div></div>
+  <div class="rw no"><div class="lab">✗ No</div><div class="nos"><div>Me pidió que la <s>llame</s> → <span class='ok'>llamara</span><small>pidió → imp. subj.</small></div><div>Quería que <s>vienes</s> → <span class='ok'>vinieras</span><small>quería → imp. subj.</small></div><div>Me gustaría que <s>vengas</s> → <span class='ok'>vinieras</span><small>condicional → imp. subj.</small></div></div></div>
+  <div class="rw"><div class="lab">Ejemplos</div><ul class="exs"><li class='ph' data-ins='Me pide que la llame. → Me pidió que la llamara.
+'>Me pide que la llame. → Me pidió que la llamara.</li><li class='ph' data-ins='Quiere que vaya. → Quería que fuera.
+'>Quiere que vaya. → Quería que fuera.</li><li class='ph' data-ins='Es importante que descanses. → Era importante que descansaras.
+'>Es importante que descanses. → Era importante que descansaras.</li></ul></div>
+  <div class="src">📚 Students' Basic Grammar 33; Aula Plus 4 p. 192</div>
+</div></div>
+</div>
+</div>
+<div class="nav">
+  <div class="go" id="go"><button type="button" data-go="all">Todo</button><button type="button" data-go="k-how" data-k="gr">Cómo corregir</button><button type="button" data-go="t1" data-k="in">1 · Discurso referido</button><button type="button" data-go="t2" data-k="so">2 · Gerundio</button><button type="button" data-go="t3" data-k="so">3 · Participio</button><button type="button" data-go="t4" data-k="so">4 · Infinitivo</button><button type="button" data-go="t5" data-k="so">5 · Dejar +</button><button type="button" data-go="t6" data-k="in">6 · Cuando</button><button type="button" data-go="t7" data-k="co">7 · Expectativa y deseo</button><button type="button" data-go="t8" data-k="co">8 · Pasado irreal</button><button type="button" data-go="t9" data-k="co">9 · Cambio del subjuntivo</button></div>
+  <div class="zoom"><button class="btn" id="zo" type="button" aria-label="Alejar">−</button><button class="btn" id="zi" type="button" aria-label="Acercar">+</button></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+const view=document.getElementById('view'), board=document.getElementById('board');
+const MIN=0.1, MAX=2.6;
+let s=1, x=0, y=0, anim=null, settleT=null;
+
+function apply(){
+  board.style.transform=`translate(${x}px,${y}px) scale(${s})`;
+  board.classList.add('moving');
+  clearTimeout(settleT);
+  settleT=setTimeout(()=>board.classList.remove('moving'),180); // re-rasterise text crisply at rest
+}
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function zoomAt(f,cx,cy){ const ns=clamp(s*f,MIN,MAX); f=ns/s; x=cx-(cx-x)*f; y=cy-(cy-y)*f; s=ns; apply(); }
+function stopAnim(){ if(anim){cancelAnimationFrame(anim);anim=null;} }
+
+function insets(){
+  const t=document.querySelector('.top').getBoundingClientRect().bottom;
+  const b=document.querySelector('.nav').getBoundingClientRect().height;
+  return {t:t+16,b:b+16,l:16,r:16};
+}
+function worldRect(el){            // layout position, independent of the current zoom
+  let x0=0,y0=0,n=el;
+  while(n && n!==board){ x0+=n.offsetLeft; y0+=n.offsetTop; n=n.offsetParent; }
+  return {x:x0, y:y0, w:el.offsetWidth, h:el.offsetHeight};
+}
+function fitTarget(r,maxS,topW){
+  const vr=view.getBoundingClientRect(), i=insets(), aw=vr.width-i.l-i.r, ah=vr.height-i.t-i.b;
+  const ns=clamp(topW?Math.min(aw/r.w,maxS):Math.min(aw/r.w,ah/r.h,maxS),MIN,MAX);
+  return {s:ns, x:i.l+(aw-r.w*ns)/2-r.x*ns, y:(r.h*ns>ah ? i.t : i.t+(ah-r.h*ns)/2)-r.y*ns};
+}
+function flyTo(t,ms=650){
+  stopAnim();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) ms=0;
+  const s0=s,x0=x,y0=y,t0=performance.now(), ease=k=>1-Math.pow(1-k,3);
+  (function step(now){
+    const k=ms?Math.min(1,((now||t0)-t0)/ms):1, e=ease(k);
+    s=Math.exp(Math.log(s0)+(Math.log(t.s)-Math.log(s0))*e); x=x0+(t.x-x0)*e; y=y0+(t.y-y0)*e; apply();
+    anim=k<1?requestAnimationFrame(step):null;
+  })();
+}
+function goAll(ms){ flyTo(fitTarget({x:0,y:0,w:board.offsetWidth,h:board.offsetHeight},1),ms); }
+function goEl(id,ms){
+  if(id==='all') return goAll(ms);
+  const el=document.getElementById(id); if(!el) return;
+  const tall=id==='k-write'||id==='info'||/^t\d$/.test(id);
+  flyTo(fitTarget(worldRect(el), id==='k-write'?0.85:1.2, tall), ms);
+}
+
+/* ---- gestures ----
+   Touch and pencil: one finger only taps; two fingers pan and pinch (like FigJam, tldraw or a Google Map
+   embedded in a page), so the map never moves by accident. Mouse: drag pans. Trackpad: scroll pans, pinch zooms. */
+const pts=new Map(); let last=null, moved=0, vel={x:0,y:0}, lastT=0, pinch=null, hinted=false;
+const two=document.createElement('div'); let twoT;
+let twoSeen=true;
+function hintTwo(){ if(twoSeen) return; twoSeen=true; try{localStorage.setItem('mapa-two','1');}catch(_){} two.classList.add('on'); clearTimeout(twoT); twoT=setTimeout(()=>two.classList.remove('on'),1300); }
+let inField=false;
+view.addEventListener('pointerdown',e=>{
+  if(pts.size>=2) return;                                  // ignore a palm or third finger
+  // a finger on the text or a button still counts for a two-finger pinch, but is not captured,
+  // so a single tap keeps placing the cursor or pressing the button as usual
+  const field=!!e.target.closest('textarea,button');
+  if(field && e.pointerType==='mouse') return;
+  stopAnim();
+  if(!field){ try{ view.setPointerCapture(e.pointerId); }catch(_){} }
+  if(pts.size===0) inField=field;
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY,type:e.pointerType});
+  if(e.pointerType!=='mouse') lastTouch=performance.now();
+  if(pts.size===1){ last={x:e.clientX,y:e.clientY}; moved=0; hinted=false; vel={x:0,y:0}; lastT=performance.now(); }
+  if(pts.size===2){ const [a,b]=[...pts.values()]; pinch={d:Math.hypot(a.x-b.x,a.y-b.y),cx:(a.x+b.x)/2,cy:(a.y+b.y)/2};
+    moved=99; hinted=true; vel={x:0,y:0}; lastT=performance.now(); two.classList.remove('on'); }
+  if(e.pointerType==='mouse') view.classList.add('grabbing');
+});
+addEventListener('pointermove',e=>{
+  const p=pts.get(e.pointerId); if(!p) return;
+  p.x=e.clientX; p.y=e.clientY;
+  const now=performance.now(), dt=Math.max(1,now-lastT);
+  if(pts.size===2 && pinch){
+    const [a,b]=[...pts.values()], d=Math.hypot(a.x-b.x,a.y-b.y), cx=(a.x+b.x)/2, cy=(a.y+b.y)/2;
+    const dx=cx-pinch.cx, dy=cy-pinch.cy;
+    x+=dx; y+=dy;
+    zoomAt(d/pinch.d,cx,cy);   // #view is fixed at 0,0: no layout read per frame
+    vel={x:.8*vel.x+.2*dx/dt*16, y:.8*vel.y+.2*dy/dt*16}; lastT=now;
+    pinch={d,cx,cy};
+  } else if(pts.size===1 && last){
+    const dx=e.clientX-last.x, dy=e.clientY-last.y;
+    moved+=Math.abs(dx)+Math.abs(dy);
+    last={x:e.clientX,y:e.clientY};
+    if(p.type==='mouse'){
+      x+=dx; y+=dy; apply();
+      vel={x:.8*vel.x+.2*dx/dt*16, y:.8*vel.y+.2*dy/dt*16}; lastT=now;
+    } else if(moved>14 && !hinted && !inField){ hinted=true; hintTwo(); }
+  }
+});
+function up(e){
+  if(!pts.has(e.pointerId)) return;
+  pts.delete(e.pointerId);
+  if(pts.size===1){                                        // one finger of a pinch lifted: stop, don't pan
+    pinch=null; const q=[...pts.values()][0]; last={x:q.x,y:q.y}; return;
+  }
+  if(pts.size===0){
+    pinch=null; view.classList.remove('grabbing');
+  }
+}
+addEventListener('pointerup',up); addEventListener('pointercancel',up);
+function glide(){ stopAnim(); (function step(){ vel.x*=.93; vel.y*=.93; x+=vel.x; y+=vel.y; apply();
+  anim=Math.hypot(vel.x,vel.y)>.3?requestAnimationFrame(step):null; })(); }
+/* Trackpad and mouse wheel. Chrome, Edge and Firefox send a trackpad pinch as ctrl+wheel; scroll pans.
+   ZOOM_SPEED 0.02 = twice the browser's own pinch rate, which felt sluggish on a big board.
+   Line and page deltas (some mice) become pixels; one wheel notch is capped so a mouse doesn't jump. */
+const ZOOM_SPEED=0.02;
+let gs=null, lastTouch=-1e9;
+view.addEventListener('wheel',e=>{
+  e.preventDefault(); stopAnim();
+  if(gs!==null) return;                                    // Safari pinch in progress: the gesture events zoom
+  const k=e.deltaMode===1?16:e.deltaMode===2?view.clientHeight:1;
+  if(e.ctrlKey||e.metaKey) zoomAt(Math.exp(-clamp(e.deltaY*k,-20,20)*ZOOM_SPEED),e.clientX,e.clientY);
+  else { x-=e.deltaX*k; y-=e.deltaY*k; apply(); }
+},{passive:false});
+/* Safari on the Mac (and an iPad with a trackpad) sends a pinch as gesturestart/change/end with a cumulative
+   scale, not as ctrl+wheel. On a touch screen the pointer code already handles the pinch, so a gesture that
+   comes with or right after a finger is ignored (otherwise iPad and iPhone would zoom twice). */
+document.addEventListener('gesturestart',e=>{ e.preventDefault(); if(pts.size||performance.now()-lastTouch<800) return; stopAnim(); gs=e.scale||1; });
+document.addEventListener('gesturechange',e=>{ e.preventDefault(); if(gs===null) return; const sc=e.scale||1; zoomAt(Math.pow(sc/gs,1.4),e.clientX,e.clientY); gs=sc; });
+document.addEventListener('gestureend',e=>{ e.preventDefault(); gs=null; });
+function zoomCenter(f){ const vr=view.getBoundingClientRect(), ns=clamp(s*f,MIN,MAX);
+  flyTo({s:ns, x:vr.width/2-(vr.width/2-x)*ns/s, y:vr.height/2-(vr.height/2-y)*ns/s},300); }
+document.getElementById('zi').onclick=()=>zoomCenter(1.5);
+document.getElementById('zo').onclick=()=>zoomCenter(1/1.5);
+
+// the board moves only by transform; never let the browser scroll the container (hash links, focus)
+const unscroll=()=>{ if(view.scrollTop||view.scrollLeft){ view.scrollTop=0; view.scrollLeft=0; } };
+view.addEventListener('scroll',unscroll);
+
+/* ---- taps ---- */
+view.addEventListener('click',e=>{
+  if(moved>8) return;                                   // that was a drag
+  const ph=e.target.closest('.ph');
+  if(ph){ insert(ph.dataset.ins||ph.textContent.trim()+' '); ph.classList.add('flash'); setTimeout(()=>ph.classList.remove('flash'),400); return; }
+  const card=e.target.closest('.card');
+  if(card && card.id!=='k-write') flyTo(fitTarget(worldRect(card),1.2));
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.nav [data-go], .top [data-go]'); if(b) goEl(b.dataset.go);
+});
+
+/* ---- the writing page ---- */
+const draft=document.getElementById('draft'), wc=document.getElementById('wc'), paras=document.getElementById('paras'), undoBtn=document.getElementById('undoBtn');
+const KEY='teoria-examen-notas', WORD=/[A-Za-zÀ-ÿ0-9₂]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
+try{ draft.value=localStorage.getItem(KEY)||''; }catch(_){}
+function grow(){ draft.style.height='auto'; draft.style.height=Math.max(460,draft.scrollHeight+40)+'px'; }
+function refresh(){
+  const n=(draft.value.match(WORD)||[]).length;
+  wc.textContent=n+' palabras'; wc.className='wc';
+  const p=draft.value.split(/\n\s*\n/).filter(t=>t.trim()).length;
+  paras.textContent=p?p+(p===1?' párrafo':' párrafos'):'';
+  grow();
+  try{localStorage.setItem(KEY,draft.value);}catch(_){}
+}
+draft.addEventListener('input',refresh);
+let caret=null; const undo=[];
+draft.addEventListener('blur',()=>{ caret=[draft.selectionStart,draft.selectionEnd]; });
+function insert(txt){
+  const v=draft.value;
+  const [a,b]=document.activeElement===draft?[draft.selectionStart,draft.selectionEnd]:(caret||[v.length,v.length]);
+  const before=v.slice(0,a), after=v.slice(b);
+  if(before && !/\s$/.test(before)) txt=' '+txt;
+  undo.push(v); if(undo.length>30) undo.shift(); undoBtn.disabled=false;
+  draft.value=before+txt+after;
+  const pos=(before+txt).length; caret=[pos,pos];
+  if(document.activeElement===draft) draft.setSelectionRange(pos,pos);
+  refresh(); toast('→ '+txt.trim());
+}
+undoBtn.onclick=()=>{ if(!undo.length) return; draft.value=undo.pop(); caret=null; refresh(); undoBtn.disabled=!undo.length; toast('Deshecho'); };
+document.getElementById('copyBtn').onclick=async()=>{
+  try{ await navigator.clipboard.writeText(draft.value); toast('Texto copiado'); }
+  catch(_){ draft.focus(); draft.select(); toast('Selecciona y copia'); }
+};
+
+/* ---- mini dictionary EN ⇄ ES: topic words + everyday base; anything else → WordReference in a small window ---- */
+const TOPIC=`el gerundio|gerund;el participio|past participle;el infinitivo|infinitive;la perífrasis|verb phrase, periphrasis;el discurso referido|reported speech;el estilo indirecto|reported speech;el subjuntivo|subjunctive;el indicativo|indicative;el imperfecto|imperfect (past);el indefinido|simple past;el pluscuamperfecto|past perfect;el condicional|conditional;el futuro|future;el presente|present;el hábito|habit;la costumbre|habit, custom;el resultado|result;el deseo|wish;la expectativa|expectation;irreal|unreal;el error|mistake;corregir|to correct;la regla|rule;la trampa|trap;el examen|exam;aprobar|to pass (an exam);suspender|to fail (an exam);la pista|clue;concordar|to agree (grammar);dejar|to leave, to let;dejar de|to stop (doing);permitir|to allow;abandonar|to leave, to quit;seguir|to keep on, to continue;llevar|to have been (doing), to carry;acabar de|to have just (done);volver a|to (do) again;empezar a|to start (doing);ponerse a|to start (doing);estar a punto de|to be about to;tener que|to have to;ir a|to be going to;esperar|to hope, to expect, to wait;desear|to wish;ojalá|I hope, if only;preguntar|to ask (a question);pedir|to ask (for);contar|to tell;decir|to say, to tell;cansado|tired;la maleta|suitcase;la entrada|ticket;recoger|to tidy up;cocinar|to cook;llover|to rain;apuntarse|to sign up;el gimnasio|gym;el bufete|law firm;el máster|master's degree;mudarse|to move (house);el azúcar|sugar;la comida|food, lunch;preparado|ready, prepared;caro|expensive;el frío|cold;hacer sol|to be sunny;descansar|to rest;quedarse|to stay;el verano|summer;la playa|beach;el domingo|Sunday;todos los veranos|every summer;un día|one day;siempre|always;todavía|still;ya|already;ahora mismo|right now;desde hace|for (time);hace un momento|a moment ago;al día siguiente|the next day;cerrado|closed;hecho|done, made;vendido|sold;leído|read;el resultado|result;la acción|action;el tiempo verbal|tense`;        // ← this map's words
+const BASE=`ser|to be (who, what);estar|to be (where, how);tener|to have;haber (hay)|there is, there are;hacer|to do, to make;ir|to go;venir|to come;volver|to come back, to return;salir|to go out, to leave;llegar|to arrive;entrar|to go in, to enter;quedarse|to stay;quedar|to meet up, to be left;irse|to leave, to go away;marcharse|to leave;subir|to go up, to get on;bajar|to go down, to get off;caer|to fall;caerse|to fall over;correr|to run;andar|to walk;caminar|to walk;pasear|to go for a walk;nadar|to swim;volar|to fly;viajar|to travel;conducir|to drive;coger|to take, to catch;tomar|to take, to have (drink);llevar|to carry, to wear, to take;traer|to bring;mover|to move;mudarse|to move house;cambiar|to change;poner|to put;ponerse|to put on, to become;quitar|to take away, to remove;dejar|to leave, to let, to lend;dar|to give;recibir|to receive;enviar|to send;mandar|to send, to order;coger el avión|to take the plane;perder|to lose, to miss;encontrar|to find;buscar|to look for;
+vivir|to live;trabajar|to work;estudiar|to study;aprender|to learn;enseñar|to teach, to show;hablar|to speak, to talk;decir|to say, to tell;contar|to tell, to count;explicar|to explain;preguntar|to ask (a question);pedir|to ask for, to order;contestar|to answer;responder|to reply;llamar|to call;escribir|to write;leer|to read;escuchar|to listen;oír|to hear;ver|to see, to watch;mirar|to look at;parecer|to seem;sentir|to feel, to be sorry;sentirse|to feel (well, bad);pensar|to think;creer|to believe, to think;saber|to know (facts), to know how;conocer|to know (people, places), to meet;entender|to understand;comprender|to understand;recordar|to remember;acordarse de|to remember;olvidar|to forget;decidir|to decide;elegir|to choose;intentar|to try;tratar de|to try to;conseguir|to get, to manage;lograr|to achieve;poder|to be able to, can;deber|must, should, to owe;querer|to want, to love;gustar|to like;encantar|to love (things);odiar|to hate;preferir|to prefer;necesitar|to need;esperar|to wait, to hope, to expect;empezar|to start, to begin;terminar|to finish, to end;acabar|to finish;seguir|to follow, to keep on;continuar|to continue;parar|to stop;dejar de|to stop (doing);volver a|to do again;soler|to usually do;
+comer|to eat;beber|to drink;cocinar|to cook;desayunar|to have breakfast;comer fuera|to eat out;cenar|to have dinner;probar|to try, to taste;comprar|to buy;vender|to sell;pagar|to pay;costar|to cost;gastar|to spend (money);ahorrar|to save (money);ganar|to earn, to win;cobrar|to charge, to get paid;alquilar|to rent;reservar|to book;
+dormir|to sleep;despertarse|to wake up;levantarse|to get up;acostarse|to go to bed;ducharse|to have a shower;vestirse|to get dressed;arreglarse|to get ready;maquillarse|to put on make-up;peinarse|to do your hair;descansar|to rest;relajarse|to relax;
+jugar|to play (a game);tocar|to touch, to play (an instrument);bailar|to dance;cantar|to sing;reír|to laugh;sonreír|to smile;llorar|to cry;gritar|to shout;besar|to kiss;abrazar|to hug;ayudar|to help;cuidar|to look after;proteger|to protect;compartir|to share;invitar|to invite;celebrar|to celebrate;quejarse|to complain;
+abrir|to open;cerrar|to close;romper|to break;arreglar|to fix;limpiar|to clean;lavar|to wash;usar|to use;utilizar|to use;funcionar|to work (a machine);llenar|to fill;vaciar|to empty;cortar|to cut;construir|to build;crear|to create;crecer|to grow;nacer|to be born;morir|to die;matar|to kill;sufrir|to suffer;doler|to hurt, to ache;enfermar|to get ill;curar|to cure, to heal;
+ocurrir|to happen;pasar|to happen, to pass, to spend (time);suceder|to happen;existir|to exist;faltar|to be missing, to lack;sobrar|to be left over;bastar|to be enough;depender de|to depend on;tener que|to have to;hay que|one must;tener ganas de|to feel like;tener miedo|to be afraid;tener razón|to be right;tener suerte|to be lucky;tener prisa|to be in a hurry;
+el avión|plane;el aeropuerto|airport;el vuelo|flight;el billete|ticket;la maleta|suitcase;el equipaje|luggage;el tren|train;el coche|car;el autobús|bus;el metro|underground, metro;el taxi|taxi;el barco|boat, ship;el hotel|hotel;el viaje|trip, journey;las vacaciones|holidays;el pasaporte|passport;el retraso|delay;cancelar|to cancel;
+la persona|person;la gente|people;el hombre|man;la mujer|woman;el chico|boy, guy;la chica|girl;el niño|child, boy;la niña|child, girl;el bebé|baby;el amigo|friend (m);la amiga|friend (f);el vecino|neighbour;el jefe|boss;el compañero|colleague, classmate;la familia|family;la madre|mother;el padre|father;los padres|parents;el hermano|brother;la hermana|sister;el hijo|son;la hija|daughter;el marido|husband;la mujer (esposa)|wife;
+el cuerpo|body;la cabeza|head;la cara|face;los ojos|eyes;la boca|mouth;el pelo|hair;la mano|hand;el brazo|arm;la pierna|leg;el pie|foot;el corazón|heart;la piel|skin;la espalda|back;el estómago|stomach;la salud|health;el médico|doctor;la enfermedad|illness;el dolor|pain;
+la casa|house, home;el piso|flat, apartment;la habitación|room;la cocina|kitchen;el baño|bathroom;la puerta|door;la ventana|window;la mesa|table;la silla|chair;la cama|bed;la ciudad|city;el pueblo|village, town;el barrio|neighbourhood;la calle|street;el país|country;el mundo|world;el campo|countryside, field;el mar|sea;la playa|beach;la montaña|mountain;el río|river;
+el tiempo|time, weather;el momento|moment;la vez|time (occasion);el día|day;la semana|week;el mes|month;el año|year;la hora|hour, time;el minuto|minute;hoy|today;ayer|yesterday;mañana|tomorrow;ahora|now;antes|before;después|after, afterwards;luego|later, then;siempre|always;nunca|never;a veces|sometimes;todavía|still, yet;ya|already;pronto|soon;tarde|late;temprano|early;de repente|suddenly;hace un año|a year ago;el año pasado|last year;el año que viene|next year;
+el trabajo|work, job;la empresa|company;la oficina|office;la reunión|meeting;el dinero|money;el precio|price;la tienda|shop;el problema|problem;la solución|solution;la idea|idea;la razón|reason;la verdad|truth;la mentira|lie;la vida|life;la muerte|death;el amor|love;la suerte|luck;el miedo|fear;la fiesta|party;el regalo|present, gift;la foto|photo;el móvil|mobile phone;la noticia|piece of news;el sueño|dream, sleepiness;
+la comida|food, lunch;la cena|dinner;el desayuno|breakfast;el agua|water;el vino|wine;la cerveza|beer;el café|coffee;el pan|bread;la carne|meat;el pescado|fish (food);la fruta|fruit;la verdura|vegetables;el huevo|egg;el queso|cheese;
+bueno|good;malo|bad;mejor|better, best;peor|worse, worst;grande|big;pequeño|small;nuevo|new;viejo|old;joven|young;guapo|good-looking;feo|ugly;bonito|pretty, nice;delgado|thin, slim;gordo|fat;alto|tall, high;bajo|short, low;fuerte|strong;débil|weak;rico|rich, tasty;pobre|poor;caro|expensive;barato|cheap;fácil|easy;difícil|difficult;importante|important;necesario|necessary;posible|possible;imposible|impossible;seguro|sure, safe;peligroso|dangerous;libre|free (not busy);gratis|free (no cost);lleno|full;vacío|empty;cansado|tired;enfadado|angry;triste|sad;feliz|happy;contento|glad, happy;preocupado|worried;nervioso|nervous;tranquilo|calm, quiet;aburrido|bored, boring;divertido|fun, funny;raro|strange;normal|normal;listo|clever, ready;tonto|silly, stupid;amable|kind;simpático|nice, friendly;
+muy|very;mucho|a lot, much;poco|a little;bastante|quite, enough;demasiado|too, too much;más|more;menos|less;también|also, too;tampoco|neither, not either;solo|only;casi|almost;incluso|even;quizás|maybe, perhaps;tal vez|maybe;a lo mejor|maybe;y|and;o|or;pero|but;porque|because;como|as, since, like;si|if;aunque|although, even if;entonces|then, so;así que|so;por eso|that's why;sin embargo|however;además|besides, moreover;con|with;sin|without;para|for, in order to;por|for, because of, through;hasta|until, up to;desde|since, from;durante|during;mientras|while;cuando|when;donde|where;nadie|nobody;nada|nothing;algo|something;alguien|someone;todo|everything, all;cada|each, every;otro|other, another;la mosca|fly (insect)`;             // ← paste dictionary-base-es.txt
+const WR_EN='enes', WR_TL='esen';
+const DICT=(()=>{ const seen=new Set(), out=[];
+  (TOPIC+';'+BASE).split(';').map(s=>s.trim()).filter(Boolean).forEach(s=>{ const [es,en]=s.split('|'); if(!en||seen.has(es)) return; seen.add(es); out.push({es,en}); });
+  return out; })();
+const fold=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const ART=/^(el|la|los|las) /;
+DICT.forEach(d=>{ d.fe=fold(d.es.replace(ART,'')); d.fn=fold(d.en).split(/,\s*/).map(x=>x.replace(/^to /,'').replace(/\s*\(.*\)$/,'')); });
+/* English forms → the dictionary form: flew → fly, dresses → dress, crying → cry */
+const IRR={flew:'fly',flown:'fly',went:'go',gone:'go',ate:'eat',eaten:'eat',drank:'drink',saw:'see',seen:'see',took:'take',taken:'take',gave:'give',given:'give',came:'come',got:'get',made:'make',said:'say',told:'tell',thought:'think',knew:'know',known:'know',felt:'feel',left:'leave',met:'meet',bought:'buy',brought:'bring',fell:'fall',fallen:'fall',broke:'break',broken:'break',wore:'wear',worn:'wear',ran:'run',swam:'swim',sang:'sing',slept:'sleep',woke:'wake',wrote:'write',written:'write',spoke:'speak',spoken:'speak',tore:'tear',torn:'tear',lost:'lose',found:'find',kept:'keep',began:'begin',begun:'begin',chose:'choose',chosen:'choose',forgot:'forget',forgotten:'forget',understood:'understand',sold:'sell',paid:'pay',spent:'spend',won:'win',did:'do',done:'do',was:'be',were:'be',been:'be',had:'have',sent:'send',stood:'stand',sat:'sit',lay:'lie',hurt:'hurt',grew:'grow',grown:'grow',drove:'drive',driven:'drive',rode:'ride',hid:'hide',hidden:'hide',shook:'shake',caught:'catch',taught:'teach',fought:'fight',built:'build',cut:'cut',put:'put',children:'child',women:'woman',men:'man',feet:'foot',teeth:'tooth',people:'person'};
+function forms(q){
+  const f=new Set([q]); if(IRR[q]) f.add(IRR[q]);
+  if(!/\s/.test(q) && q.length>3){
+    [[/ies$/,'y'],[/ied$/,'y'],[/(ss|sh|ch|x|o)es$/,'$1'],[/s$/,''],[/ing$/,''],[/ing$/,'e'],[/(.)\1ing$/,'$1'],[/ed$/,''],[/ed$/,'e'],[/(.)\1ed$/,'$1']]
+      .forEach(([r,t])=>{ if(r.test(q)) f.add(q.replace(r,t)); });
+  }
+  return [...f];
+}
+const dq=document.getElementById('dq'), dres=document.getElementById('dres'), dl=document.getElementById('dl'), dwr=document.getElementById('dwr');
+function dscore(d,qs){
+  let best=9;
+  qs.forEach((q,i)=>{ const p=i?1:0;                         // an inflected form ranks just below the exact word
+    const try1=w=>{ if(w===q) best=Math.min(best,p); else if(w.startsWith(q)) best=Math.min(best,p+2); else if(w.split(/\s+/).some(x=>x===q)) best=Math.min(best,p+3); else if(q.length>2&&(w.split(/\s+/).some(x=>x.startsWith(q))||w.includes(' '+q))) best=Math.min(best,p+4); };
+    try1(d.fe); d.fn.forEach(try1); });
+  return best;
+}
+/* WordReference opens in a small pop-up window over the map, not a new tab.
+   It cannot be embedded in the page: inside an iframe it only says "WordReference needs cookies" (third-party
+   cookies are blocked; Safari always blocks them) — tested 2026-11-25. iPad Safari ignores window sizes and
+   opens a tab; a blocked pop-up falls back to the link's normal new tab. */
+function openWR(word,dict){
+  const url='https://www.wordreference.com/'+dict+'/'+encodeURIComponent(word);
+  const w=Math.min(560,screen.availWidth-40), h=Math.min(720,screen.availHeight-80);
+  const win=window.open(url,'wordreference','popup=yes,width='+w+',height='+h+',left='+(screen.availWidth-w-20)+',top=60');
+  if(!win) return false;
+  try{ win.focus(); }catch(_){}
+  dres.hidden=true; dq.blur(); return true;
+}
+let wrDict=WR_EN;
+const dwr2=document.getElementById('dwr2');
+dwr.addEventListener('click',e=>{ if(openWR(dq.value.trim(),wrDict)) e.preventDefault(); });
+dwr2.addEventListener('click',e=>{ if(openWR(dq.value.trim(),wrDict===WR_EN?WR_TL:WR_EN)) e.preventDefault(); });
+/* a word that is not in the lists: target language if it has accents or appears on the page (the text, the cards) */
+let pageWords=null;
+function looksTL(raw,q){
+  if(/[áéíóúüñ¿¡]/i.test(raw)) return true;
+  if(!pageWords) pageWords=new Set(fold(document.getElementById('board').textContent).match(/[a-z]+/g)||[]);
+  return pageWords.has(q);
+}
+function dsearch(){
+  const raw=dq.value.trim(), q=fold(raw).replace(/^to /,'');
+  if(!q){ dres.hidden=true; return; }
+  const qs=forms(q);
+  const hits=DICT.map(d=>[dscore(d,qs),d]).filter(r=>r[0]<9).sort((a,b)=>a[0]-b[0]||a[1].es.length-b[1].es.length).slice(0,8);
+  dl.innerHTML='';
+  if(!hits.length){ const n=document.createElement('div'); n.className='none'; n.textContent='No está en la lista. Búscala en WordReference ↓'; dl.appendChild(n); }
+  hits.forEach(([,d])=>{
+    const b=document.createElement('button'); b.type='button'; b.className='dr';
+    const m=d.es.match(ART), es=document.createElement('span'); es.className='es';
+    if(m){ const sm=document.createElement('small'); sm.textContent=m[1]; es.appendChild(sm); }
+    es.appendChild(document.createTextNode(d.es.replace(ART,'')));
+    const en=document.createElement('span'); en.className='en'; en.textContent=d.en;
+    b.append(es,en);
+    b.onclick=()=>{ insert(d.es.replace(/ \(.*\)$/,'')+' '); dres.hidden=true; dq.blur(); };
+    dl.appendChild(b);
+  });
+  const tlFirst=hits.length ? hits[0][1].fe.startsWith(q) && !hits[0][1].fn.some(w=>w.startsWith(q)) : looksTL(raw,q);
+  wrDict=tlFirst?WR_TL:WR_EN;
+  const other=tlFirst?WR_EN:WR_TL, lab=d=>d===WR_TL?'español → inglés':'inglés → español';
+  dwr.href='https://www.wordreference.com/'+wrDict+'/'+encodeURIComponent(raw);
+  dwr.textContent='«'+raw+'» '+lab(wrDict)+' · WordReference ↗';
+  dwr2.href='https://www.wordreference.com/'+other+'/'+encodeURIComponent(raw);
+  dwr2.textContent='o al revés: '+lab(other)+' ↗';
+  dres.hidden=false;
+}
+dq.addEventListener('input',dsearch);
+dq.addEventListener('focus',()=>{ if(dq.value.trim()) dsearch(); });
+dq.addEventListener('keydown',e=>{ if(e.key==='Escape'){ dres.hidden=true; dq.blur(); } if(e.key==='Enter'){ const f=dl.querySelector('.dr'); if(f) f.click(); else openWR(dq.value.trim(),wrDict); } });
+document.addEventListener('pointerdown',e=>{ if(!e.target.closest('#dict')) dres.hidden=true; });
+
+let tt; function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),1400); }
+
+/* start on the whole map; re-fit once fonts load unless she has already moved */
+function start(){ unscroll(); refresh(); const id=location.hash.slice(1); if(id&&document.getElementById(id)) goEl(id,0); else goAll(0); }
+let touched=false; view.addEventListener('pointerdown',()=>touched=true,{once:true});
+const again=()=>{ if(!touched) start(); };
+start(); addEventListener('load',again);
+if(document.fonts){ document.fonts.ready.then(again); document.fonts.addEventListener('loadingdone',again); }
+let rz; addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(()=>{ if(!pts.size && !touched) goAll(300); },250); });
+})();
+</script>
+</body></html>
