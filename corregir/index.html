@@ -48,7 +48,7 @@ h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--warm)
 </style></head>
 <body><div class="wrap">
 <header><div class="k">Irmak · Español B1–B2</div><h1>Corrige el texto</h1>
-<p>Cada texto tiene 6 errores de subjuntivo; el texto 4 es más difícil. Toca las frases que creas que están mal. Antes de comprobar, escribe en papel la frase correcta y la regla, como en el examen.</p>
+<p>Cada texto tiene 6 errores de subjuntivo; los textos 4 y 5 son más difíciles. Toca las frases que creas que están mal. Antes de comprobar, escribe en papel la frase correcta y la regla, como en el examen.</p>
 <a class="back" href="../">← Volver</a></header>
 <nav id="tabs"></nav>
 <main id="main"></main>
@@ -136,6 +136,28 @@ const TEXTS = [
   traps: [["Cuando llegue febrero, verás quién sigue", "<i>Cuando</i> + futuro → pres. subj. Correcto."],
           ["Aunque a veces me cuesta", "<i>Aunque</i> + hecho real → indicativo."],
           ["Ojalá este año llegue a junio", "Deseo posible: <i>ojalá</i> + pres. subj. (con imp. subj. sonaría casi imposible)."]]
+},
+{
+  tab: "Texto 5 · noticia",
+  title: "Vuelven los «teléfonos tontos»",
+  kind: "Noticia adaptada (EFE, Mobile World Congress 2026; The Conversation) con un testimonio ficticio · más difícil: errores en las dos direcciones",
+  paras: [
+    "En el Mobile World Congress de Barcelona, entre móviles cada vez más inteligentes, también hubo sitio para lo contrario: los «teléfonos tontos», que casi solo sirven para llamar y enviar mensajes. / Lo que buscan marcas como Light o Punkt es que pasemos menos horas delante de la pantalla. / Según un estudio de la marca española SPC, el 12,2 % de los usuarios ya ha hecho el cambio, aunque es difícil saber cuántos se venden de verdad. / Los expertos recuerdan que un teléfono básico {{ayude|ayuda|0}}, pero que no basta si no cambiamos nuestros hábitos.",
+    "**Paula, 27 años, Madrid:** «Me pasé a uno en verano. / No lo hice porque {{estaba|estuviera|1}} enganchada, sino porque quería leer más. / Bueno, también es verdad que un día me di cuenta de que {{dependiera|dependía|2}} del móvil para todo. / Y mi novio me avisó: “Como {{vuelves|vuelvas|3}} a mirar Instagram en el cine, no vengo más contigo”.»",
+    "«Ahora paso la tarde sin que nadie me {{escribe|escriba|4}} cada cinco minutos. / Cuando necesito un mapa, lo miro en el portátil antes de salir. / Lo más difícil fue mi madre: quería que le {{mande|mandara|5}} fotos de todo lo que comía.»"
+  ],
+  errors: [
+    ["<i>Recordar que</i> (= informar de algo) → indicativo, como <i>decir que, saber que, explicar que</i>.", "<i>Experts point out that a basic phone <b>helps</b></i>: aquí sobra el subjuntivo."],
+    ["<i>No porque… sino porque…</i>: la causa que niegas va en subjuntivo (aquí en pasado → imp. subj.); la causa verdadera, en indicativo (<i>quería</i>).", "<i>Not because I <b>was</b> hooked, but because…</i>: en inglés las dos causas iguales."],
+    ["<i>Darse cuenta de que</i> = descubrir un hecho → indicativo; en pasado, imperfecto (<i>dependía</i>).", "<i>I realised I <b>depended</b> on my phone</i>: aquí sobra el subjuntivo."],
+    ["<i>Como</i> + subjuntivo = amenaza o aviso (= si…). <i>Como</i> + indicativo = causa (<i>como vuelves tarde, cenamos solas</i>).", "<i>If you <b>look</b> at Instagram again…</i>"],
+    ["<i>Sin que</i> → siempre subjuntivo.", "<i>Without anyone <b>texting</b> me</i>: en inglés -ing; en español, <i>sin que</i> + subj."],
+    ["Correlación: <i>quería</i> (pasado) → imp. subj.", "<i>She wanted me <b>to send</b> her photos</i>."]
+  ],
+  traps: [["Lo que buscan marcas como Light o Punkt es que pasemos menos horas", "Deseo de las marcas para otras personas → pres. subj. Correcto."],
+          ["aunque es difícil saber cuántos se venden de verdad", "<i>Aunque</i> + hecho real → indicativo."],
+          ["también es verdad que un día me di cuenta", "<i>Es verdad que</i> afirma → indicativo."],
+          ["Cuando necesito un mapa, lo miro en el portátil", "<i>Cuando</i> + costumbre → indicativo, no futuro."]]
 }];
 
 let cur = 0;
