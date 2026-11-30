@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Irmak · Examen de gramática</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF8F2;--card:#FFFFFF;--ink:#1D2733;--soft:#667080;--line:#E6E0D4;--acc:#0F6E6E;--accbg:#E3F1EF;
+  --warm:#C0533A;--warmbg:#FBE9E3;--cream:#F5EFE4;--pick:#FFF1C9;--pickline:#E0B43A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#13181F;--card:#1B222B;--ink:#E8EAED;--soft:#9AA3AF;
+  --line:#2C3540;--acc:#4FC1B5;--accbg:#173431;--warm:#F08A6E;--warmbg:#3A2219;--cream:#222A33;--pick:#3D3417;--pickline:#C9A23B}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#13181F;--card:#1B222B;--ink:#E8EAED;--soft:#9AA3AF;--line:#2C3540;--acc:#4FC1B5;--accbg:#173431;
+  --warm:#F08A6E;--warmbg:#3A2219;--cream:#222A33;--pick:#3D3417;--pickline:#C9A23B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.55}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 80px}
+header .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+header h1{font-size:28px;line-height:1.15;margin:4px 0 6px}
+header p{color:var(--soft);margin:0 0 14px;font-size:15px}
+a.back{color:var(--acc);font-weight:600;text-decoration:none;font-size:14px}
+nav{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
+nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;cursor:pointer}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
+h2{font-size:21px;margin:0 0 2px;line-height:1.25}
+h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--warm);margin:0 0 8px}
+.muted{color:var(--soft);font-size:14px}
+.article p{margin:12px 0 0;font-size:17px;line-height:1.8}
+.s{cursor:pointer;border-radius:4px;padding:1px 0}
+.s:hover{background:var(--cream)}
+.s.picked{background:var(--pick);box-shadow:0 2px 0 var(--pickline)}
+.s.hit{background:var(--accbg);box-shadow:0 2px 0 var(--acc)}
+.s.miss{background:var(--warmbg);box-shadow:0 2px 0 var(--warm)}
+.s.false{text-decoration:underline wavy var(--soft)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.btn{border:0;background:var(--acc);color:#fff;font:inherit;font-weight:600;padding:10px 18px;border-radius:10px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--soft);border:1px solid var(--line)}
+.count{font-weight:600;margin:0 0 10px}
+.row{border-top:1px solid var(--line);padding:12px 0}
+.row:first-of-type{border-top:0}
+.wr{text-decoration:line-through;color:var(--warm)}
+.ok{color:var(--acc);font-weight:600}
+.why{margin:4px 0 0;font-size:15px}
+.en{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;margin-left:6px;vertical-align:1px}
+.tag.y{background:var(--accbg);color:var(--acc)}.tag.n{background:var(--warmbg);color:var(--warm)}
+.hidden{display:none}
+@media (max-width:520px){header h1{font-size:23px}.article p{font-size:16px}}
+.topics{margin:0 0 16px}
+.topics summary{cursor:pointer;font-weight:600;color:var(--acc);list-style:none}
+.topics summary::-webkit-details-marker{display:none}
+.tp{display:grid;grid-template-columns:28px 1fr;gap:4px 8px;border-top:1px solid var(--line);padding:10px 0}
+.tp:first-of-type{border-top:0}
+.tp .n{font-weight:700;color:var(--warm)}
+.tp .r{font-size:15px}.tp .b{font-size:13px;color:var(--soft);grid-column:2}
+.topic{display:inline-block;font-size:12px;font-weight:600;color:var(--warm);background:var(--warmbg);padding:2px 8px;border-radius:6px;margin-bottom:4px}
+</style></head>
+<body><div class="wrap">
+<header><div class="k">Irmak · Español B1–B2</div><h1>Examen de gramática: 9 temas</h1>
+<p>Cada texto tiene 9 errores, uno de cada tema. Toca las frases que creas que están mal. Antes de comprobar, escribe en papel la frase correcta y la regla, como en el examen.</p>
+<a class="back" href="../">← Volver</a></header>
+<details class="card topics"><summary>Los 9 temas del examen ▾</summary><div id="tlist"></div></details>
+<nav id="tabs"></nav>
+<main id="main"></main>
+</div>
+<script>
+const TOPICS = [
+  ["Discurso referido", "Contado en pasado, los tiempos retroceden: presente → imperfecto; perfecto / indefinido → pluscuamperfecto; futuro → condicional. Preguntas de sí / no con <i>si</i>.", "Aula Internacional Plus 4, Más gramática «Discurso referido», pp. 190–192"],
+  ["Gerundio = acción en curso", "<i>estar / llevar / seguir</i> + gerundio. El gerundio nunca es sustantivo (<i>Correr es…</i>, no <i>*Corriendo es…</i>). «Todavía no»: <i>seguir sin</i> + infinitivo.", "Students' Basic Grammar 24E p. 100 y 39C–D pp. 188–190; Aula Plus 3 U2 (llevar / seguir + gerundio)"],
+  ["Participio = acción terminada", "<i>tener / llevar / estar</i> + participio. Concuerda con el objeto: <i>las tengo hechas, llevamos vendidos 80</i>.", "Students' Basic Grammar 24G p. 102 (Una cosa terminada. La tengo terminada)"],
+  ["Infinitivo = acción todavía no realizada", "<i>ir a, tener que, empezar a, volver a, acabar de, estar a punto de</i> + infinitivo. ¡No olvides la preposición!", "Students' Basic Grammar 39A–B pp. 185–187; Aula Plus 3 U2 (empezar a, volver a, acabar de)"],
+  ["Dejar +", "<i>dejar de</i> + inf. = parar (<i>stop</i>) · <i>dejar</i> + inf. = permitir (<i>let</i>) · <i>dejar</i> + participio = dejar algo hecho · <i>dejar</i> + nombre (<i>dejé mi trabajo</i>).", "Aula Plus 3 U2, «Dejar y dejar de»"],
+  ["Cuando: hábito o una sola vez", "Hábito en el pasado → imperfecto (<i>cuando era niña, iba…</i>). Hecho único → indefinido (<i>cuando llegué…</i>). Futuro → pres. subj.", "Students' Basic Grammar Imperfecto / Indefinido pp. 126–132 y 42E p. 235"],
+  ["Expectativa y deseo", "<i>esperar que, querer que, ojalá</i> → subjuntivo. <i>No esperaba que</i> → imp. subj.", "Students' Basic Grammar 33B p. 158; Aula Plus 4 («No esperaba que hiciera tanto frío»)"],
+  ["Pasado irreal", "<i>si</i> + <i>hubiera</i> + participio → <i>habría</i> + participio. <i>Ojalá hubiera</i> + participio. Nunca <i>habría</i> después de <i>si</i>.", "Students' Basic Grammar 29C p. 150; Aula Plus 5 («Si hubiera sido profesor…»)"],
+  ["Cambio del subjuntivo", "El primer verbo manda: presente → pres. subj. (<i>me pide que venga</i>); pasado → imp. subj. (<i>me pidió que viniera</i>).", "Students' Basic Grammar 33 (correspondencia de tiempos); Aula Plus 4 p. 192 (peticiones referidas en imp. subj.)"]
+];
+
+// {{wrong|right|n}}: n = order in errors; errors: [topic 1–9, why, English]
+const TEXTS = [
+{
+  title: "Correr para conocer gente: los clubes de running son el nuevo bar",
+  kind: "Reportaje con testimonios · personas ficticias",
+  paras: [
+    "Hace unos años, para conocer gente se salía de bares. / {{Corriendo|Correr|0}} en grupo se ha convertido en la forma favorita de ligar de muchos jóvenes en Madrid y en Londres. / Muchos {{han dejado salir|han dejado de salir|1}} de copas los jueves para quedar a las siete en el Retiro. / Las plazas para la carrera de Navidad del club más famoso ya están {{agotado|agotadas|2}}.",
+    "**Lucía, 29 años:** «{{Empecé correr|Empecé a correr|3}} en septiembre porque una amiga me lo recomendó. / Cuando {{fui|iba|4}} al gimnasio, nunca hablaba con nadie; aquí, en cambio, todo el mundo charla mientras corre. / La segunda semana, un chico me preguntó si {{quiero|quería|5}} tomar un café después. / Llevo tres meses corriendo con ellos y ya tengo un grupo de amigos.»",
+    "«Mi madre espera que {{conoceré|conozca|6}} a alguien así, claro. / El club pidió a los nuevos que {{traigan|trajeran|7}} una camiseta naranja el primer día, para reconocernos. / Si {{habría sabido|hubiera sabido|8}} que era tan divertido, me habría apuntado hace años.»"
+  ],
+  errors: [
+    [2, "El gerundio no puede ser sujeto: para nombrar una actividad se usa el infinitivo.", "<i><b>Running</b> in a group has become…</i>: el <i>-ing</i> inglés como sustantivo = infinitivo en español."],
+    [5, "<i>Dejar de</i> + infinitivo = dejar de hacer algo. <i>Dejar salir</i> = permitir salir.", "<i>They've <b>stopped going</b> out</i>."],
+    [3, "<i>Estar</i> + participio = resultado terminado; el participio concuerda: <i>las plazas</i> → <i>agotadas</i>.", "<i>The places are <b>sold out</b></i>: en inglés no hay concordancia."],
+    [4, "<i>Empezar a</i> + infinitivo: la preposición es obligatoria.", "<i>I <b>started running</b></i>: ni gerundio ni infinitivo sin <i>a</i>."],
+    [6, "<i>Cuando</i> + hábito en el pasado (<i>nunca hablaba</i>) → imperfecto. <i>Fui</i> sería una sola vez.", "<i>When I <b>went</b> / used to go to the gym</i>: el <i>simple past</i> inglés sirve para hábitos; el indefinido, no."],
+    [1, "Discurso referido: la pregunta se hizo en el pasado y el momento ya pasó → imperfecto.", "<i>He asked me if I <b>wanted</b></i>: igual que en inglés."],
+    [7, "<i>Esperar que</i> (deseo) → pres. subj., nunca futuro.", "<i>My mum hopes I <b>will meet</b></i>: el <i>will</i> es la trampa."],
+    [9, "El primer verbo manda: <i>pidió</i> (pasado) → imp. subj.", "<i>The club asked new members <b>to bring</b></i>."],
+    [8, "Pasado irreal: <i>si</i> + <i>hubiera</i> + participio → <i>habría</i> + participio. Nunca <i>habría</i> después de <i>si</i>.", "<i>If I <b>had known</b>, I <b>would have</b> joined</i>."]
+  ],
+  traps: [["Llevo tres meses corriendo con ellos", "<i>Llevar</i> + tiempo + gerundio: acción que continúa hasta hoy."],
+          ["una amiga me lo recomendó", "Indefinido: una sola vez."],
+          ["me habría apuntado hace años", "<i>Habría</i> + participio en la otra mitad de la frase con <i>si</i>: correcto."]]
+},
+{
+  title: "«En Madrid todavía nadie desayuna baklava»",
+  kind: "Entrevista · personaje ficticio",
+  paras: [
+    "Elif Kaya (Estambul, 1994) era abogada en Londres y hoy tiene una pastelería turca en el barrio de Salamanca.",
+    "**¿Por qué cambió de vida?**",
+    "Mi jefe no me {{dejaba de salir|dejaba salir|0}} nunca antes de las nueve de la noche, y un día dije basta. / Cuando era pequeña, mi abuela {{hizo|hacía|1}} baklava todos los domingos. / Siempre me pedía que {{use|usara|2}} mantequilla de verdad. / Ojalá {{habría empezado|hubiera empezado|3}} antes.",
+    "**¿Cómo fueron los comienzos?**",
+    "Cuando llegué a Madrid, no conocía a nadie. / El casero me dijo que el local {{ha sido|había sido|4}} una librería durante cuarenta años, y lo mantuve así: hay libros en todas las paredes. / No esperaba que a los madrileños les {{gustaba|gustara|5}} tanto el pistacho.",
+    "**¿Y su día a día?**",
+    "A las ocho de la mañana ya {{tengo hecho|tengo hechas|6}} todas las bandejas del día. / Lo único: {{sigo no entendiendo|sigo sin entender|7}} por qué aquí se cena tan tarde. / Y ahora {{estoy a punto abrir|estoy a punto de abrir|8}} una segunda tienda, en Chamberí."
+  ],
+  errors: [
+    [5, "<i>Dejar</i> + infinitivo = permitir. <i>Dejar de</i> + infinitivo = parar.", "<i>My boss never <b>let</b> me leave</i>."],
+    [6, "<i>Cuando era pequeña … todos los domingos</i> = hábito → imperfecto.", "<i>My grandmother <b>made</b> / used to make baklava every Sunday</i>."],
+    [9, "El primer verbo manda: <i>pedía</i> (pasado) → imp. subj.", "<i>She asked me <b>to use</b> real butter</i>."],
+    [8, "Deseo sobre el pasado: <i>ojalá</i> + <i>hubiera</i> + participio. Nunca condicional.", "<i>I wish I <b>had started</b></i>: no se traduce con <i>would have</i>."],
+    [1, "Discurso referido en pasado: perfecto → pluscuamperfecto (<i>había sido</i>).", "<i>He told me the shop <b>had been</b> a bookshop</i>."],
+    [7, "<i>No esperaba que</i> (expectativa en pasado) → imp. subj.", "<i>I didn't expect people <b>to like</b> pistachio so much</i>."],
+    [3, "<i>Tener</i> + participio = trabajo terminado; concuerda con el objeto: <i>las bandejas</i> → <i>hechas</i>.", "<i>I've already <b>got</b> all the trays <b>done</b></i>."],
+    [2, "«Todavía no»: <i>seguir sin</i> + infinitivo, no <i>seguir no</i> + gerundio.", "<i>I <b>still don't understand</b></i>: calco de <i>still not understanding</i>."],
+    [4, "<i>Estar a punto de</i> + infinitivo: acción que todavía no ha pasado; la preposición es obligatoria.", "<i>I'm <b>about to open</b></i>."]
+  ],
+  traps: [["Cuando llegué a Madrid, no conocía a nadie", "<i>Cuando</i> + hecho único → indefinido; la situación de fondo, imperfecto."],
+          ["un día dije basta", "Indefinido: una sola vez."],
+          ["era abogada en Londres y hoy tiene", "Imperfecto para describir una etapa pasada."]]
+},
+{
+  title: "El menú del día, ahora en tupper",
+  kind: "Noticia adaptada (The Objective, 29 de noviembre de 2026, con datos de Worldpanel) · testimonios ficticios",
+  paras: [
+    "Los españoles siguen comiendo fuera casi tanto como antes, pero de otra manera. / Según los datos de la consultora Worldpanel hasta septiembre, el número de comidas dentro y fuera de casa apenas ha bajado un 0,4 % respecto al año pasado. / La novedad es que mucha gente {{ha vuelto comer|ha vuelto a comer|0}} en la oficina: compra el menú en el restaurante y se lo lleva.",
+    "**Manolo, dueño de un bar en Chamberí:** «{{Llevo trabajar|Llevo trabajando|1}} aquí quince años. / Cuando {{empezaba|empecé|2}}, en 2011, casi nadie pedía para llevar. / Hoy, a la una, ya {{llevamos vendido|llevamos vendidos|3}} ochenta menús, y casi todos en tupper. / Al principio mi socio no quería que {{vendamos|vendiéramos|4}} para llevar. / Pero si no {{habríamos cambiado|hubiéramos cambiado|5}}, habríamos cerrado.»",
+    "«Por la mañana {{dejo preparando|dejo preparadas|6}} las raciones y a mediodía solo hay que calentar. / La semana pasada un cliente me dijo que {{volverá|volvería|7}} el lunes con toda su oficina, pero no vino. / Ojalá la gente {{vuelve|vuelva|8}} a sentarse a comer tranquila; cuando hace bueno, la terraza todavía se llena.»"
+  ],
+  errors: [
+    [4, "<i>Volver a</i> + infinitivo = hacer algo otra vez; la preposición es obligatoria.", "<i>People have <b>gone back to eating</b></i>: ni gerundio ni infinitivo sin <i>a</i>."],
+    [2, "<i>Llevar</i> + tiempo + gerundio: acción que continúa hasta hoy.", "<i>I've <b>been working</b> here for fifteen years</i>: el <i>present perfect continuous</i> inglés."],
+    [6, "<i>Cuando</i> + hecho único (empezó un día concreto, en 2011) → indefinido.", "<i>When I <b>started</b></i>."],
+    [3, "<i>Llevar</i> + participio = cantidad terminada hasta ahora; concuerda: <i>ochenta menús</i> → <i>vendidos</i>.", "<i>We've <b>sold</b> eighty set menus <b>so far</b></i>."],
+    [9, "El primer verbo manda: <i>no quería</i> (pasado) → imp. subj.", "<i>My partner didn't want us <b>to sell</b></i>."],
+    [8, "Pasado irreal: <i>si</i> + <i>hubiera</i> + participio. <i>Habríamos</i> va solo en la otra mitad (<i>habríamos cerrado</i>).", "<i>If we <b>hadn't changed</b>, we <b>would have</b> closed</i>."],
+    [5, "<i>Dejar</i> + participio = dejar algo hecho; concuerda: <i>las raciones</i> → <i>preparadas</i>.", "<i>I <b>leave</b> the portions <b>ready</b></i>."],
+    [1, "Discurso referido: futuro → condicional, porque lo dijo en el pasado y no se cumplió.", "<i>He told me he <b>would come back</b></i>: igual que en inglés."],
+    [7, "<i>Ojalá</i> + deseo posible → pres. subj.", "<i>I hope people <b>sit down</b> again</i>."]
+  ],
+  traps: [["Los españoles siguen comiendo fuera", "<i>Seguir</i> + gerundio: acción que continúa."],
+          ["cuando hace bueno, la terraza todavía se llena", "<i>Cuando</i> + hábito en presente → indicativo."],
+          ["habríamos cerrado", "<i>Habría</i> + participio en la otra mitad de la frase con <i>si</i>: correcto."]]
+}];
+
+document.getElementById('tlist').innerHTML = TOPICS.map(([n, r, b], i) => `<div class="tp"><div class="n">${i + 1}</div><div><b>${n}</b><div class="r">${r}</div></div><div class="b">${b}</div></div>`).join('');
+let cur = 0;
+const nav = document.getElementById('tabs'), main = document.getElementById('main');
+TEXTS.forEach((t, i) => { const b = document.createElement('button'); b.textContent = t.tab || 'Texto ' + (i + 1); b.onclick = () => show(i); nav.appendChild(b); });
+
+function plain(s){ return s.replace(/\{\{([^|]+)\|[^|]+\|\d+\}\}/g, '$1').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+
+function show(i){
+  cur = i;
+  [...nav.children].forEach((b, j) => b.classList.toggle('on', j === i));
+  const t = TEXTS[i];
+  let html = `<div class="card article"><h2>${t.title}</h2><div class="muted">${t.kind}</div>`;
+  t.paras.forEach(p => {
+    html += '<p>' + p.split(' / ').map(s => {
+      const m = s.match(/\{\{[^|]+\|[^|]+\|(\d+)\}\}/);
+      return `<span class="s" data-e="${m ? m[1] : ''}">${plain(s)}</span>`;
+    }).join(' ') + '</p>';
+  });
+  html += `<div class="btns"><button class="btn" id="check">Comprobar</button><button class="btn ghost" id="reset">Empezar de nuevo</button></div></div>
+  <div id="sol" class="hidden"></div>`;
+  main.innerHTML = html;
+  main.querySelectorAll('.s').forEach(s => s.onclick = () => { if (!main.dataset.done) s.classList.toggle('picked'); });
+  document.getElementById('check').onclick = check;
+  document.getElementById('reset').onclick = () => { delete main.dataset.done; show(cur); };
+  delete main.dataset.done;
+}
+
+function check(){
+  main.dataset.done = 1;
+  const t = TEXTS[cur]; let hits = 0, falses = 0; const found = [];
+  main.querySelectorAll('.s').forEach(s => {
+    const err = s.dataset.e !== '', picked = s.classList.contains('picked');
+    s.classList.remove('picked');
+    if (err) { s.classList.add(picked ? 'hit' : 'miss'); if (picked) { hits++; found[+s.dataset.e] = true; } }
+    else if (picked) { s.classList.add('false'); falses++; }
+  });
+  let sents = [];
+  t.paras.forEach(p => p.split(' / ').forEach(s => { const m = s.match(/\{\{([^|]+)\|([^|]+)\|(\d+)\}\}/); if (m) sents[+m[3]] = s; }));
+  let html = `<div class="card"><h3>Soluciones</h3><p class="count">Has encontrado ${hits} de 9${falses ? ` · ${falses} frase${falses > 1 ? 's' : ''} correcta${falses > 1 ? 's' : ''} marcada${falses > 1 ? 's' : ''} como error` : ''}.</p>`;
+  t.errors.forEach(([tp, why, en], k) => {
+    const s = sents[k].replace(/\*\*(.+?)\*\*/g, '$1')
+      .replace(/\{\{([^|]+)\|([^|]+)\|\d+\}\}/, '<span class="wr">$1</span> <span class="ok">$2</span>');
+    html += `<div class="row"><div class="topic">Tema ${tp} · ${TOPICS[tp-1][0]}</div><div>${k + 1}. ${s}<span class="tag ${found[k] ? 'y' : 'n'}">${found[k] ? 'encontrado' : 'no lo viste'}</span></div>
+      <p class="why">${why}</p><p class="en">🇬🇧 ${en}</p></div>`;
+  });
+  html += `</div><div class="card"><h3>Parecen errores, pero están bien</h3>` +
+    t.traps.map(([s, w]) => `<div class="row"><div><i>${s}</i></div><p class="why">${w}</p></div>`).join('') + '</div>';
+  const sol = document.getElementById('sol'); sol.innerHTML = html; sol.classList.remove('hidden');
+  sol.scrollIntoView({behavior: 'smooth'});
+}
+show(0);
+</script>
+</body></html>
