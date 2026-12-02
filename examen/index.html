@@ -56,7 +56,7 @@ h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--warm)
 </style></head>
 <body><div class="wrap">
 <header><div class="k">Irmak · Español B1–B2</div><h1>Examen de gramática: 9 temas</h1>
-<p>Cada texto tiene 9 errores, uno de cada tema. Toca las frases que creas que están mal. Antes de comprobar, escribe en papel la frase correcta y la regla, como en el examen.</p>
+<p>Los textos 1–4 tienen 9 errores, uno de cada tema; el texto 5 se centra solo en 4 temas. Toca las frases que creas que están mal. Antes de comprobar, escribe en papel la frase correcta y la regla, como en el examen.</p>
 <a class="back" href="../">← Volver</a></header>
 <details class="card topics"><summary>Los 9 temas del examen ▾</summary><div id="tlist"></div></details>
 <nav id="tabs"></nav>
@@ -176,6 +176,33 @@ const TEXTS = [
           ["Esa noche acabamos cenando en casa", "<i>Acabar</i> + gerundio = <i>to end up doing</i>. No confundir con <i>acabar de</i> + infinitivo (= acabo de hacerlo)."],
           ["De haberlo sabido antes, me habría ahorrado muchos nervios", "<i>De</i> + infinitivo compuesto = <i>si lo hubiera sabido</i>: pasado irreal correcto."],
           ["sigo sin entender por qué", "«Todavía no»: <i>seguir sin</i> + infinitivo."]]
+},
+{
+  tab: "Texto 5 · enfoque",
+  title: "Asunto: ¡Creo que tengo piso en Madrid!",
+  kind: "Correo a una amiga · personas ficticias · solo 4 temas: discurso referido, pres. subj. o imp. subj., cuando + futuro y dos sujetos (que + subj.) · 10 errores",
+  paras: [
+    "¡Hola, Zeynep! / Te escribo desde el tren porque esta mañana he visto por fin un piso en la calle Velázquez, en el barrio de Salamanca. / La agente me dijo que el piso tiene mucha luz, y es verdad: es precioso. / Luego me preguntó si {{he vivido|había vivido|0}} antes en España, y le conté lo de mis prácticas en Valencia. / También me dijo que le {{mando|mandara|1}} las tres últimas nóminas antes del viernes.",
+    "Lo malo es el dueño. / Quería que {{firme|firmara|2}} el contrato antes del lunes, sin leerlo con calma. / Además, me molestó mucho que no me {{contesten|contestaran|3}} en tres días. / Al final la agente me hizo firmar solo la reserva, y el resto lo vemos la semana que viene.",
+    "Ya sabes cómo es mi madre: siempre me pide que {{tuviera|tenga|4}} cuidado con los contratos. / Cuando vivía en Londres, nunca leía la letra pequeña, y así me fue. / Espero {{que yo encuentre|encontrar|5}} también un gimnasio cerca antes de Navidad.",
+    "Cuando {{firmaré|firme|6}} el contrato, te mando fotos de todo. / Y te llamo cuando {{sé|sepa|7}} la fecha de la mudanza. / Quiero {{tú vengas|que vengas|8}} a verme en enero. / Me gustaría que conocieras el mercado de la Paz: te va a encantar. / Mi hermana, por cierto, me manda audios sobre «la madrileña de la familia» que hacen que me {{río|ría|9}} sola en el tren. / Un beso enorme, Selin."
+  ],
+  errors: [
+    ["Discurso referido", "Pregunta de sí / no contada en pasado: <i>si</i> + el tiempo retrocede; perfecto (<i>¿Has vivido…?</i>) → pluscuamperfecto.", "<i>She asked me if I <b>had lived</b> in Spain before</i>: igual que en inglés."],
+    ["Discurso referido", "Una orden contada en pasado (<i>Mándame las nóminas</i>): imperativo → <i>que</i> + imp. subj. El presente de indicativo cuenta un hecho, no una orden.", "<i>She told me <b>to send</b> her</i>: el inglés usa infinitivo; el español, <i>que</i> + subjuntivo (Aula Plus 4 p. 191)."],
+    ["Pres. subj. o imp. subj.", "El primer verbo manda: <i>quería</i> (pasado) → imp. subj. <i>Firme</i> es pres. subj.: iría con <i>quiere</i>.", "<i>He wanted me <b>to sign</b></i>."],
+    ["Pres. subj. o imp. subj.", "<i>Me molestó que</i> (reacción, en pasado) → imp. subj.", "<i>It really annoyed me that they <b>didn't answer</b></i>: en inglés no cambia; en español sí."],
+    ["Pres. subj. o imp. subj.", "Al revés: <i>me pide</i> (presente, hábito) → pres. subj. El imp. subj. solo va detrás de un pasado o un condicional.", "<i>She always asks me <b>to be</b> careful</i>."],
+    ["Dos sujetos: que + subj.", "Un solo sujeto (yo espero, yo encuentro) → infinitivo, sin <i>que</i>. <i>Que</i> + subjuntivo solo cuando hay dos sujetos (<i>espero que tú encuentres</i>).", "<i>I hope <b>to find</b> a gym</i>: aquí el inglés y el español coinciden."],
+    ["Cuando + futuro", "<i>Cuando</i> + acción futura → pres. subj. Nunca futuro detrás de <i>cuando</i>.", "<i>When I <b>sign</b> the contract</i>: el inglés tampoco pone <i>will</i>, pero usa presente; el español, pres. subj."],
+    ["Cuando + futuro", "Todavía no sé la fecha: es futuro → <i>cuando</i> + pres. subj. (<i>sepa</i>). El indicativo (<i>cuando sé</i>) sería un hábito.", "<i>I'll call you when I <b>know</b></i>: el presente inglés es la trampa."],
+    ["Dos sujetos: que + subj.", "Dos sujetos (yo quiero, tú vienes) → <i>quiero <b>que</b> vengas</i>. Sin <i>que</i> no hay frase.", "<i>I want <b>you to come</b></i>: en español no se puede decir con infinitivo ni sin <i>que</i>."],
+    ["Dos sujetos: que + subj.", "<i>Hacer que</i> + otro sujeto → subjuntivo; presente (<i>hacen</i>) → pres. subj. (<i>ría</i>). También vale <i>me hacen reír</i>.", "<i>They <b>make me laugh</b></i>: <i>make someone do</i> = <i>hacer que alguien haga</i>."]
+  ],
+  traps: [["La agente me dijo que el piso tiene mucha luz", "Discurso referido: si lo que se dijo sigue siendo verdad, puede quedarse en presente (Aula Plus 4 p. 191). <i>Tenía</i> también es correcto."],
+          ["la agente me hizo firmar solo la reserva", "<i>Hacer</i> + pronombre + infinitivo es correcto (= <i>hizo que firmara</i>)."],
+          ["Cuando vivía en Londres, nunca leía la letra pequeña", "<i>Cuando</i> + pasado (hábito) → indicativo. El subjuntivo con <i>cuando</i> es solo para el futuro."],
+          ["Me gustaría que conocieras el mercado de la Paz", "Condicional (<i>me gustaría</i>) → imp. subj. Dos sujetos: yo quiero, tú conoces."]]
 }];
 
 document.getElementById('tlist').innerHTML = TOPICS.map(([n, r, b], i) => `<div class="tp"><div class="n">${i + 1}</div><div><b>${n}</b><div class="r">${r}</div></div><div class="b">${b}</div></div>`).join('');
@@ -216,11 +243,11 @@ function check(){
   });
   let sents = [];
   t.paras.forEach(p => p.split(' / ').forEach(s => { const m = s.match(/\{\{([^|]+)\|([^|]+)\|(\d+)\}\}/); if (m) sents[+m[3]] = s; }));
-  let html = `<div class="card"><h3>Soluciones</h3><p class="count">Has encontrado ${hits} de 9${falses ? ` · ${falses} frase${falses > 1 ? 's' : ''} correcta${falses > 1 ? 's' : ''} marcada${falses > 1 ? 's' : ''} como error` : ''}.</p>`;
+  let html = `<div class="card"><h3>Soluciones</h3><p class="count">Has encontrado ${hits} de ${t.errors.length}${falses ? ` · ${falses} frase${falses > 1 ? 's' : ''} correcta${falses > 1 ? 's' : ''} marcada${falses > 1 ? 's' : ''} como error` : ''}.</p>`;
   t.errors.forEach(([tp, why, en], k) => {
     const s = sents[k].replace(/\*\*(.+?)\*\*/g, '$1')
       .replace(/\{\{([^|]+)\|([^|]+)\|\d+\}\}/, '<span class="wr">$1</span> <span class="ok">$2</span>');
-    html += `<div class="row"><div class="topic">Tema ${tp} · ${TOPICS[tp-1][0]}</div><div>${k + 1}. ${s}<span class="tag ${found[k] ? 'y' : 'n'}">${found[k] ? 'encontrado' : 'no lo viste'}</span></div>
+    html += `<div class="row"><div class="topic">${typeof tp === 'number' ? `Tema ${tp} · ${TOPICS[tp-1][0]}` : tp}</div><div>${k + 1}. ${s}<span class="tag ${found[k] ? 'y' : 'n'}">${found[k] ? 'encontrado' : 'no lo viste'}</span></div>
       <p class="why">${why}</p><p class="en">🇬🇧 ${en}</p></div>`;
   });
   html += `</div><div class="card"><h3>Parecen errores, pero están bien</h3>` +
