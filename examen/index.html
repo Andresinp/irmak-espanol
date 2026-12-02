@@ -56,7 +56,7 @@ h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--warm)
 </style></head>
 <body><div class="wrap">
 <header><div class="k">Irmak · Español B1–B2</div><h1>Examen de gramática: 9 temas</h1>
-<p>Los textos 1–4 tienen 9 errores, uno de cada tema; el texto 5 se centra solo en 4 temas. Toca las frases que creas que están mal. Antes de comprobar, escribe en papel la frase correcta y la regla, como en el examen.</p>
+<p>Los textos 1–4 tienen 9 errores, uno de cada tema, como en la teoría; el texto 5 se centra solo en 4 temas. Toca las frases que creas que están mal. Antes de comprobar, escribe en papel la frase correcta y la regla, como en el examen.</p>
 <a class="back" href="../">← Volver</a></header>
 <details class="card topics"><summary>Los 9 temas del examen ▾</summary><div id="tlist"></div></details>
 <nav id="tabs"></nav>
@@ -64,15 +64,15 @@ h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--warm)
 </div>
 <script>
 const TOPICS = [
-  ["Discurso referido", "Contado en pasado, los tiempos retroceden: presente → imperfecto; perfecto / indefinido → pluscuamperfecto; futuro → condicional. Preguntas de sí / no con <i>si</i>.", "Aula Internacional Plus 4, Más gramática «Discurso referido», pp. 190–192"],
+  ["Discurso referido", "<i>dijo · contó · preguntó · pidió que</i>: presente → imperfecto · perfecto / indefinido → pluscuamperfecto · futuro → condicional · <i>va a</i> → <i>iba a</i> · orden → imp. subj. Preguntas de sí / no con <i>si</i>.", "Aula Internacional Plus 4, Más gramática «Discurso referido», pp. 190–192"],
   ["Gerundio = acción en curso", "<i>estar / llevar / seguir</i> + gerundio. El gerundio nunca es sustantivo (<i>Correr es…</i>, no <i>*Corriendo es…</i>). «Todavía no»: <i>seguir sin</i> + infinitivo.", "Students' Basic Grammar 24E p. 100 y 39C–D pp. 188–190; Aula Plus 3 U2 (llevar / seguir + gerundio)"],
   ["Participio = acción terminada", "<i>tener / llevar / estar</i> + participio. Concuerda con el objeto: <i>las tengo hechas, llevamos vendidos 80</i>.", "Students' Basic Grammar 24G p. 102 (Una cosa terminada. La tengo terminada)"],
   ["Verbo + a / de + infinitivo", "<b>a</b>: <i>ir a, empezar a, volver a</i> · <b>de</b>: <i>acabar de, estar a punto de, dejar de</i> · <b>que</b>: <i>tener que</i>. ¡No olvides la preposición!", "Students' Basic Grammar 39A–B pp. 185–187; Aula Plus 3 U2 (empezar a, volver a, acabar de)"],
   ["Dejar +", "<i>dejar de</i> + inf. = parar (<i>stop</i>) · <i>dejar</i> + inf. = permitir (<i>let</i>) · <i>dejar</i> + participio = dejar algo hecho · <i>dejar</i> + nombre (<i>dejé mi trabajo</i>).", "Aula Plus 3 U2, «Dejar y dejar de»"],
   ["Cuando", "Acción en el futuro → <i>cuando</i> + pres. subj. (<i>cuando llegue</i>). Presente o pasado → indicativo; en pasado, hábito → imperfecto (<i>cuando era niña, iba…</i>), una vez → indefinido (<i>cuando llegué…</i>).", "Students' Basic Grammar Imperfecto / Indefinido pp. 126–132 y 42E p. 235"],
-  ["Expectativa, deseo y opinión", "<i>esperar que, querer que, ojalá</i> → subjuntivo. <i>No esperaba que</i> → imp. subj. <i>Creo que</i> + indicativo · <i>no creo que</i> + subjuntivo.", "Students' Basic Grammar 33B p. 158; Aula Plus 4 («No esperaba que hiciera tanto frío»)"],
+  ["Expectativa, deseo y opinión", "<i>espero que, quiero que, ojalá, no creo que</i> → pres. subj. · <i>me gustaría que, (no) esperaba que</i> → imp. subj. · <i>creo que</i> → indicativo · un solo sujeto → infinitivo.", "Students' Basic Grammar 33B p. 158; Aula Plus 4 («No esperaba que hiciera tanto frío»)"],
   ["Pasado irreal", "<i>si</i> + <i>hubiera</i> + participio → <i>habría</i> + participio. <i>Ojalá hubiera</i> + participio. Nunca <i>habría</i> después de <i>si</i>.", "Students' Basic Grammar 29C p. 150; Aula Plus 5 («Si hubiera sido profesor…»)"],
-  ["Hacer que alguien haga algo", "Dos sujetos → <i>que</i> + subjuntivo. El primer verbo manda: presente → pres. subj. (<i>me pide que venga</i>); pasado → imp. subj. (<i>me pidió que viniera</i>).", "Students' Basic Grammar 33 (correspondencia de tiempos); Aula Plus 4 p. 192 (peticiones referidas en imp. subj.)"]
+  ["Hacer que alguien haga algo", "<i>pedir, querer, hacer, decir (orden) que</i>: dos sujetos → <i>que</i> + subjuntivo. El primer verbo manda: presente → pres. subj. (<i>me pide que venga</i>); pasado → imp. subj. (<i>me pidió que viniera</i>).", "Students' Basic Grammar 33 (correspondencia de tiempos); Aula Plus 4 p. 192 (peticiones referidas en imp. subj.)"]
 ];
 
 // {{wrong|right|n}}: n = order in errors; errors: [topic 1–9, why, English]
@@ -81,23 +81,23 @@ const TEXTS = [
   title: "Correr para conocer gente: los clubes de running son el nuevo bar",
   kind: "Reportaje con testimonios · personas ficticias",
   paras: [
-    "Hace unos años, para conocer gente se salía de bares. / {{Corriendo|Correr|0}} en grupo se ha convertido en la forma favorita de ligar de muchos jóvenes en Madrid y en Londres. / Muchos {{han dejado salir|han dejado de salir|1}} de copas los jueves para quedar a las siete en el Retiro. / Las plazas para la carrera de Navidad del club más famoso ya están {{agotado|agotadas|2}}.",
-    "**Lucía, 29 años:** «{{Empecé correr|Empecé a correr|3}} en septiembre porque una amiga me lo recomendó. / Cuando {{fui|iba|4}} al gimnasio, nunca hablaba con nadie; aquí, en cambio, todo el mundo charla mientras corre. / La segunda semana, un chico me preguntó si {{quiero|quería|5}} tomar un café después. / Llevo tres meses corriendo con ellos y ya tengo un grupo de amigos.»",
+    "Hace unos años, para conocer gente se salía de bares. / Correr en grupo se ha convertido en la forma favorita de ligar de muchos jóvenes en Madrid y en Londres. / Muchos {{han dejado salir|han dejado de salir|0}} de copas los jueves para quedar a las siete en el Retiro. / Las plazas para la carrera de Navidad del club más famoso ya están {{agotado|agotadas|1}}.",
+    "**Lucía, 29 años:** «{{Empecé correr|Empecé a correr|2}} en septiembre porque una amiga me lo recomendó. / Cuando iba al gimnasio, nunca hablaba con nadie; aquí, en cambio, todo el mundo charla mientras corre. / Eso sí, {{sigo ir|sigo yendo|3}} al gimnasio los martes, por las pesas. / La segunda semana, un chico me preguntó si {{quiero|quería|4}} tomar un café después. / Cuando {{acabaremos|acabemos|5}} la carrera de Navidad, vamos a ir todos a cenar.»",
     "«Mi madre espera que {{conoceré|conozca|6}} a alguien así, claro. / El club pidió a los nuevos que {{traigan|trajeran|7}} una camiseta naranja el primer día, para reconocernos. / Si {{habría sabido|hubiera sabido|8}} que era tan divertido, me habría apuntado hace años.»"
   ],
   errors: [
-    [2, "El gerundio no puede ser sujeto: para nombrar una actividad se usa el infinitivo.", "<i><b>Running</b> in a group has become…</i>: el <i>-ing</i> inglés como sustantivo = infinitivo en español."],
-    [5, "<i>Dejar de</i> + infinitivo = dejar de hacer algo. <i>Dejar salir</i> = permitir salir.", "<i>They've <b>stopped going</b> out</i>."],
+    [5, "<i>Dejar de</i> + infinitivo = parar (<i>stop</i>). <i>Dejar</i> + infinitivo = permitir (<i>let</i>): «han permitido salir» no tiene sentido.", "<i>They've <b>stopped going</b> out</i>."],
     [3, "<i>Estar</i> + participio = resultado terminado; el participio concuerda: <i>las plazas</i> → <i>agotadas</i>.", "<i>The places are <b>sold out</b></i>: en inglés no hay concordancia."],
-    [4, "<i>Empezar a</i> + infinitivo: la preposición es obligatoria.", "<i>I <b>started running</b></i>: ni gerundio ni infinitivo sin <i>a</i>."],
-    [6, "<i>Cuando</i> + hábito en el pasado (<i>nunca hablaba</i>) → imperfecto. <i>Fui</i> sería una sola vez.", "<i>When I <b>went</b> / used to go to the gym</i>: el <i>simple past</i> inglés sirve para hábitos; el indefinido, no."],
-    [1, "Discurso referido: la pregunta se hizo en el pasado y el momento ya pasó → imperfecto.", "<i>He asked me if I <b>wanted</b></i>: igual que en inglés."],
-    [7, "<i>Esperar que</i> (deseo) → pres. subj., nunca futuro.", "<i>My mum hopes I <b>will meet</b></i>: el <i>will</i> es la trampa."],
-    [9, "El primer verbo manda: <i>pidió</i> (pasado) → imp. subj.", "<i>The club asked new members <b>to bring</b></i>."],
+    [4, "<i>Empezar <b>a</b></i> + infinitivo: la preposición es obligatoria.", "<i>I <b>started running</b></i>: ni gerundio ni infinitivo sin <i>a</i>."],
+    [2, "<i>Seguir</i> + <b>gerundio</b> = todavía lo hago. Nunca <i>seguir</i> + infinitivo.", "<i>I <b>still go</b> / keep going to the gym</i>."],
+    [1, "Discurso referido: la pregunta («¿Quieres…?») está en <b>presente</b> → al contarla en pasado pasa a <b>imperfecto</b>.", "<i>He asked me if I <b>wanted</b></i>: igual que en inglés (<i>want → wanted</i>)."],
+    [6, "<i>Cuando</i> + acción <b>futura</b> → <b>pres. subj.</b> Nunca futuro detrás de <i>cuando</i>.", "<i>When we <b>finish</b> the race</i>: el inglés tampoco pone <i>will</i>."],
+    [7, "<i>Esperar que</i> (deseo) → <b>pres. subj.</b>, nunca futuro.", "<i>My mum hopes I <b>will meet</b></i>: el <i>will</i> es la trampa."],
+    [9, "Hacer que alguien haga algo: el club pide, los nuevos traen (dos sujetos) → <i>que</i> + subj. El primer verbo está en pasado (<i>pidió</i>) → <b>imp. subj.</b>", "<i>The club asked new members <b>to bring</b></i>: en inglés, infinitivo; en español, <i>que</i> + subjuntivo."],
     [8, "Pasado irreal: <i>si</i> + <i>hubiera</i> + participio → <i>habría</i> + participio. Nunca <i>habría</i> después de <i>si</i>.", "<i>If I <b>had known</b>, I <b>would have</b> joined</i>."]
   ],
-  traps: [["Llevo tres meses corriendo con ellos", "<i>Llevar</i> + tiempo + gerundio: acción que continúa hasta hoy."],
-          ["una amiga me lo recomendó", "Indefinido: una sola vez."],
+  traps: [["Correr en grupo se ha convertido", "Para nombrar una actividad se usa el infinitivo (nunca <i>*Corriendo en grupo…</i>)."],
+          ["Cuando iba al gimnasio, nunca hablaba con nadie", "<i>Cuando</i> + pasado → indicativo; es un hábito → imperfecto."],
           ["me habría apuntado hace años", "<i>Habría</i> + participio en la otra mitad de la frase con <i>si</i>: correcto."]]
 },
 {
@@ -106,7 +106,7 @@ const TEXTS = [
   paras: [
     "Elif Kaya (Estambul, 1994) era abogada en Londres y hoy tiene una pastelería turca en el barrio de Salamanca.",
     "**¿Por qué cambió de vida?**",
-    "Mi jefe no me {{dejaba de salir|dejaba salir|0}} nunca antes de las nueve de la noche, y un día dije basta. / Cuando era pequeña, mi abuela {{hizo|hacía|1}} baklava todos los domingos. / Siempre me pedía que {{use|usara|2}} mantequilla de verdad. / Ojalá {{habría empezado|hubiera empezado|3}} antes.",
+    "Mi jefe no me {{dejaba de salir|dejaba salir|0}} nunca antes de las nueve de la noche, y un día dije basta. / Cuando era pequeña, mi abuela {{hizo|hacía|1}} baklava todos los domingos. / Siempre {{me quería usar|quería que usara|2}} mantequilla de verdad. / Ojalá {{habría empezado|hubiera empezado|3}} antes.",
     "**¿Cómo fueron los comienzos?**",
     "Cuando llegué a Madrid, no conocía a nadie. / El casero me dijo que el local {{ha sido|había sido|4}} una librería durante cuarenta años, y lo mantuve así: hay libros en todas las paredes. / No esperaba que a los madrileños les {{gustaba|gustara|5}} tanto el pistacho.",
     "**¿Y su día a día?**",
@@ -115,10 +115,10 @@ const TEXTS = [
   errors: [
     [5, "<i>Dejar</i> + infinitivo = permitir. <i>Dejar de</i> + infinitivo = parar.", "<i>My boss never <b>let</b> me leave</i>."],
     [6, "<i>Cuando era pequeña … todos los domingos</i> = hábito → imperfecto.", "<i>My grandmother <b>made</b> / used to make baklava every Sunday</i>."],
-    [9, "El primer verbo manda: <i>pedía</i> (pasado) → imp. subj.", "<i>She asked me <b>to use</b> real butter</i>."],
+    [9, "Hacer que alguien haga algo: ella quiere, yo uso (dos sujetos) → <i>querer que</i> + subj.; <i>quería</i> (pasado) → <b>imp. subj.</b> <i>Me quería usar</i> significa otra cosa.", "<i>She always wanted <b>me to use</b> real butter</i>: el calco del inglés no funciona en español."],
     [8, "Deseo sobre el pasado: <i>ojalá</i> + <i>hubiera</i> + participio. Nunca condicional.", "<i>I wish I <b>had started</b></i>: no se traduce con <i>would have</i>."],
-    [1, "Discurso referido en pasado: perfecto → pluscuamperfecto (<i>había sido</i>).", "<i>He told me the shop <b>had been</b> a bookshop</i>."],
-    [7, "<i>No esperaba que</i> (expectativa en pasado) → imp. subj.", "<i>I didn't expect people <b>to like</b> pistachio so much</i>."],
+    [1, "Discurso referido: lo que dijo estaba en <b>perfecto</b> («ha sido una librería») → al contarlo pasa a <b>pluscuamperfecto</b> (<i>había sido</i>).", "<i>He told me the shop <b>had been</b> a bookshop</i>: <i>has been → had been</i>."],
+    [7, "<i>No esperaba que</i> (expectativa en pasado) → <b>imp. subj.</b>", "<i>I didn't expect people <b>to like</b> pistachio so much</i>."],
     [3, "<i>Tener</i> + participio = trabajo terminado; concuerda con el objeto: <i>las bandejas</i> → <i>hechas</i>.", "<i>I've already <b>got</b> all the trays <b>done</b></i>."],
     [2, "«Todavía no»: <i>seguir sin</i> + infinitivo, no <i>seguir no</i> + gerundio.", "<i>I <b>still don't understand</b></i>: calco de <i>still not understanding</i>."],
     [4, "<i>Estar a punto de</i> + infinitivo: acción que todavía no ha pasado; la preposición es obligatoria.", "<i>I'm <b>about to open</b></i>."]
@@ -132,21 +132,22 @@ const TEXTS = [
   kind: "Noticia adaptada (The Objective, 29 de noviembre de 2026, con datos de Worldpanel) · testimonios ficticios",
   paras: [
     "Los españoles siguen comiendo fuera casi tanto como antes, pero de otra manera. / Según los datos de la consultora Worldpanel hasta septiembre, el número de comidas dentro y fuera de casa apenas ha bajado un 0,4 % respecto al año pasado. / La novedad es que mucha gente {{ha vuelto comer|ha vuelto a comer|0}} en la oficina: compra el menú en el restaurante y se lo lleva.",
-    "**Manolo, dueño de un bar en Chamberí:** «{{Llevo trabajar|Llevo trabajando|1}} aquí quince años. / Cuando {{empezaba|empecé|2}}, en 2011, casi nadie pedía para llevar. / Hoy, a la una, ya {{llevamos vendido|llevamos vendidos|3}} ochenta menús, y casi todos en tupper. / Al principio mi socio no quería que {{vendamos|vendiéramos|4}} para llevar. / Pero si no {{habríamos cambiado|hubiéramos cambiado|5}}, habríamos cerrado.»",
-    "«Por la mañana {{dejo preparando|dejo preparadas|6}} las raciones y a mediodía solo hay que calentar. / La semana pasada un cliente me dijo que {{volverá|volvería|7}} el lunes con toda su oficina, pero no vino. / Ojalá la gente {{vuelve|vuelva|8}} a sentarse a comer tranquila; cuando hace bueno, la terraza todavía se llena.»"
+    "**Manolo, dueño de un bar en Chamberí:** «{{Llevo trabajar|Llevo trabajando|1}} aquí quince años. / Cuando {{empezaba|empecé|2}}, en 2011, casi nadie pedía para llevar. / Hoy, a la una, ya {{llevamos vendido|llevamos vendidos|3}} ochenta menús, y casi todos en tupper. / Al principio mi socio no quería vender para llevar, pero la subida de precios {{hizo que cambiamos|hizo que cambiáramos|4}} de idea. / Si no {{habríamos cambiado|hubiéramos cambiado|5}}, habríamos cerrado.»",
+    "«Por la mañana {{dejo preparando|dejo preparadas|6}} las raciones y a mediodía solo hay que calentar. / La semana pasada un cliente me dijo que {{volverá|volvería|7}} el lunes con toda su oficina, pero no vino. / No creo que la gente {{vuelve|vuelva|8}} a comer tranquila entre semana; eso sí, cuando hace bueno, la terraza todavía se llena.»"
   ],
   errors: [
     [4, "<i>Volver a</i> + infinitivo = hacer algo otra vez; la preposición es obligatoria.", "<i>People have <b>gone back to eating</b></i>: ni gerundio ni infinitivo sin <i>a</i>."],
     [2, "<i>Llevar</i> + tiempo + gerundio: acción que continúa hasta hoy.", "<i>I've <b>been working</b> here for fifteen years</i>: el <i>present perfect continuous</i> inglés."],
     [6, "<i>Cuando</i> + hecho único (empezó un día concreto, en 2011) → indefinido.", "<i>When I <b>started</b></i>."],
     [3, "<i>Llevar</i> + participio = cantidad terminada hasta ahora; concuerda: <i>ochenta menús</i> → <i>vendidos</i>.", "<i>We've <b>sold</b> eighty set menus <b>so far</b></i>."],
-    [9, "El primer verbo manda: <i>no quería</i> (pasado) → imp. subj.", "<i>My partner didn't want us <b>to sell</b></i>."],
+    [9, "Hacer que alguien haga algo: la subida de precios hace, nosotros cambiamos (dos sujetos) → <i>hacer que</i> + subj.; <i>hizo</i> (pasado) → <b>imp. subj.</b>", "<i>Rising prices <b>made us change</b> our minds</i>."],
     [8, "Pasado irreal: <i>si</i> + <i>hubiera</i> + participio. <i>Habríamos</i> va solo en la otra mitad (<i>habríamos cerrado</i>).", "<i>If we <b>hadn't changed</b>, we <b>would have</b> closed</i>."],
     [5, "<i>Dejar</i> + participio = dejar algo hecho; concuerda: <i>las raciones</i> → <i>preparadas</i>.", "<i>I <b>leave</b> the portions <b>ready</b></i>."],
-    [1, "Discurso referido: futuro → condicional, porque lo dijo en el pasado y no se cumplió.", "<i>He told me he <b>would come back</b></i>: igual que en inglés."],
-    [7, "<i>Ojalá</i> + deseo posible → pres. subj.", "<i>I hope people <b>sit down</b> again</i>."]
+    [1, "Discurso referido: lo que dijo estaba en <b>futuro</b> («volveré») → al contarlo pasa a <b>condicional</b>; además, no se cumplió.", "<i>He told me he <b>would come back</b></i>: igual que en inglés."],
+    [7, "Opinión <b>negativa</b> (<i>no creo que</i>) → <b>pres. subj.</b> Con <i>creo que</i> sería indicativo (<i>creo que vuelve</i>).", "<i>I don't think people <b>will go back</b></i>: en inglés el verbo no cambia; en español, sí."]
   ],
   traps: [["Los españoles siguen comiendo fuera", "<i>Seguir</i> + gerundio: acción que continúa."],
+          ["mi socio no quería vender para llevar", "Un solo sujeto (él quiere, él vende) → infinitivo, sin <i>que</i>."],
           ["cuando hace bueno, la terraza todavía se llena", "<i>Cuando</i> + hábito en presente → indicativo."],
           ["habríamos cerrado", "<i>Habría</i> + participio en la otra mitad de la frase con <i>si</i>: correcto."]]
 },
@@ -156,19 +157,19 @@ const TEXTS = [
   kind: "Columna de opinión · autora ficticia · más difícil: los errores están escondidos en frases largas, a veces es una sola letra o una preposición, y hay 6 trampas",
   paras: [
     "Llevaba dos semanas {{intentado|intentando|0}} conseguir mesa para seis en un japonés del barrio de Salamanca, y empezaba a pensar que era más fácil comprarse un piso. / Ese mes ya llevaba reservadas tres mesas en otros sitios, por si acaso, y ninguna era la que yo quería. / En Estambul, cuando me {{apeteció|apetecía|1}} pescado, llamaba a un sitio de Arnavutköy y me guardaban la mesa de siempre, sin preguntas.",
-    "Aquí todo es un examen. / Hace un mes, en otro restaurante, la chica del teléfono me preguntó a qué hora {{llegaremos|llegaríamos|2}}, porque a las diez y media daban la mesa a otros. / Me dijo que la llamara si nos retrasábamos, y eso hice. / Aun así, cuando llegamos, las mesas de la terraza ya las tenían {{reservado|reservadas|3}} para un grupo de doce. / El encargado no nos {{dejó de entrar|dejó entrar|4}} ni siquiera para tomar algo en la barra. / Lo que más me molestó fue que nos {{cobren|cobraran|5}} la señal de veinte euros por persona.",
-    "Esa noche acabamos cenando en casa. / Estaba {{a punto a|a punto de|6}} rendirme también con el japonés cuando una amiga me pasó el truco: escribirles por Instagram a las nueve de la mañana. / Funcionó, y si no {{había escrito|hubiera escrito|7}} aquel mensaje, me habría quedado sin cena de cumpleaños. / De haberlo sabido antes, me habría ahorrado muchos nervios. / Espero que para el año que viene alguien ya {{habrá inventado|haya inventado|8}} una aplicación que funcione de verdad. / Mientras tanto, sigo sin entender por qué en esta ciudad cenar fuera se ha convertido en un deporte de riesgo."
+    "Aquí todo es un examen. / Hace un mes, en otro restaurante, la chica del teléfono me preguntó a qué hora {{llegaremos|llegaríamos|2}}, porque a las diez y media daban la mesa a otros. / Me dijo que la llamara si nos retrasábamos, y eso hice. / Aun así, cuando llegamos, las mesas de la terraza ya las tenían {{reservado|reservadas|3}} para un grupo de doce. / El encargado no nos {{dejó de entrar|dejó entrar|4}} ni siquiera para tomar algo en la barra. / Encima, nos pidió que {{paguemos|pagáramos|5}} igualmente la señal de veinte euros por persona.",
+    "Esa noche acabamos cenando en casa. / Estaba {{a punto a|a punto de|6}} rendirme también con el japonés cuando una amiga me pasó el truco: escribirles por Instagram a las nueve de la mañana. / Funcionó, y si no {{había escrito|hubiera escrito|7}} aquel mensaje, me habría quedado sin cena de cumpleaños. / De haberlo sabido antes, me habría ahorrado muchos nervios. / Espero que el año que viene alguien {{inventará|invente|8}} una aplicación que funcione de verdad. / Mientras tanto, sigo sin entender por qué en esta ciudad cenar fuera se ha convertido en un deporte de riesgo."
   ],
   errors: [
     [2, "<i>Llevar</i> + tiempo + <b>gerundio</b> (<i>-ando</i>): la acción seguía en curso. <i>Intentado</i> es participio (acción terminada): una sola letra cambia el tema.", "<i>I'd <b>been trying</b> for two weeks</i>: el <i>past perfect continuous</i> inglés = <i>llevaba</i> + gerundio."],
     [6, "<i>Cuando</i> + hábito en el pasado → imperfecto. La pista está en la otra mitad: <i>llamaba</i>, <i>me guardaban</i> (cada vez que me apetecía). <i>Apeteció</i> sería una sola vez.", "<i>Whenever I <b>fancied</b> fish</i>: el <i>simple past</i> inglés sirve para hábitos; el indefinido, no."],
-    [1, "Discurso referido: la pregunta (<i>¿A qué hora llegaréis?</i>) se hizo hace un mes y esa cena ya pasó → el futuro pasa a condicional.", "<i>She asked me what time we <b>would arrive</b></i>: igual que en inglés; <i>will</i> → <i>would</i>."],
+    [1, "Discurso referido: la pregunta estaba en <b>futuro</b> («¿A qué hora llegaréis?») → al contarla pasa a <b>condicional</b>; esa cena ya pasó.", "<i>She asked me what time we <b>would arrive</b></i>: igual que en inglés; <i>will</i> → <i>would</i>."],
     [3, "<i>Tener</i> + participio = resultado terminado; concuerda con el objeto, aunque esté lejos: <i>las mesas … las</i> → <i>reservadas</i>.", "<i>They had the tables <b>booked</b></i>: en inglés no hay concordancia; en español el pronombre <i>las</i> te avisa."],
     [5, "<i>Dejar</i> + infinitivo = permitir (<i>let</i>). <i>Dejar de</i> + infinitivo = parar (<i>stop</i>): «no paró de entrar» no tiene sentido aquí.", "<i>The manager didn't <b>let</b> us in</i>."],
-    [9, "El primer verbo manda, aunque esté escondido en <i>lo que más me molestó fue que…</i>: <i>molestó</i> (pasado) → imp. subj.", "<i>What annoyed me most was that they <b>charged</b> us</i>: en inglés no cambia la forma; en español, sí."],
+    [9, "Hacer que alguien haga algo: él pide, nosotros pagamos (dos sujetos) → <i>que</i> + subj. El primer verbo está en pasado (<i>pidió</i>) → <b>imp. subj.</b>, no pres. subj.", "<i>He asked us <b>to pay</b> the deposit anyway</i>."],
     [4, "<i>Estar a punto <b>de</b></i> + infinitivo: acción que todavía no ha pasado. La preposición es <i>de</i>, no <i>a</i>.", "<i>I was <b>about to</b> give up</i>: el <i>to</i> inglés empuja a poner <i>a</i>."],
     [8, "Pasado irreal: <i>si</i> + <b>imp. subj.</b> compuesto (<i>hubiera</i> + participio). El pluscuamperfecto de indicativo (<i>había escrito</i>) cuenta un hecho real, no una hipótesis.", "<i>If I <b>hadn't sent</b> that message</i>: <i>had</i> + participio parece <i>había</i>, pero en una condición irreal es <i>hubiera</i>."],
-    [7, "<i>Esperar que</i> (deseo) → subjuntivo, nunca futuro. Acción terminada antes de un momento futuro → pret. perfecto de subjuntivo: <i>haya inventado</i>.", "<i>I hope someone <b>will have invented</b></i>: el <i>will have</i> es la trampa."]
+    [7, "<i>Esperar que</i> (deseo) → <b>pres. subj.</b>, nunca futuro, aunque hable del año que viene.", "<i>I hope someone <b>will invent</b></i>: el <i>will</i> es la trampa."]
   ],
   traps: [["Ese mes ya llevaba reservadas tres mesas", "<i>Llevar</i> + participio = cantidad terminada hasta ese momento; concuerda con <i>mesas</i>. Compara con el error 1: <i>llevaba intentando</i> (en curso)."],
           ["Me dijo que la llamara si nos retrasábamos", "Discurso referido de una orden (<i>Llámame si os retrasáis</i>): imperativo → imp. subj. (<i>llamara</i>); la condición real pasa a imperfecto de indicativo (Aula Plus 4 p. 191)."],
@@ -180,24 +181,24 @@ const TEXTS = [
 {
   tab: "Texto 5 · enfoque",
   title: "Asunto: ¡Creo que tengo piso en Madrid!",
-  kind: "Correo a una amiga · personas ficticias · solo 4 temas: discurso referido, pres. subj. o imp. subj., cuando + futuro y dos sujetos (que + subj.) · 10 errores",
+  kind: "Correo a una amiga · personas ficticias · solo 4 temas: 1 discurso referido, 6 cuando, 7 expectativa y deseo, 9 hacer que alguien haga algo · 10 errores",
   paras: [
     "¡Hola, Zeynep! / Te escribo desde el tren porque esta mañana he visto por fin un piso en la calle Velázquez, en el barrio de Salamanca. / La agente me dijo que el piso tiene mucha luz, y es verdad: es precioso. / Luego me preguntó si {{he vivido|había vivido|0}} antes en España, y le conté lo de mis prácticas en Valencia. / También me dijo que le {{mando|mandara|1}} las tres últimas nóminas antes del viernes.",
-    "Lo malo es el dueño. / Quería que {{firme|firmara|2}} el contrato antes del lunes, sin leerlo con calma. / Además, me molestó mucho que no me {{contesten|contestaran|3}} en tres días. / Al final la agente me hizo firmar solo la reserva, y el resto lo vemos la semana que viene.",
+    "Lo malo es el dueño. / Quería que {{firme|firmara|2}} el contrato antes del lunes, sin leerlo con calma. / Además, no esperaba que {{tarde|tardara|3}} tres días en contestarme. / Al final la agente me hizo firmar solo la reserva, y el resto lo vemos la semana que viene.",
     "Ya sabes cómo es mi madre: siempre me pide que {{tuviera|tenga|4}} cuidado con los contratos. / Cuando vivía en Londres, nunca leía la letra pequeña, y así me fue. / Espero {{que yo encuentre|encontrar|5}} también un gimnasio cerca antes de Navidad.",
     "Cuando {{firmaré|firme|6}} el contrato, te mando fotos de todo. / Y te llamo cuando {{sé|sepa|7}} la fecha de la mudanza. / Quiero {{tú vengas|que vengas|8}} a verme en enero. / Me gustaría que conocieras el mercado de la Paz: te va a encantar. / Mi hermana, por cierto, me manda audios sobre «la madrileña de la familia» que hacen que me {{río|ría|9}} sola en el tren. / Un beso enorme, Selin."
   ],
   errors: [
-    ["Discurso referido", "Pregunta de sí / no contada en pasado: <i>si</i> + el tiempo retrocede; perfecto (<i>¿Has vivido…?</i>) → pluscuamperfecto.", "<i>She asked me if I <b>had lived</b> in Spain before</i>: igual que en inglés."],
-    ["Discurso referido", "Una orden contada en pasado (<i>Mándame las nóminas</i>): imperativo → <i>que</i> + imp. subj. El presente de indicativo cuenta un hecho, no una orden.", "<i>She told me <b>to send</b> her</i>: el inglés usa infinitivo; el español, <i>que</i> + subjuntivo (Aula Plus 4 p. 191)."],
-    ["Pres. subj. o imp. subj.", "El primer verbo manda: <i>quería</i> (pasado) → imp. subj. <i>Firme</i> es pres. subj.: iría con <i>quiere</i>.", "<i>He wanted me <b>to sign</b></i>."],
-    ["Pres. subj. o imp. subj.", "<i>Me molestó que</i> (reacción, en pasado) → imp. subj.", "<i>It really annoyed me that they <b>didn't answer</b></i>: en inglés no cambia; en español sí."],
-    ["Pres. subj. o imp. subj.", "Al revés: <i>me pide</i> (presente, hábito) → pres. subj. El imp. subj. solo va detrás de un pasado o un condicional.", "<i>She always asks me <b>to be</b> careful</i>."],
-    ["Dos sujetos: que + subj.", "Un solo sujeto (yo espero, yo encuentro) → infinitivo, sin <i>que</i>. <i>Que</i> + subjuntivo solo cuando hay dos sujetos (<i>espero que tú encuentres</i>).", "<i>I hope <b>to find</b> a gym</i>: aquí el inglés y el español coinciden."],
-    ["Cuando + futuro", "<i>Cuando</i> + acción futura → pres. subj. Nunca futuro detrás de <i>cuando</i>.", "<i>When I <b>sign</b> the contract</i>: el inglés tampoco pone <i>will</i>, pero usa presente; el español, pres. subj."],
-    ["Cuando + futuro", "Todavía no sé la fecha: es futuro → <i>cuando</i> + pres. subj. (<i>sepa</i>). El indicativo (<i>cuando sé</i>) sería un hábito.", "<i>I'll call you when I <b>know</b></i>: el presente inglés es la trampa."],
-    ["Dos sujetos: que + subj.", "Dos sujetos (yo quiero, tú vienes) → <i>quiero <b>que</b> vengas</i>. Sin <i>que</i> no hay frase.", "<i>I want <b>you to come</b></i>: en español no se puede decir con infinitivo ni sin <i>que</i>."],
-    ["Dos sujetos: que + subj.", "<i>Hacer que</i> + otro sujeto → subjuntivo; presente (<i>hacen</i>) → pres. subj. (<i>ría</i>). También vale <i>me hacen reír</i>.", "<i>They <b>make me laugh</b></i>: <i>make someone do</i> = <i>hacer que alguien haga</i>."]
+    [1, "Pregunta de sí / no → <i>si</i>. Estaba en <b>perfecto</b> («¿Has vivido…?») → al contarla pasa a <b>pluscuamperfecto</b>.", "<i>She asked me if I <b>had lived</b> in Spain before</i>: igual que en inglés."],
+    [1, "Una orden contada en pasado (<i>Mándame las nóminas</i>): imperativo → <i>que</i> + imp. subj. El presente de indicativo cuenta un hecho, no una orden.", "<i>She told me <b>to send</b> her</i>: el inglés usa infinitivo; el español, <i>que</i> + subjuntivo (Aula Plus 4 p. 191)."],
+    [9, "Hacer que alguien haga algo: él quiere, yo firmo (dos sujetos). <i>Quería</i> (pasado) → <b>imp. subj.</b> <i>Firme</i> es pres. subj.: iría con <i>quiere</i>.", "<i>He wanted me <b>to sign</b></i>."],
+    [7, "<i>No esperaba que</i> (expectativa en pasado) → <b>imp. subj.</b> <i>Tarde</i> es pres. subj.: iría con <i>no espero que</i>.", "<i>I didn't expect him <b>to take</b> three days</i>."],
+    [9, "Hacer que alguien haga algo, al revés: <i>me pide</i> (presente) → <b>pres. subj.</b> El imp. subj. solo va detrás de un pasado o un condicional.", "<i>She always asks me <b>to be</b> careful</i>."],
+    [7, "Un solo sujeto (yo espero, yo encuentro) → infinitivo, sin <i>que</i>. <i>Que</i> + subjuntivo solo cuando hay dos sujetos (<i>espero que tú encuentres</i>).", "<i>I hope <b>to find</b> a gym</i>: aquí el inglés y el español coinciden."],
+    [6, "<i>Cuando</i> + acción futura → pres. subj. Nunca futuro detrás de <i>cuando</i>.", "<i>When I <b>sign</b> the contract</i>: el inglés tampoco pone <i>will</i>, pero usa presente; el español, pres. subj."],
+    [6, "Todavía no sé la fecha: es futuro → <i>cuando</i> + pres. subj. (<i>sepa</i>). El indicativo (<i>cuando sé</i>) sería un hábito.", "<i>I'll call you when I <b>know</b></i>: el presente inglés es la trampa."],
+    [9, "Dos sujetos (yo quiero, tú vienes) → <i>quiero <b>que</b> vengas</i>. Sin <i>que</i> no hay frase.", "<i>I want <b>you to come</b></i>: en español no se puede decir con infinitivo ni sin <i>que</i>."],
+    [9, "<i>Hacer que</i> + otro sujeto → subjuntivo; presente (<i>hacen</i>) → pres. subj. (<i>ría</i>). También vale <i>me hacen reír</i>.", "<i>They <b>make me laugh</b></i>: <i>make someone do</i> = <i>hacer que alguien haga</i>."]
   ],
   traps: [["La agente me dijo que el piso tiene mucha luz", "Discurso referido: si lo que se dijo sigue siendo verdad, puede quedarse en presente (Aula Plus 4 p. 191). <i>Tenía</i> también es correcto."],
           ["la agente me hizo firmar solo la reserva", "<i>Hacer</i> + pronombre + infinitivo es correcto (= <i>hizo que firmara</i>)."],
