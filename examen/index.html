@@ -56,7 +56,7 @@ h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--warm)
 </style></head>
 <body><div class="wrap">
 <header><div class="k">Irmak · Español B1–B2</div><h1>Examen de gramática: 9 temas</h1>
-<p>Los textos 1–4 tienen 9 errores, uno de cada tema, como en la teoría; el texto 5 se centra solo en 4 temas. Toca las frases que creas que están mal. Antes de comprobar, escribe en papel la frase correcta y la regla, como en el examen.</p>
+<p>Los textos 1–4 y 6–8 tienen 9 errores, uno de cada tema, como en la teoría; el texto 5 se centra solo en 4 temas. Toca las frases que creas que están mal. Antes de comprobar, escribe en papel la frase correcta y la regla, como en el examen.</p>
 <a class="back" href="../">← Volver</a></header>
 <details class="card topics"><summary>Los 9 temas del examen ▾</summary><div id="tlist"></div></details>
 <nav id="tabs"></nav>
@@ -204,7 +204,85 @@ const TEXTS = [
           ["la agente me hizo firmar solo la reserva", "<i>Hacer</i> + pronombre + infinitivo es correcto (= <i>hizo que firmara</i>)."],
           ["Cuando vivía en Londres, nunca leía la letra pequeña", "<i>Cuando</i> + pasado (hábito) → indicativo. El subjuntivo con <i>cuando</i> es solo para el futuro."],
           ["Me gustaría que conocieras el mercado de la Paz", "Condicional (<i>me gustaría</i>) → imp. subj. Dos sujetos: yo quiero, tú conoces."]]
+},
+{
+  title: "Mi primer invierno en Madrid: lo que nadie me contó",
+  kind: "Entrada de blog · autora ficticia",
+  paras: [
+    "Llegué a Madrid en octubre con una maleta y muchas ideas equivocadas. / Antes de venir, una amiga española me dijo que el invierno {{va a ser|iba a ser|0}} suave, «casi como en Estambul». / Mentira: llevo desde noviembre {{dormir|durmiendo|1}} con dos mantas y un pijama de lana. / Si alguien me {{habría avisado|hubiera avisado|2}}, habría traído un abrigo de verdad.",
+    "**1. Los horarios.** Las primeras semanas, cuando {{salí|salía|3}} a cenar con mis compañeros de trabajo, nunca nos sentábamos antes de las diez. / A medianoche todos {{empezaban de|empezaban a|4}} pedir postres, y yo me dormía en la silla. / Me gustaría que los restaurantes {{abren|abrieran|5}} la cocina un poco antes, aunque sé que es imposible.",
+    "**2. Los vecinos.** Mi vecina del segundo siempre tiene las plantas del rellano {{regado|regadas|6}} y perfectas, y me saluda por mi nombre. / En cambio, la obra de enfrente hace que me {{despertara|despierte|7}} a las ocho todas las mañanas, sábados incluidos. / Cuando me fui a Estambul en Navidad, {{dejé pagando|dejé pagado|8}} el alquiler de enero, por si acaso.",
+    "**3. Lo bueno.** Dicen que en abril Madrid es otra ciudad. / Cuando llegue la primavera, quiero probar todas las terrazas del barrio. / Espero comprobarlo pronto."
+  ],
+  errors: [
+    [1, "Discurso referido: lo que dijo estaba con <i>va a</i> («va a ser suave») → al contarlo pasa a <b><i>iba a</i></b>; además, no fue verdad.", "<i>She told me the winter <b>was going to be</b> mild</i>: igual que en inglés."],
+    [2, "<i>Llevar</i> + tiempo + <b>gerundio</b>: acción que sigue hasta hoy. Nunca <i>llevar</i> + infinitivo.", "<i>I've <b>been sleeping</b> with two blankets since November</i>."],
+    [8, "Pasado irreal: <i>si</i> + <i>hubiera</i> + participio → <i>habría</i> + participio. Nunca <i>habría</i> después de <i>si</i>.", "<i>If someone <b>had warned</b> me, I <b>would have</b> brought…</i>"],
+    [6, "<i>Cuando</i> + pasado: <i>las primeras semanas … nunca nos sentábamos</i> = hábito → imperfecto. <i>Salí</i> sería una sola vez.", "<i>Whenever I <b>went out</b> for dinner</i>."],
+    [4, "<i>Empezar <b>a</b></i> + infinitivo. La preposición es <i>a</i>, no <i>de</i>.", "<i>Everyone <b>started ordering</b> desserts</i>."],
+    [7, "<i>Me gustaría que</i> (condicional) → <b>imp. subj.</b> Nunca indicativo.", "<i>I'd like restaurants <b>to open</b> earlier</i>: en inglés, infinitivo; en español, <i>que</i> + imp. subj."],
+    [3, "<i>Tener</i> + participio = resultado terminado; concuerda con el objeto: <i>las plantas</i> → <i>regadas</i>.", "<i>She always has the plants <b>watered</b></i>: en inglés no hay concordancia."],
+    [9, "Hacer que alguien haga algo: la obra hace, yo me despierto (dos sujetos) → <i>que</i> + subj. El primer verbo está en <b>presente</b> (<i>hace</i>) → <b>pres. subj.</b>, no imp. subj.", "<i>The building works <b>make me wake up</b> at eight</i>."],
+    [5, "<i>Dejar</i> + <b>participio</b> = dejar algo hecho antes de irse. El gerundio (<i>pagando</i>) es acción en curso.", "<i>I <b>left</b> January's rent <b>paid</b></i>."]
+  ],
+  traps: [["Antes de venir, una amiga", "Preposición + infinitivo (<i>antes de venir</i>): correcto."],
+          ["habría traído un abrigo de verdad", "<i>Habría</i> + participio en la otra mitad de la frase con <i>si</i>: correcto."],
+          ["Cuando me fui a Estambul en Navidad", "<i>Cuando</i> + hecho único en pasado → indefinido."],
+          ["Cuando llegue la primavera", "<i>Cuando</i> + acción futura → pres. subj.: correcto."],
+          ["Espero comprobarlo pronto", "Un solo sujeto (yo espero, yo compruebo) → infinitivo, sin <i>que</i>."]]
+},
+{
+  title: "Tándem: aprender idiomas con una caña",
+  kind: "Reportaje con testimonios · bar y personas ficticios",
+  paras: [
+    "Los jueves por la tarde, el bar La Tertulia, en Lavapiés, se llena de gente que habla dos idiomas a la vez. / Es un intercambio: media hora en español y media hora en inglés, turco o japonés. / El grupo {{acaba cumplir|acaba de cumplir|0}} diez años. / Este otoño los organizadores ya llevan {{apuntado|apuntadas|1}} más de doscientas personas.",
+    "**Sophie, 31 años, Londres:** «Llevo dos años en Madrid, pero al principio solo hablaba inglés en el trabajo. / Un día mi jefa me dijo que {{tengo|tenía|2}} que mejorar mi español si quería un ascenso. / Por eso vengo aquí: mi compañero de tándem sigue {{corregir|corrigiendo|3}} todos mis errores, y eso me encanta. / Cuando {{apruebo|apruebe|4}} el DELE en junio, voy a invitar a todo el grupo a cañas.»",
+    "**Kerem, 27 años, Ankara:** «En la academia, la profesora siempre nos decía que {{hablamos|habláramos|5}} con nativos, pero yo era muy tímido. / Desde que vengo los jueves, {{he dejado tener|he dejado de tener|6}} miedo a equivocarme. / Si no me {{había apuntado|hubiera apuntado|7}}, nunca habría conocido a mis mejores amigos de Madrid. / Ojalá mi español {{será|sea|8}} algún día tan bueno como el inglés de Sophie.»",
+    "Cuando empezó, en 2016, solo venían diez personas; hoy hay lista de espera. / Por eso los organizadores quieren abrir otro grupo los domingos."
+  ],
+  errors: [
+    [4, "<i>Acabar <b>de</b></i> + infinitivo = acaba de pasar. Sin <i>de</i>, no funciona.", "<i>The group <b>has just turned</b> ten</i>."],
+    [3, "<i>Llevar</i> + participio = cantidad terminada hasta ahora; concuerda: <i>doscientas personas</i> → <i>apuntadas</i>.", "<i>They've <b>signed up</b> over two hundred people <b>so far</b></i>."],
+    [1, "Discurso referido: lo que dijo estaba en <b>presente</b> («tienes que mejorar») → al contarlo pasa a <b>imperfecto</b>. Por eso también <i>si quería</i>.", "<i>My boss told me I <b>had to</b> improve</i>: <i>have to → had to</i>."],
+    [2, "<i>Seguir</i> + <b>gerundio</b> = todavía lo hace. Ojo, gerundio irregular: <i>corregir → corrigiendo</i>.", "<i>He <b>keeps correcting</b> / still corrects all my mistakes</i>."],
+    [6, "<i>Cuando</i> + acción <b>futura</b> (en junio) → <b>pres. subj.</b> El presente de indicativo (<i>cuando apruebo</i>) sería un hábito.", "<i>When I <b>pass</b> the DELE</i>: el presente inglés es la trampa."],
+    [9, "Hacer que alguien haga algo: <i>decir que</i> como <b>orden</b> (ella dice, nosotros hablamos) → <i>que</i> + subj.; <i>decía</i> (pasado) → <b>imp. subj.</b>", "<i>She told us <b>to speak</b> to native speakers</i>: en inglés, infinitivo; en español, <i>que</i> + imp. subj."],
+    [5, "<i>Dejar <b>de</b></i> + infinitivo = parar (<i>stop</i>). Sin <i>de</i> sería «permitir», y aquí no hay a quién.", "<i>I've <b>stopped being</b> afraid of making mistakes</i>."],
+    [8, "Pasado irreal: <i>si</i> + <i>hubiera</i> + participio. El pluscuamperfecto de indicativo (<i>había apuntado</i>) cuenta un hecho real, no una hipótesis.", "<i>If I <b>hadn't signed up</b>, I'd never <b>have met</b>…</i>"],
+    [7, "<i>Ojalá</i> + <b>pres. subj.</b> (deseo posible). Nunca futuro.", "<i>I hope my Spanish <b>will be</b>…</i>: el <i>will</i> es la trampa."]
+  ],
+  traps: [["Llevo dos años en Madrid", "<i>Llevar</i> + tiempo + lugar: no hace falta gerundio."],
+          ["si quería un ascenso", "Discurso referido: la condición («si quieres») también pasa a imperfecto."],
+          ["Desde que vengo los jueves", "<i>Desde que</i> + presente (hábito que sigue) → indicativo."],
+          ["Cuando empezó, en 2016, solo venían diez personas", "<i>Cuando</i> + hecho único → indefinido; la situación, imperfecto."],
+          ["los organizadores quieren abrir otro grupo", "Un solo sujeto (ellos quieren, ellos abren) → infinitivo."]]
+},
+{
+  title: "Crónica de mi primera boda española",
+  kind: "Crónica personal · personas ficticias",
+  paras: [
+    "El sábado pasado fui a mi primera boda española: se casaba Marta, mi compañera de piso, en un pueblo de Segovia. / Semanas antes, Marta me había dicho que la fiesta {{durará|duraría|0}} hasta el amanecer, y no exageraba. / Antes de salir de casa, le mandé a mi madre una foto del vestido: «Espero que te {{gustará|guste|1}}». / Me contestó con tres corazones, que en mi familia significa que sí.",
+    "La ceremonia fue corta y muy emocionante. / Los novios lo tenían todo {{organizando|organizado|2}}: autobuses desde Madrid, un abanico para cada invitada y una mesa de dulces. / En la foto de grupo, la fotógrafa quería que todos {{saltamos|saltáramos|3}} a la vez, y tuvimos que repetirla seis veces. / Luego vino la cena: cinco platos, y cuando ya no podía más, trajeron cordero.",
+    "A la una {{íbamos irnos|íbamos a irnos|4}} a dormir, pero empezó a sonar una canción de los ochenta y nadie se movió. / A las cuatro, los abuelos de Marta seguían {{bailado|bailando|5}} en el centro de la pista. / Yo {{dejé bailar|dejé de bailar|6}} a las cinco porque me dolían los pies. / Ojalá {{habría llevado|hubiera llevado|7}} unas zapatillas en el bolso, como las chicas del pueblo.",
+    "Volvimos a Madrid en el autobús de las seis, cantando. / Cuando me {{casaré|case|8}} (si me caso algún día), quiero una boda exactamente así, pero con baklava de postre."
+  ],
+  errors: [
+    [1, "Discurso referido: lo que dijo estaba en <b>futuro</b> («durará hasta el amanecer») → al contarlo pasa a <b>condicional</b>.", "<i>Marta had told me the party <b>would last</b> until dawn</i>: <i>will → would</i>."],
+    [7, "<i>Espero que</i> (deseo) → <b>pres. subj.</b>, nunca futuro.", "<i>I hope you <b>like</b> it</i> / <i>I hope you'll like it</i>: el <i>will</i> es la trampa."],
+    [3, "<i>Tener</i> + <b>participio</b> = trabajo terminado. El gerundio (<i>organizando</i>) sería acción en curso. Con <i>todo</i>, el participio va en masculino singular.", "<i>They had everything <b>organised</b></i>."],
+    [9, "Hacer que alguien haga algo: ella quiere, nosotros saltamos (dos sujetos) → <i>que</i> + subj.; <i>quería</i> (pasado) → <b>imp. subj.</b>", "<i>She wanted us all <b>to jump</b> at the same time</i>."],
+    [4, "<i>Ir <b>a</b></i> + infinitivo: la preposición es obligatoria. <i>Íbamos a</i> = plan en el pasado que no pasó.", "<i>We <b>were going to</b> go to bed</i>."],
+    [2, "<i>Seguir</i> + <b>gerundio</b> (<i>-ando</i>): la acción continuaba. <i>Bailado</i> es participio (terminado).", "<i>Marta's grandparents <b>were still dancing</b></i>."],
+    [5, "<i>Dejar <b>de</b></i> + infinitivo = parar (<i>stop</i>). Sin <i>de</i> sería «permitir».", "<i>I <b>stopped dancing</b> at five</i>."],
+    [8, "Deseo sobre el pasado: <i>ojalá</i> + <i>hubiera</i> + participio. Nunca condicional.", "<i>I wish I <b>had brought</b> some trainers</i>: no se traduce con <i>would have</i>."],
+    [6, "<i>Cuando</i> + acción <b>futura</b> → <b>pres. subj.</b> Nunca futuro detrás de <i>cuando</i>.", "<i>When I <b>get married</b></i>: el inglés tampoco pone <i>will</i>."]
+  ],
+  traps: [["se casaba Marta", "Imperfecto para presentar el escenario de la historia."],
+          ["cuando ya no podía más, trajeron cordero", "<i>Cuando</i> + situación (imperfecto) + hecho único (indefinido)."],
+          ["empezó a sonar una canción", "<i>Empezar a</i> + infinitivo: correcto."],
+          ["Volvimos a Madrid", "<i>Volver a</i> + lugar: no es perífrasis, es un sitio."]]
 }];
+
 
 document.getElementById('tlist').innerHTML = TOPICS.map(([n, r, b], i) => `<div class="tp"><div class="n">${i + 1}</div><div><b>${n}</b><div class="r">${r}</div></div><div class="b">${b}</div></div>`).join('');
 let cur = 0;
