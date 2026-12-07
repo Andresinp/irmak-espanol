@@ -1,0 +1,1227 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>¡Eso no es verdad! · Irmak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Engine: speech-map (Eda's Coco). Irmak · mitos. Speaking task: present the film Coco (Aula Internacional Plus 3, unidad 4).
+   One pastel colour per part of the talk, in the order Eda used in class on 2026-11-20:
+   intro = blue, ¿de qué va? = rose, ambientación = mint, personajes = lavender, la historia = magenta,
+   opinión = teal, gramática = butter, conectores = peach */
+:root{
+  --board:#e3e8ed; --dots:#c9d1d9; --surface:#ffffff; --ink:#17212b; --muted:#55636f; --line:#d3dbe2;
+  --in:#2b5a9e; --in-s:#dce8fa;
+  --pr:#a43a2d; --pr-s:#fbe0db;
+  --so:#22744a; --so-s:#d8efe1;
+  --co:#5a44a6; --co-s:#e7e0f9;
+  --hi:#9b2f72; --hi-s:#f8dcec;
+  --op:#0e6c78; --op-s:#d3eef1;
+  --gr:#835c00; --gr-s:#fbf0cb;
+  --cn:#a0501a; --cn-s:#fde3cf;
+  --display:"Poppins","Avenir Next",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+}
+/* Always light: brighter for studying, whatever the device setting. */
+:root{color-scheme:light}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;margin:0}
+body{background:var(--board);color:var(--ink);font-family:var(--body);-webkit-text-size-adjust:100%;overscroll-behavior:none}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+
+/* ---------- bars ---------- */
+.top{position:fixed;left:0;right:0;top:0;z-index:20;padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 8px;
+  display:flex;gap:10px;align-items:center;background:color-mix(in srgb,var(--board) 96%,transparent);
+  border-bottom:1px solid var(--line)}
+.top a.back{color:var(--muted);text-decoration:none;font-size:.9rem;white-space:nowrap}
+.top .ttl{font-family:var(--display);font-weight:800;font-size:1.1rem;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{font:inherit;font-size:.95rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap;min-height:40px}
+.btn.main{background:var(--ink);color:var(--surface);border-color:var(--ink);font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible{outline:2px solid var(--in);outline-offset:2px}
+.nav{position:fixed;left:0;bottom:0;z-index:20;right:0;padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 8px);
+  display:flex;gap:8px;align-items:center;background:color-mix(in srgb,var(--board) 96%,transparent);
+  border-top:1px solid var(--line)}
+.nav .go{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.nav .go::-webkit-scrollbar{display:none}
+.nav .go button{font:inherit;font-size:.9rem;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap;color:var(--ink);background:var(--surface);min-height:40px}
+.nav .go button[data-k="in"]{background:var(--in-s)} .nav .go button[data-k="pr"]{background:var(--pr-s)}
+.nav .go button[data-k="so"]{background:var(--so-s)} .nav .go button[data-k="co"]{background:var(--co-s)}
+.nav .go button[data-k="hi"]{background:var(--hi-s)} .nav .go button[data-k="op"]{background:var(--op-s)}
+.nav .go button[data-k="cn"]{background:var(--cn-s)} .nav .go button[data-k="gr"]{background:var(--gr-s)}
+.nav .go button[data-k="w"]{background:var(--ink);color:var(--surface);font-weight:700}
+.zoom{display:flex;gap:4px}
+.zoom .btn{width:40px;padding:0;font-size:1.2rem;font-weight:700}
+@media (max-width:520px){.top .ttl{visibility:hidden}}
+
+/* ---------- board ---------- */
+#view{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab;
+  background-color:var(--board);background-image:radial-gradient(var(--dots) 1.4px,transparent 1.6px);background-size:28px 28px}
+#view.grabbing{cursor:grabbing}
+#board{position:absolute;left:0;top:0;transform-origin:0 0;display:grid;padding:80px;
+  grid-template-columns:740px 1040px 740px;gap:90px 110px;align-items:start;font-size:21px;line-height:1.5}
+#board.moving{will-change:transform}
+.col{display:grid;gap:40px;align-content:start}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px 28px;display:grid;gap:14px;align-content:start;
+  box-shadow:0 1px 0 rgba(0,0,0,.03),0 8px 24px -14px rgba(20,33,43,.25);cursor:zoom-in}
+.card > h3{font-size:32px;font-weight:800;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.card > h3 small{font:400 18px/1.3 var(--body);color:var(--muted)}
+.kick{font:800 15px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sec{display:grid;gap:4px}
+.sec .kick{margin-bottom:2px}
+.sec h2{font-size:52px;font-weight:800;letter-spacing:-.02em}
+.in .sec .kick,.in h2{color:var(--in)} .pr .sec .kick,.pr h2{color:var(--pr)}
+.so .sec .kick,.so h2{color:var(--so)} .co .sec .kick,.co h2{color:var(--co)}
+.hi .sec .kick,.hi h2{color:var(--hi)} .op .sec .kick,.op h2{color:var(--op)}
+.in{border-top:8px solid var(--in)} .pr{border-top:8px solid var(--pr)} .so{border-top:8px solid var(--so)} .co{border-top:8px solid var(--co)}
+.hi{border-top:8px solid var(--hi)} .op{border-top:8px solid var(--op)}
+.gr{background:var(--gr-s);border-color:transparent}
+.cn{background:var(--cn-s);border-color:transparent}
+
+/* plain tappable list */
+.ls{display:grid;gap:2px}
+.ls .ph{position:relative;padding:6px 10px 6px 30px;border-radius:10px;font-weight:700;font-size:23px;line-height:1.35;cursor:pointer}
+.ls .ph::before{content:"";position:absolute;left:10px;top:.72em;width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.55}
+.in .ls .ph{color:var(--in)} .pr .ls .ph{color:var(--pr)} .so .ls .ph{color:var(--so)} .co .ls .ph{color:var(--co)}
+.hi .ls .ph{color:var(--hi)} .op .ls .ph{color:var(--op)}
+.ph:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+.ph.flash{background:color-mix(in srgb,var(--so) 22%,transparent)}
+.ls .ph i{font-style:normal;font-weight:400;color:var(--muted);font-size:18px}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--surface);border-radius:999px;padding:5px 14px;font-size:19px;cursor:pointer;border:1px solid var(--line)}
+.gr .chip,.cn .chip{border-color:transparent}
+.chip b{font-weight:700}
+.chip i{font-style:normal;color:var(--muted);font-size:16px;margin-left:4px}
+.cn .chip b{color:var(--cn)}
+.end{color:var(--gr);font-weight:800}
+.formula{font-family:var(--display);font-size:26px;font-weight:800;line-height:1.3}
+.formula .p{color:var(--in)} .formula .f{color:var(--gr)}
+.note{font-size:18px;color:var(--muted)}
+.grow2{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:baseline;font-size:20px}
+.grow2 b{font-family:var(--display);font-size:22px;color:var(--gr)}
+
+/* ---------- speaking page (centre) ---------- */
+#k-write{cursor:auto;padding:34px 40px;gap:16px;border:2px solid var(--ink);box-shadow:0 20px 60px -30px rgba(20,33,43,.5)}
+#k-write h2{font-size:48px;font-weight:800}
+.parts{display:flex;flex-wrap:wrap;gap:8px}
+.parts span{border-radius:999px;padding:4px 14px;font-size:18px;font-weight:700}
+.parts .pa{background:var(--in-s);color:var(--in)} .parts .pb{background:var(--pr-s);color:var(--pr)}
+.parts .pc{background:var(--so-s);color:var(--so)} .parts .pd{background:var(--co-s);color:var(--co)}
+.parts .pe{background:var(--hi-s);color:var(--hi)} .parts .pf{background:var(--op-s);color:var(--op)}
+#draft{width:100%;min-height:700px;font:22px/1.75 var(--body);color:var(--ink);border:0;border-radius:12px;padding:20px 24px;resize:none;overflow:hidden;
+  background:repeating-linear-gradient(to bottom,transparent 0 calc(1.75em - 1px),var(--line) calc(1.75em - 1px) 1.75em) var(--board);
+  background-attachment:local;background-position:0 20px}
+#draft:focus-visible{outline:3px solid var(--in);outline-offset:2px}
+.wbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.wc{font-variant-numeric:tabular-nums;font-weight:700;padding:6px 14px;border-radius:999px;font-size:19px;background:var(--board)}
+.wc.ok{background:var(--so-s);color:var(--so)} .wc.over{background:var(--pr-s);color:var(--pr)}
+.paras{font-size:18px;color:var(--muted)}
+#k-write .btn{font-size:18px}
+.parts span.now{outline:3px solid currentColor;outline-offset:2px}
+.rec{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.recb{font:800 28px/1 var(--display);border:0;border-radius:999px;padding:22px 36px;cursor:pointer;background:var(--pr);color:#fff;min-height:72px;
+  box-shadow:0 10px 24px -12px var(--pr)}
+.recb.on{background:var(--ink);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px color-mix(in srgb,var(--pr) 25%,transparent)}}
+@media (prefers-reduced-motion: reduce){.recb.on{animation:none}}
+.clk{font:800 64px/1 var(--display);font-variant-numeric:tabular-nums;display:flex;gap:10px;align-items:baseline}
+.clk .of{font-size:26px;color:var(--muted)}
+.clk.over #clock{color:var(--so)}
+.plan{display:flex;gap:3px;height:12px}
+.plan i{border-radius:4px}
+.plan .pa{background:var(--in)} .plan .pb{background:var(--pr)} .plan .pc{background:var(--so)} .plan .pd{background:var(--co)} .plan .pe{background:var(--hi)} .plan .pf{background:var(--op)}
+.prog{height:16px;border-radius:999px;background:var(--board);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ink);border-radius:999px}
+.live{min-height:1.5em;color:var(--muted);font-style:italic}
+#play{width:100%}
+.dh{font-size:24px;font-weight:800;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:6px}
+.dh small{font:400 17px/1.3 var(--body);color:var(--muted)}
+/* correction of what she said */
+.fixb{font:800 24px/1 var(--display);border:0;border-radius:999px;padding:18px 28px;cursor:pointer;background:var(--so);color:#fff;justify-self:start;min-height:60px}
+.fixb:disabled{opacity:.6;cursor:default}
+.fixbox{display:grid;gap:14px;border-top:2px dashed var(--line);padding-top:16px}
+.fixtext{font-size:21px;line-height:1.85;background:var(--board);border-radius:12px;padding:16px 20px;white-space:pre-wrap}
+.fixtext s{color:var(--pr);text-decoration-thickness:2px}
+.fixtext ins{text-decoration:none;color:var(--so);font-weight:700;background:var(--so-s);border-radius:5px;padding:0 4px;margin-left:3px}
+.fixl .ok{color:var(--so);font-weight:700}
+.fixl small{display:block;color:var(--muted);font-size:16px;line-height:1.35}
+/* what she left out in class */
+.miss{display:grid;gap:10px}
+.miss .t{font:800 14px/1 var(--display);letter-spacing:.12em;text-transform:uppercase}
+.miss .said{display:flex;flex-wrap:wrap;gap:6px}
+.miss .said span{background:var(--so-s);color:var(--so);border-radius:999px;padding:3px 12px;font-size:17px;font-weight:700}
+.miss .ls .ph{color:var(--hi);font-size:20px}
+
+/* ---------- info band (top) ---------- */
+#info{grid-column:1/-1;display:grid;grid-template-columns:.8fr .95fr .95fr 1.35fr 1.25fr;gap:40px;align-items:start}
+.band-h{grid-column:1/-1;display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
+.band-h h2{font-size:64px;font-weight:800;letter-spacing:-.02em}
+.band-h p{font-size:24px;color:var(--muted)}
+.fic{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:19px;align-items:baseline}
+.fic dt{font:800 14px/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fic dd{margin:0;font-weight:700}
+.big{font-family:var(--display);font-size:28px;font-weight:800;line-height:1.2}
+.big em{font-style:normal;color:var(--hi)}
+.dia{display:grid;gap:10px}
+.dia > div{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;font-size:19px}
+.dia .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:#fde3cf}
+.tree{display:grid;gap:0;justify-items:center;text-align:center}
+.tree .gen{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;width:100%}
+.tree .lab{font:800 14px/1.15 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right}
+.tree .ppl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tree .p{background:var(--co-s);color:var(--co);border-radius:12px;padding:6px 12px;font-weight:700;font-size:19px}
+.tree .p.me{background:var(--co);color:#fff}
+.tree .p.dead{background:var(--board);color:var(--ink)}
+.tree .ar{color:var(--co);font:800 22px/1 var(--display);padding-left:162px;justify-self:start}
+.others{display:grid;gap:6px;font-size:19px;border-top:1px solid var(--line);padding-top:12px}
+.others b{font-family:var(--display)}
+.arc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.arc > div{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;font-size:19px;background:var(--board);border-radius:14px;padding:12px}
+.arc .dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 20px/1 var(--display);color:#fff;background:var(--hi)}
+.arc b{font-family:var(--display);font-size:21px}
+
+/* my mistakes from class */
+.err{display:grid;gap:8px}
+.err li{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:19px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px}
+.err li:last-child{border-bottom:0}
+.err s{color:var(--muted);text-decoration-thickness:2px}
+.err .ph{font-weight:700;color:var(--so);border-radius:8px;padding:2px 6px;cursor:pointer}
+
+/* model */
+.para{padding:10px 14px;border-radius:12px;border-left:6px solid;font-size:19px;line-height:1.6}
+.para.p1{border-color:var(--in);background:var(--in-s)} .para.p2{border-color:var(--pr);background:var(--pr-s)}
+.para.p3{border-color:var(--so);background:var(--so-s)} .para.p4{border-color:var(--co);background:var(--co-s)}
+.para.p5{border-color:var(--hi);background:var(--hi-s)} .para.p6{border-color:var(--op);background:var(--op-s)}
+.mt{font-family:var(--display);font-size:28px;font-weight:800}
+.st{font-weight:700}
+.c{color:var(--cn);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.vp{color:var(--gr);font-weight:700}
+.pn{color:var(--in);font-weight:800;background:color-mix(in srgb,var(--in) 12%,transparent);border-radius:4px;padding:0 3px}
+.mkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--muted)}
+.mold .ph{padding:6px 10px;border-radius:10px;font-size:19px;cursor:pointer}
+.mold .ph u{text-decoration:none;color:var(--muted)}
+.mold h4{font:800 14px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;margin-top:6px}
+.checks{display:grid;gap:4px}
+.checks li{position:relative;padding-left:32px;font-size:19px}
+.checks li::before{content:"☐";position:absolute;left:0;top:-3px;font-size:23px;color:var(--op)}
+.qs .ph{color:var(--ink)}
+
+/* toast + help */
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 70px);transform:translate(-50%,-10px);z-index:40;background:var(--ink);color:var(--surface);
+  padding:8px 16px;border-radius:999px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.help{position:fixed;z-index:25;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 76px);transform:translateX(-50%);background:var(--surface);border:1px solid var(--line);
+  border-radius:16px;padding:12px 16px;display:flex;gap:12px;align-items:center;font-size:.95rem;box-shadow:0 10px 30px -16px rgba(0,0,0,.4);width:min(600px,calc(100vw - 32px))}
+.help p{flex:1;line-height:1.4}
+.two{position:fixed;inset:0;z-index:15;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:color-mix(in srgb,var(--ink) 38%,transparent)}
+.two.on{opacity:1}
+.two p{background:var(--surface);color:var(--ink);border-radius:18px;padding:16px 22px;font:700 1.15rem/1.3 var(--body);display:flex;gap:12px;align-items:center;
+  box-shadow:0 12px 40px -16px rgba(0,0,0,.5);max-width:calc(100vw - 32px)}
+.two p span{font-size:1.8rem}
+@media (prefers-reduced-motion: reduce){.toast,.two{transition:none}}
+
+.dict{position:relative;flex:0 1 330px;min-width:0}
+.dict input{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:999px;padding:9px 16px 9px 40px;min-height:40px;outline:none;-webkit-appearance:none;appearance:none}
+.dict input:focus{border-color:var(--in)}
+.dict .dico{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;pointer-events:none;color:var(--muted)}
+.dres{position:absolute;right:0;top:calc(100% + 8px);width:min(400px,calc(100vw - 32px));background:var(--surface);
+  border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 36px rgba(29,36,51,.18);overflow:hidden;z-index:30}
+.dres .dh{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font-size:13px;color:var(--muted);
+  letter-spacing:.06em;text-transform:uppercase;font-weight:700;border-bottom:1px solid var(--line)}
+.dres .dl{max-height:min(50vh,420px);overflow-y:auto}
+.dres button.dr{display:flex;width:100%;gap:10px;align-items:baseline;text-align:left;border:0;background:none;font:inherit;
+  padding:10px 14px;cursor:pointer;color:var(--ink);border-bottom:1px solid var(--line)}
+.dres button.dr:hover,.dres button.dr:focus-visible{background:var(--board);outline:none}
+.dres .es{font-weight:700;font-size:18px}
+.dres .es small{font-weight:400;color:var(--muted);font-size:15px;margin-right:4px}
+.dres .en{color:var(--muted);font-size:15px;margin-left:auto;text-align:right}
+.dres .none{padding:12px 14px;color:var(--muted);font-size:15px}
+.dres a.wr.wr2{font-weight:400;font-size:13.5px;padding:7px 14px;color:var(--muted);border-top:1px solid var(--line)}
+.dres a.wr{display:block;padding:11px 14px;background:var(--board);color:var(--in);font-weight:700;font-size:15px;text-decoration:none}
+@media (max-width:520px){.top .ttl{display:none}.dict{flex:1}}
+@media (max-width:760px){.dres{position:fixed;left:16px;right:16px;width:auto;top:calc(env(safe-area-inset-top,0px) + 64px)}}
+
+/* ---------- Irmak · mitos ---------- */
+:root{--ps:#0e6c78;--ps-s:#d3eef1;--is:#b4462f;--is-s:#fbe0d6;--ind:#2b5a9e;--ind-s:#dce8fa}
+#board{grid-template-columns:1260px 1120px 1260px}
+.branch{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.branch > .ghead{grid-column:1/-1}
+.card:has(details[open]){z-index:2}
+.ghead .gnote{font-size:19px;color:var(--muted)}
+.ghead .gnote a{color:inherit}
+.claim{gap:12px}
+.claim .ctop{display:flex;gap:12px;align-items:center}
+.claim .num{font:800 22px/1 var(--display);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+.claim.in .num{background:var(--in)} .claim.pr .num{background:var(--pr)} .claim.so .num{background:var(--so)} .claim.co .num{background:var(--co)}
+.claim .who{font-size:17px;color:var(--muted);font-weight:700;line-height:1.25}
+.said{margin:0;font:600 24px/1.4 var(--display);letter-spacing:-.005em;padding:14px 18px;border-radius:16px;background:var(--board)}
+.claim.in .said{background:var(--in-s)} .claim.pr .said{background:var(--pr-s)} .claim.so .said{background:var(--so-s)} .claim.co .said{background:var(--co-s)}
+.pick{justify-self:start;font:800 19px/1 var(--display);border:0;border-radius:999px;padding:12px 20px;cursor:pointer;background:var(--ink);color:#fff;min-height:46px}
+.pick.sel{background:var(--so)}
+.st2 .ph{font-size:20px;color:var(--ink)!important;font-weight:400}
+.st2 .ph u{text-decoration:none;font-weight:700}
+.st2 .ph i,.ls .ph i{font-style:normal;color:var(--muted);font-size:17px;font-weight:400}
+em.lab{font:700 13px/1 var(--body);font-style:normal;border-radius:999px;padding:3px 8px;margin-left:6px;vertical-align:2px;white-space:nowrap;background:var(--board);color:var(--muted)}
+em.lab.ps{background:var(--ps-s);color:var(--ps)} em.lab.is{background:var(--is-s);color:var(--is)} em.lab.ind{background:var(--ind-s);color:var(--ind)}
+b.mk{color:var(--cn);font-weight:800}
+details.dd{border-top:1px solid var(--line);padding-top:8px}
+details.dd > summary{cursor:pointer;font:700 18px/1.4 var(--display);list-style:none}
+details.dd > summary::-webkit-details-marker{display:none}
+details.dd p,details.dd li{font-size:18px;line-height:1.5}
+.facts{display:grid;gap:6px;margin:6px 0}
+.facts li{position:relative;padding-left:22px}
+.facts li::before{content:"✓";position:absolute;left:0;color:var(--so);font-weight:800}
+.trapn b{font-family:var(--display)} .trapn i{color:var(--muted);font-size:16px}
+a.src{font-size:15px;color:var(--muted)}
+.model1{border-radius:12px;padding:10px 14px;background:var(--board);cursor:pointer}
+/* top band */
+#info{grid-template-columns:2.1fr 1fr}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tcard{display:grid;gap:2px;background:var(--board);border-radius:16px;padding:14px 16px;font-size:18px}
+.tcard .tic{font-size:30px;line-height:1}
+.tcard b{font:800 22px/1.2 var(--display)} .tcard i{color:var(--muted);font-size:15px}
+.steps{display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;font-size:19px}
+.steps b{font-family:var(--display);font-size:21px;display:block}
+.steps span:not(.sn){color:var(--muted)}
+.steps i{font-style:normal;color:var(--muted);font-size:16px}
+.sn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 19px/1 var(--display);color:#fff}
+.sn.pa{background:var(--in)} .sn.pb{background:var(--pr)} .sn.pc{background:var(--hi)} .sn.pd{background:var(--op)} .sn.pe{background:var(--co)}
+/* speaking page */
+#draft{min-height:460px}
+.modes{display:flex;gap:8px;flex-wrap:wrap}
+.mode{font:700 19px/1 var(--display);border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:12px 18px;cursor:pointer;min-height:46px}
+.mode.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cur{display:grid;gap:10px;border-radius:16px;background:var(--board);padding:14px 18px}
+.cur0{color:var(--muted)}
+.cur .ci{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start}
+.cur .ci .num{font:800 18px/1 var(--display);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--ink)}
+.cur .ci p{font:600 20px/1.4 var(--display)} .cur .ci small{display:block;font:400 16px/1.3 var(--body);color:var(--muted)}
+.cur .ci button{border:0;background:none;font-size:20px;cursor:pointer;color:var(--muted);min-height:40px;min-width:40px}
+.cur .ci button.go{font-size:15px;text-decoration:underline}
+.parts .pa{background:var(--in-s);color:var(--in)} .parts .pb{background:var(--pr-s);color:var(--pr)} .parts .pc{background:var(--hi-s);color:var(--hi)}
+.parts .pd{background:var(--op-s);color:var(--op)} .parts .pe{background:var(--co-s);color:var(--co)}
+.plan .pa{background:var(--in)} .plan .pb{background:var(--pr)} .plan .pc{background:var(--hi)} .plan .pd{background:var(--op)} .plan .pe{background:var(--co)}
+.arg{display:grid;gap:6px;border-radius:16px;padding:14px 18px;font-size:19px}
+.arg.si{background:var(--so-s)} .arg.parte{background:var(--gr-s)} .arg.no{background:var(--pr-s)}
+.arg b.v{font:800 24px/1.2 var(--display)}
+.arg details{font-size:18px} .arg summary{cursor:pointer;font-weight:700}
+/* toolkit */
+.tool{background:var(--gr-s);border-color:transparent}
+.rule{font-size:20px}
+.tt{border-collapse:collapse;width:100%;font-size:18px}
+.tt th{font:800 13px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px}
+.tt td{padding:9px 8px;border-top:1px solid color-mix(in srgb,var(--gr) 22%,transparent);vertical-align:top}
+.tt td.en{color:var(--muted);font-size:16px;width:24%}
+.code{font:800 15px/1 var(--display);border-radius:8px;padding:4px 7px;background:var(--surface);white-space:nowrap}
+.form{display:inline-block;font:700 17px/1.3 var(--display);border-radius:999px;padding:3px 10px;margin-bottom:4px;background:var(--surface)}
+.form.ps,.code.ps{color:var(--ps);background:var(--ps-s)} .form.is,.code.is{color:var(--is);background:var(--is-s)} .form.ind,.code.ind{color:var(--ind);background:var(--ind-s)}
+.ex{display:block;cursor:pointer;border-radius:8px;padding:2px 4px}
+.sub2{font-size:24px;font-weight:800;margin-top:8px} .sub2 small{font:400 16px var(--body);color:var(--muted)}
+.okf{font-weight:700;color:var(--so);cursor:pointer;border-radius:8px;padding:2px 6px}
+.para .pt{display:block;font:800 13px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.mkey{align-items:baseline}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a class="back" href="../">← Irmak · español</a>
+  <span class="ttl">¡Eso no es verdad! · mitos de comida, dietas y Londres</span>
+  <div class="dict" id="dict"><span class="dico">📖</span><input id="dq" type="search" placeholder="Diccionario · English ⇄ español" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Diccionario inglés español">
+  <div class="dres" id="dres" hidden><div class="dh"><span>Toca una palabra: va a tu texto</span></div><div class="dl" id="dl"></div><a class="wr" id="dwr" target="_blank" rel="noopener">WordReference</a><a class="wr wr2" id="dwr2" target="_blank" rel="noopener"></a></div></div>
+  <button class="btn main" data-go="k-write" type="button">🎤 Mi respuesta</button>
+</div>
+
+<div id="view" aria-label="Mapa: arrastra para moverte, pellizca para hacer zoom">
+<div id="board">
+
+
+  <div id="info">
+    <div class="band-h"><h2>¿Dónde está la trampa?</h2><p>Todas estas frases suenan inteligentes. Todas tienen un fallo. Encuéntralo y dilo en español.</p></div>
+    <div class="card" id="k-traps"><h3>Seis trampas típicas <small>para detectarlas rápido</small></h3><div class="tgrid">
+      <div class="tcard"><span class="tic">🔗</span><b>Juntos ≠ causa</b><i>correlation is not causation</i><p>Dos cosas pasan a la vez, pero una no provoca la otra.</p></div>
+      <div class="tcard"><span class="tic">🙋‍♀️</span><b>A mí me funcionó</b><i>anecdote</i><p>Una sola experiencia no demuestra nada.</p></div>
+      <div class="tcard"><span class="tic">🌿</span><b>Natural = sano</b><i>appeal to nature</i><p>Que algo sea natural no significa que sea bueno.</p></div>
+      <div class="tcard"><span class="tic">👥</span><b>Todos / nunca / siempre</b><i>hasty generalisation</i><p>De un caso o un grupo se saca una regla para todos.</p></div>
+      <div class="tcard"><span class="tic">🌓</span><b>La mitad de la verdad</b><i>cherry-picking</i><p>Usa el dato que le conviene y esconde los demás.</p></div>
+      <div class="tcard"><span class="tic">🦘</span><b>Por eso… ¿por qué?</b><i>non sequitur</i><p>La conclusión no sale del dato.</p></div></div></div>
+    <div class="card" id="k-steps"><h3>Refutar en 4 pasos <small>1 minuto</small></h3>
+      <ol class="steps">
+        <li><span class="sn pa">1</span><div><b>Repite lo que dice</b><span>El post dice que… · Dijo que… <em class="lab ind">T1</em></span></div></li>
+        <li><span class="sn pb">2</span><div><b>Concede lo que es verdad</b><span>Es verdad que…, pero… <em class="lab ind">R3</em></span></div></li>
+        <li><span class="sn pc">3</span><div><b>Señala la trampa</b><span>No es verdad que… · No es que…, lo que pasa es que… <em class="lab ps">R1</em><em class="lab ps">R2</em></span></div></li>
+        <li><span class="sn pd">4</span><div><b>Da el dato y cierra</b><span>De hecho… · En realidad… · Así que… <em class="lab ind">R4</em></span></div></li>
+      </ol></div>
+  </div>
+  <div class="col" id="c-left"><div class="branch" id="b-comida">
+    <div class="card ghead pr" id="g-comida">
+      <div class="sec"><span class="kick">Mitos 1–5</span><h2>Comida</h2></div>
+    </div>
+    <div class="card claim pr" id="m1">
+      <div class="ctop"><span class="num">1</span><span class="who">Una influencer de «clean eating» en TikTok</span></div>
+      <blockquote class="said">«Por la noche el metabolismo se ralentiza, así que lo que comes después de las ocho no se quema: se guarda como grasa. Por eso las francesas cenan tan poco.»</blockquote>
+      <button class="pick" type="button" data-pick="m1">🎤 Refutar este</button>
+      <ul class="ls st2"><li class="ph" data-ins="No es verdad que el cuerpo ___ (dejar) de quemar energía por la noche; "><b class="mk">No es verdad que</b> el cuerpo <u>___</u> <i>(dejar)</i> de quemar energía por la noche; <em class="lab ps" title="Negar lo que dice">R1</em></li><li class="ph" data-ins="Esta noche, cuando ___ (dormir), tu cuerpo seguirá… ">Esta noche, <b class="mk">cuando</b> <u>___</u> <i>(dormir)</i>, tu cuerpo seguirá… <em class="lab ps" title="Cuando + futuro">T6</em></li></ul>
+      <details class="dd"><summary>🔍 Pista</summary><p>¿El cuerpo deja de gastar energía cuando duermes?</p></details>
+      <details class="dd"><summary>✓ La trampa y los datos</summary>
+        <p class="trapn"><b>Por eso… ¿por qué?</b> <i>non sequitur</i></p>
+        <ul class="facts"><li>Mientras duermes, el cuerpo sigue gastando energía: respira, repara músculos, mantiene la temperatura.</li><li>Lo que más cuenta para el peso es la energía de todo el día; la hora influye, pero menos.</li><li>En un estudio, comer lo mismo cuatro horas más tarde dio más hambre e hizo gastar un poco menos de energía (≈5 %).</li></ul>
+        <a class="src" href="https://doi.org/10.1016/j.cmet.2022.09.007" target="_blank" rel="noopener">Fuente: Vujović et al. 2022 · Cell Metabolism ↗</a></details>
+      <details class="dd"><summary>💬 Una respuesta modelo</summary>
+        <p class="ph model1" data-ins="No es verdad que el cuerpo deje de quemar energía por la noche. Esta noche, cuando duermas, tu cuerpo seguirá respirando, reparando los músculos y manteniendo la temperatura. Es verdad que cenar muy tarde no es lo ideal: en un estudio, comer cuatro horas más tarde daba más hambre y hacía gastar un poco menos de energía. Pero lo que más cuenta es lo que comes en todo el día, no la hora. Y lo de las francesas es un tópico, no un dato. "><b class="mk">No es verdad que</b> el cuerpo deje de quemar energía por la noche. Esta noche, <b class="mk">cuando</b> duermas, tu cuerpo seguirá respirando, reparando los músculos y manteniendo la temperatura. <b class="mk">Es verdad que</b> cenar muy tarde no es lo ideal: en un estudio, comer cuatro horas más tarde daba más hambre y hacía gastar un poco menos de energía. Pero lo que más cuenta es lo que comes en todo el día, no la hora. Y lo de las francesas es un tópico, no un dato.</p></details>
+    </div>
+    <div class="card claim pr" id="m2">
+      <div class="ctop"><span class="num">2</span><span class="who">Tu compañera de piso, después de un «detox» de tres días</span></div>
+      <blockquote class="said">«Hice tres días de zumos verdes y perdí dos kilos. Me siento más ligera y con la piel mejor. Está claro: los zumos limpian el hígado de toxinas.»</blockquote>
+      <button class="pick" type="button" data-pick="m2">🎤 Refutar este</button>
+      <ul class="ls st2"><li class="ph" data-ins="Me alegro de que te ___ (sentir) mejor, pero no creo que el zumo ___ (limpiar)… "><b class="mk">Me alegro de que</b> te <u>___</u> <i>(sentir)</i> mejor, pero <b class="mk">no creo que</b> el zumo <u>___</u> <i>(limpiar)</i>… <em class="lab is" title="Expectativa, deseo, emoción">T7</em></li><li class="ph" data-ins="Si solo ___ (beber) agua esos tres días, también ___ (perder) dos kilos. ">Si solo <u>___</u> <i>(beber)</i> agua esos tres días, también <u>___</u> <i>(perder)</i> dos kilos. <em class="lab is" title="Pasado irreal">T8</em></li></ul>
+      <details class="dd"><summary>🔍 Pista</summary><p>¿Qué pierdes en tres días casi sin comer? ¿Quién limpia el cuerpo de verdad?</p></details>
+      <details class="dd"><summary>✓ La trampa y los datos</summary>
+        <p class="trapn"><b>A mí me funcionó</b> <i>anecdote</i></p>
+        <ul class="facts"><li>El hígado y los riñones eliminan las sustancias de desecho; ningún zumo «limpia» el hígado.</li><li>Los kilos de un ayuno corto son sobre todo agua y comida en el intestino: vuelven en pocos días.</li><li>Sentirse «más ligera» también puede venir de comer menos sal o procesados esos días.</li></ul>
+        <a class="src" href="https://www.bda.uk.com/resource/detox-diets.html" target="_blank" rel="noopener">Fuente: British Dietetic Association · Detox diets ↗</a></details>
+      <details class="dd"><summary>💬 Una respuesta modelo</summary>
+        <p class="ph model1" data-ins="Me alegro de que te sientas mejor, pero no creo que el zumo haya limpiado nada: de eso se encargan el hígado y los riñones, todos los días y gratis. Los dos kilos son sobre todo agua; cuando vuelvas a comer normal, volverán. De hecho, si solo hubieras bebido agua esos tres días, también habrías perdido dos kilos. El zumo no tiene nada de mágico. "><b class="mk">Me alegro de que</b> te sientas mejor, pero <b class="mk">no creo que</b> el zumo haya limpiado nada: de eso se encargan el hígado y los riñones, todos los días y gratis. Los dos kilos son sobre todo agua; <b class="mk">cuando</b> vuelvas a comer normal, volverán. <b class="mk">De hecho</b>, si solo hubieras bebido agua esos tres días, también <b class="mk">habrías</b> perdido dos kilos. El zumo no tiene nada de mágico.</p></details>
+    </div>
+    <div class="card claim pr" id="m3">
+      <div class="ctop"><span class="num">3</span><span class="who">Un café de brunch en Notting Hill</span></div>
+      <blockquote class="said">«Nuestros pancakes no llevan azúcar refinado: solo miel y sirope de agave. Son naturales, así que puedes comerlos sin culpa.»</blockquote>
+      <button class="pick" type="button" data-pick="m3">🎤 Refutar este</button>
+      <ul class="ls st2"><li class="ph" data-ins="Es verdad que la miel ___ (ser) natural, pero… "><b class="mk">Es verdad que</b> la miel <u>___</u> <i>(ser)</i> natural, pero… <em class="lab ind" title="Conceder y contrastar">R3</em></li><li class="ph" data-ins="No es que los pancakes ___ (ser) malos, lo que pasa es que… "><b class="mk">No es que</b> los pancakes <u>___</u> <i>(ser)</i> malos, <b class="mk">lo que pasa es que</b>… <em class="lab ps" title="Corregir la causa">R2</em></li></ul>
+      <details class="dd"><summary>🔍 Pista</summary><p>¿El cuerpo distingue el azúcar de la miel del azúcar blanco?</p></details>
+      <details class="dd"><summary>✓ La trampa y los datos</summary>
+        <p class="trapn"><b>Natural = sano</b> <i>appeal to nature</i></p>
+        <ul class="facts"><li>La miel, los siropes y los zumos cuentan como «azúcares libres», igual que el azúcar blanco.</li><li>El NHS recomienda a los adultos no más de 30 g de azúcares libres al día (unos 7 terrones).</li><li>«Natural» no es una categoría nutricional; el arsénico también es natural.</li></ul>
+        <a class="src" href="https://www.nhs.uk/live-well/eat-well/food-types/how-does-sugar-in-our-diet-affect-our-health/" target="_blank" rel="noopener">Fuente: NHS · Sugar: the facts ↗</a></details>
+      <details class="dd"><summary>💬 Una respuesta modelo</summary>
+        <p class="ph model1" data-ins="Es verdad que la miel es natural, pero para el cuerpo sigue siendo azúcar. De hecho, el NHS la cuenta como «azúcar libre», igual que el azúcar blanco, y recomienda no pasar de unos treinta gramos al día. No es que los pancakes sean malos —un domingo son un placer—, lo que pasa es que la palabra «natural» no los convierte en comida sana. Es marketing. "><b class="mk">Es verdad que</b> la miel es natural, pero para el cuerpo sigue siendo azúcar. <b class="mk">De hecho</b>, el NHS la cuenta como «azúcar libre», igual que el azúcar blanco, y recomienda no pasar de unos treinta gramos al día. <b class="mk">No es que</b> los pancakes sean malos —un domingo son un placer—, <b class="mk">lo que pasa es que</b> la palabra «natural» no los convierte en comida sana. Es marketing.</p></details>
+    </div>
+    <div class="card claim pr" id="m4">
+      <div class="ctop"><span class="num">4</span><span class="who">Un titular en Instagram</span></div>
+      <blockquote class="said">«Un estudio demuestra que la gente que desayuna está más delgada. Conclusión: saltarte el desayuno te hace engordar.»</blockquote>
+      <button class="pick" type="button" data-pick="m4">🎤 Refutar este</button>
+      <ul class="ls st2"><li class="ph" data-ins="Leí un titular que decía que saltarse el desayuno ___ (engordar), pero el estudio solo… ">Leí un titular que decía que saltarse el desayuno <u>___</u> <i>(engordar)</i>, pero el estudio solo… <em class="lab ind" title="Contar lo que dijo otro">T1</em></li><li class="ph" data-ins="No es verdad que desayunar ___ (hacer) adelgazar; que dos cosas ___ (ir) juntas no significa que… "><b class="mk">No es verdad que</b> desayunar <u>___</u> <i>(hacer)</i> adelgazar; <b class="mk">que dos cosas</b> <u>___</u> <i>(ir)</i> juntas <b class="mk">no significa que</b>… <em class="lab ps" title="Negar lo que dice">R1</em></li></ul>
+      <details class="dd"><summary>🔍 Pista</summary><p>¿Quién suele desayunar? ¿Qué más hace esa gente?</p></details>
+      <details class="dd"><summary>✓ La trampa y los datos</summary>
+        <p class="trapn"><b>Juntos ≠ causa</b> <i>correlation is not causation</i></p>
+        <ul class="facts"><li>Los estudios observacionales ven que quienes desayunan tienen otros hábitos: duermen más, fuman menos, hacen más deporte.</li><li>Cuando se hacen ensayos (unos desayunan y otros no, por sorteo), el desayuno no ayuda a perder peso (BMJ, 2019).</li><li>Desayunar o no es sobre todo cuestión de hambre y de horario.</li></ul>
+        <a class="src" href="https://www.bmj.com/content/364/bmj.l42" target="_blank" rel="noopener">Fuente: BMJ 2019 · Sievert et al. ↗</a></details>
+      <details class="dd"><summary>💬 Una respuesta modelo</summary>
+        <p class="ph model1" data-ins="El titular decía que saltarse el desayuno engordaba, pero el estudio solo ve que dos cosas van juntas. No es verdad que desayunar haga adelgazar: que dos cosas vayan juntas no significa que una sea la causa; quizá los que desayunan duermen más o hacen más deporte. De hecho, cuando los investigadores hicieron ensayos de verdad, el desayuno no ayudó a perder peso. Yo desayuno cuando tengo hambre, y punto. ">El titular decía que saltarse el desayuno engordaba, pero el estudio solo ve <b class="mk">que dos cosas</b> van juntas. <b class="mk">No es verdad que</b> desayunar haga adelgazar: <b class="mk">que dos cosas</b> vayan juntas <b class="mk">no significa que</b> una sea la causa; quizá los que desayunan duermen más o hacen más deporte. <b class="mk">De hecho</b>, <b class="mk">cuando</b> los investigadores hicieron ensayos de verdad, el desayuno no ayudó a perder peso. Yo desayuno <b class="mk">cuando</b> tengo hambre, y punto.</p></details>
+    </div>
+    <div class="card claim pr" id="m5">
+      <div class="ctop"><span class="num">5</span><span class="who">Un restaurante nuevo de Shoreditch, «seed-oil free»</span></div>
+      <blockquote class="said">«Aquí solo cocinamos con mantequilla y sebo de vaca. Los aceites de semillas, como el de girasol, son industriales y tóxicos: por eso hay tanta inflamación hoy.»</blockquote>
+      <button class="pick" type="button" data-pick="m5">🎤 Refutar este</button>
+      <ul class="ls st2"><li class="ph" data-ins="No es cierto que los aceites de semillas ___ (ser) tóxicos; de hecho… "><b class="mk">No es cierto que</b> los aceites de semillas <u>___</u> <i>(ser)</i> tóxicos; <b class="mk">de hecho</b>… <em class="lab ps" title="Negar lo que dice">R1</em><em class="lab ind" title="Dar el dato">R4</em></li><li class="ph" data-ins="Cocinar todo con mantequilla hace que ___ (comer) más grasa saturada… ">Cocinar todo con mantequilla <b class="mk">hace que</b> <u>___</u> <i>(comer)</i> más grasa saturada… <em class="lab ps" title="Hacer que alguien haga algo">T9</em></li></ul>
+      <details class="dd"><summary>🔍 Pista</summary><p>¿Qué grasa recomienda el NHS cambiar por cuál?</p></details>
+      <details class="dd"><summary>✓ La trampa y los datos</summary>
+        <p class="trapn"><b>Natural = sano</b> <i>appeal to nature</i></p>
+        <ul class="facts"><li>El NHS recomienda cambiar grasas saturadas (mantequilla, sebo) por insaturadas, como el aceite de colza o de girasol.</li><li>Cambiar grasa saturada por insaturada ayuda a bajar el colesterol.</li><li>Que se produzcan en una fábrica no los hace tóxicos; el aceite de oliva también se procesa.</li></ul>
+        <a class="src" href="https://www.nhs.uk/live-well/eat-well/food-types/different-fats-nutrition/" target="_blank" rel="noopener">Fuente: NHS · Fat: the facts ↗</a></details>
+      <details class="dd"><summary>💬 Una respuesta modelo</summary>
+        <p class="ph model1" data-ins="No es cierto que los aceites de semillas sean tóxicos; de hecho, el NHS recomienda usar aceite de girasol o de colza en vez de mantequilla, porque cambiar grasa saturada por insaturada ayuda a bajar el colesterol. Cocinar todo con mantequilla hace que comamos más grasa saturada, justo lo contrario. No es que la mantequilla sea veneno —en un croissant es perfecta—, lo que pasa es que «sin aceites de semillas» no significa «sano». "><b class="mk">No es cierto que</b> los aceites de semillas sean tóxicos; <b class="mk">de hecho</b>, el NHS recomienda usar aceite de girasol o de colza en vez de mantequilla, porque cambiar grasa saturada por insaturada ayuda a bajar el colesterol. Cocinar todo con mantequilla <b class="mk">hace que</b> comamos más grasa saturada, justo lo contrario. <b class="mk">No es que</b> la mantequilla sea veneno —en un croissant es perfecta—, <b class="mk">lo que pasa es que</b> «sin aceites de semillas» no significa «sano».</p></details>
+    </div></div><div class="branch" id="b-dietas">
+    <div class="card ghead so" id="g-dietas">
+      <div class="sec"><span class="kick">Mitos 6–9</span><h2>Dietas y gimnasio</h2></div>
+    </div>
+    <div class="card claim so" id="d1">
+      <div class="ctop"><span class="num">6</span><span class="who">Un chico del gimnasio que acaba de comprarse una bañera de hielo</span></div>
+      <blockquote class="said">«Después de pesas, diez minutos en agua helada: baja la inflamación, así que el músculo se recupera antes y crece más. Lo hacen todos los atletas.»</blockquote>
+      <button class="pick" type="button" data-pick="d1">🎤 Refutar este</button>
+      <ul class="ls st2"><li class="ph" data-ins="Es verdad que el agua fría ___ (aliviar) el dolor de músculos, pero… "><b class="mk">Es verdad que</b> el agua fría <u>___</u> <i>(aliviar)</i> el dolor de músculos, pero… <em class="lab ind" title="Conceder y contrastar">R3</em></li><li class="ph" data-ins="Si hubieras sabido esto antes, no te ___ (comprar) la bañera. "><b class="mk">Si hubieras</b> sabido esto antes, no te <u>___</u> <i>(comprar)</i> la bañera. <em class="lab is" title="Pasado irreal">T8</em></li></ul>
+      <details class="dd"><summary>🔍 Pista</summary><p>¿Lo que te hace sentir mejor es lo mismo que lo que hace crecer el músculo?</p></details>
+      <details class="dd"><summary>✓ La trampa y los datos</summary>
+        <p class="trapn"><b>La mitad de la verdad</b> <i>cherry-picking</i></p>
+        <ul class="facts"><li>Después de las pesas, el frío parece frenar las señales que hacen crecer el músculo.</li><li>En un estudio de 12 semanas, quienes hacían baño frío (10 °C, 10 min) tras las pesas ganaron menos músculo y fuerza que quienes hacían recuperación activa.</li><li>El frío puede ayudar a sentirte mejor tras un partido, pero si buscas músculo, mejor no justo después.</li></ul>
+        <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/26174323/" target="_blank" rel="noopener">Fuente: Roberts et al. 2015 · J Physiol ↗</a></details>
+      <details class="dd"><summary>💬 Una respuesta modelo</summary>
+        <p class="ph model1" data-ins="Es verdad que el agua fría alivia el dolor de músculos, pero también parece frenar las señales que hacen crecer el músculo. De hecho, en un estudio de doce semanas, los que se metían en agua fría después de las pesas ganaron menos músculo y fuerza que los que hacían recuperación activa. Si hubieras sabido esto antes, no te habrías comprado la bañera. El frío está bien para relajarte, pero no justo después de entrenar. "><b class="mk">Es verdad que</b> el agua fría alivia el dolor de músculos, pero también parece frenar las señales que hacen crecer el músculo. <b class="mk">De hecho</b>, en un estudio de doce semanas, los que se metían en agua fría después de las pesas ganaron menos músculo y fuerza que los que hacían recuperación activa. <b class="mk">Si hubieras</b> sabido esto antes, no te <b class="mk">habrías</b> comprado la bañera. El frío está bien para relajarte, pero no justo después de entrenar.</p></details>
+    </div>
+    <div class="card claim so" id="d2">
+      <div class="ctop"><span class="num">7</span><span class="who">Un entrenador de Instagram con abdominales perfectos</span></div>
+      <blockquote class="said">«Los abdominales queman calorías, y las calorías salen de la grasa. Así que, si haces cien cada día, la grasa que se va es la de la barriga: es la que está pegada al músculo que trabajas.»</blockquote>
+      <button class="pick" type="button" data-pick="d2">🎤 Refutar este</button>
+      <ul class="ls st2"><li class="ph" data-ins="Ojalá ___ (ser) tan fácil, pero… "><b class="mk">Ojalá</b> <u>___</u> <i>(ser)</i> tan fácil, pero… <em class="lab is" title="Expectativa, deseo, emoción">T7</em></li><li class="ph" data-ins="Si los abdominales ___ (quemar) la grasa de la barriga, todos los que hacen cien al día… ">Si los abdominales <u>___</u> <i>(quemar)</i> la grasa de la barriga, todos los que hacen cien al día… <em class="lab is" title="Imaginar (hipótesis)">H</em></li></ul>
+      <details class="dd"><summary>🔍 Pista</summary><p>¿El cuerpo elige de dónde saca la grasa?</p></details>
+      <details class="dd"><summary>✓ La trampa y los datos</summary>
+        <p class="trapn"><b>Por eso… ¿por qué?</b> <i>non sequitur</i></p>
+        <ul class="facts"><li>No se puede quemar grasa «solo de una zona»: el cuerpo usa la grasa de todo el cuerpo.</li><li>En un estudio, seis semanas de abdominales no redujeron la grasa de la barriga.</li><li>Dónde se acumula o se pierde primero depende sobre todo de la genética y las hormonas.</li></ul>
+        <a class="src" href="https://pubmed.ncbi.nlm.nih.gov/21804427/" target="_blank" rel="noopener">Fuente: Vispute et al. 2011 · J Strength Cond Res ↗</a></details>
+      <details class="dd"><summary>💬 Una respuesta modelo</summary>
+        <p class="ph model1" data-ins="Ojalá fuera tan fácil, pero el cuerpo no elige de dónde quema la grasa. Los abdominales hacen que el músculo sea más fuerte, pero no quitan la grasa que está encima. Si los abdominales quemaran la grasa de la barriga, todos los que llevan años haciendo cien al día tendrían el abdomen de este entrenador. De hecho, su abdomen se debe también a la genética, a la comida y, muchas veces, a la luz y al filtro. "><b class="mk">Ojalá</b> fuera tan fácil, pero el cuerpo no elige de dónde quema la grasa. Los abdominales <b class="mk">hacen que</b> el músculo sea más fuerte, pero no quitan la grasa que está encima. Si los abdominales quemaran la grasa de la barriga, todos los que llevan años haciendo cien al día tendrían el abdomen de este entrenador. <b class="mk">De hecho</b>, su abdomen se debe también a la genética, a la comida y, muchas veces, a la luz y al filtro.</p></details>
+    </div>
+    <div class="card claim so" id="d3">
+      <div class="ctop"><span class="num">8</span><span class="who">Una chica en la cinta de correr de al lado</span></div>
+      <blockquote class="said">«Me encanta la clase de hot yoga porque sudo muchísimo: cuanto más sudas, más grasa quemas. Salgo con un kilo menos.»</blockquote>
+      <button class="pick" type="button" data-pick="d3">🎤 Refutar este</button>
+      <ul class="ls st2"><li class="ph" data-ins="No es que ___ (quemar) más grasa por sudar más, sino que el sudor… "><b class="mk">No es que</b> <u>___</u> <i>(quemar)</i> más grasa por sudar más, <b class="mk">sino que</b> el sudor… <em class="lab ps" title="Corregir la causa">R2</em></li><li class="ph" data-ins="En realidad, ese kilo volverá en cuanto ___ (beber)… "><b class="mk">En realidad</b>, ese kilo volverá en cuanto <u>___</u> <i>(beber)</i>… <em class="lab ind" title="Dar el dato">R4</em><em class="lab ps" title="Cuando + futuro">T6</em></li></ul>
+      <details class="dd"><summary>🔍 Pista</summary><p>¿Qué es el sudor? ¿Qué pasa con ese kilo cuando bebes agua?</p></details>
+      <details class="dd"><summary>✓ La trampa y los datos</summary>
+        <p class="trapn"><b>Juntos ≠ causa</b> <i>correlation is not causation</i></p>
+        <ul class="facts"><li>El sudor es agua y sales: sirve para enfriar el cuerpo, no es grasa que sale.</li><li>El kilo que pierdes en una clase es agua y vuelve en cuanto bebes.</li><li>Puedes quemar mucha energía sin sudar mucho (nadando, con frío) y sudar mucho sin quemar casi nada (en la sauna).</li></ul>
+        <a class="src" href="https://my.clevelandclinic.org/health/body/sweat" target="_blank" rel="noopener">Fuente: Cleveland Clinic · Sweat ↗</a></details>
+      <details class="dd"><summary>💬 Una respuesta modelo</summary>
+        <p class="ph model1" data-ins="No es que quemes más grasa por sudar más, sino que el sudor es agua y sal: sirve para que el cuerpo no se caliente demasiado. En realidad, ese kilo volverá en cuanto bebas un vaso de agua. Si sudar quemara grasa, la sauna sería el mejor gimnasio de Londres. El hot yoga puede ser genial, pero por otras razones. "><b class="mk">No es que</b> quemes más grasa por sudar más, <b class="mk">sino que</b> el sudor es agua y sal: sirve para que el cuerpo no se caliente demasiado. <b class="mk">En realidad</b>, ese kilo volverá en cuanto bebas un vaso de agua. Si sudar quemara grasa, la sauna sería el mejor gimnasio de Londres. El hot yoga puede ser genial, pero por otras razones.</p></details>
+    </div>
+    <div class="card claim so" id="d4">
+      <div class="ctop"><span class="num">9</span><span class="who">Un chico del gimnasio con un batido en la mano</span></div>
+      <blockquote class="said">«Si no tomas la proteína en la media hora siguiente al entrenamiento, pierdes casi todo el efecto del entrenamiento. Por eso siempre llevo el batido en la bolsa.»</blockquote>
+      <button class="pick" type="button" data-pick="d4">🎤 Refutar este</button>
+      <ul class="ls st2"><li class="ph" data-ins="Es verdad que la proteína ___ (ayudar) al músculo, pero no es verdad que ___ (perder)… "><b class="mk">Es verdad que</b> la proteína <u>___</u> <i>(ayudar)</i> al músculo, pero <b class="mk">no es verdad que</b> <u>___</u> <i>(perder)</i>… <em class="lab ind" title="Conceder y contrastar">R3</em><em class="lab ps" title="Negar lo que dice">R1</em></li><li class="ph" data-ins="Antes los entrenadores decían que la ventana ___ (ser) de treinta minutos, pero… ">Antes los entrenadores decían que la ventana <u>___</u> <i>(ser)</i> de treinta minutos, pero… <em class="lab ind" title="Contar lo que dijo otro">T1</em></li></ul>
+      <details class="dd"><summary>🔍 Pista</summary><p>¿Treinta minutos o todo el día? ¿Qué dicen los estudios más recientes?</p></details>
+      <details class="dd"><summary>✓ La trampa y los datos</summary>
+        <p class="trapn"><b>La mitad de la verdad</b> <i>cherry-picking</i></p>
+        <ul class="facts"><li>La «ventana anabólica» es mucho más larga de lo que se creía: unas horas (4–6 h alrededor del entrenamiento, según Schoenfeld y Aragon), no treinta minutos.</li><li>Lo más importante es la proteína total del día, repartida en varias comidas.</li><li>Un batido es cómodo, pero un yogur, huevos o lentejas sirven igual.</li></ul>
+        <a class="src" href="https://jissn.biomedcentral.com/articles/10.1186/1550-2783-10-5" target="_blank" rel="noopener">Fuente: Schoenfeld &amp; Aragon 2013 · JISSN ↗</a></details>
+      <details class="dd"><summary>💬 Una respuesta modelo</summary>
+        <p class="ph model1" data-ins="Es verdad que la proteína ayuda al músculo, pero no es verdad que pierdas el efecto del entrenamiento si no tomas el batido en media hora. Antes los entrenadores decían que la ventana era de treinta minutos; hoy sabemos que son varias horas. Lo que cuenta es la proteína de todo el día. Así que si cenas tortilla dos horas después, no pasa nada. El batido es cómodo, no mágico. "><b class="mk">Es verdad que</b> la proteína ayuda al músculo, pero <b class="mk">no es verdad que</b> pierdas el efecto del entrenamiento si no tomas el batido en media hora. Antes los entrenadores decían que la ventana era de treinta minutos; hoy sabemos que son varias horas. Lo que cuenta es la proteína de todo el día. Así que si cenas tortilla dos horas después, no pasa nada. El batido es cómodo, no mágico.</p></details>
+    </div></div></div>
+  <div class="col" id="c-mid">
+    <div class="card" id="k-write">
+      <h2>¡Eso no es verdad!</h2>
+      <p>Elige un mito del mapa, pulsa 🎤 y <b>refútalo en voz alta</b>. Luego ✓ Corregir: tu español y tu argumento.</p>
+      <div class="modes" role="tablist">
+        <button type="button" class="mode on" data-mode="short">Respuesta corta · 1 min</button>
+        <button type="button" class="mode" data-mode="debate">Debate final · 5 min</button>
+      </div>
+      <div class="cur" id="cur"><p class="cur0">👈 👉 Toca <b>🎤 Refutar este</b> en un mito.</p></div>
+      <div class="parts" id="parts"></div>
+      <div class="rec">
+        <button class="recb" id="recBtn" type="button">🎤 Grabar</button>
+        <div class="clk"><span id="clock">0:00</span><span class="of" id="clockOf">/ 1:00</span></div>
+      </div>
+      <div class="plan" id="plan" aria-hidden="true"></div>
+      <div class="prog"><i id="prog"></i></div>
+      <p class="note" id="recSt">Pulsa 🎤 y habla: lo que dices aparece abajo y el reloj te dice en qué paso deberías estar.</p>
+      <p class="live" id="live" aria-live="polite"></p>
+      <audio id="play" controls hidden></audio>
+      <h4 class="dh">Lo que has dicho <small>puedes corregirlo · toca una frase del mapa para añadirla</small></h4>
+      <textarea id="draft" lang="es" spellcheck="false" placeholder="Aquí aparece lo que dices.&#10;&#10;También puedes escribir: No es verdad que…"></textarea>
+      <div class="wbar"><span class="wc" id="wc">0 palabras</span><span class="paras" id="paras"></span><span style="flex:1"></span>
+        <button class="btn" id="undoBtn" type="button" disabled>↶ Deshacer</button><button class="btn" id="clearBtn" type="button">Borrar</button><button class="btn" id="copyBtn" type="button">Copiar</button></div>
+      <button class="fixb" id="fixBtn" type="button">✓ Corregir lo que he dicho</button>
+      <div class="fixbox" id="fixBox" hidden>
+        <div class="arg" id="argBox" hidden></div>
+        <h4 class="dh">Tu español <small id="fixSum"></small></h4>
+        <div class="fixtext" id="fixText"></div>
+        <ul class="err fixl" id="fixList"></ul>
+        <div class="wbar"><button class="btn main" id="fixApply" type="button">Aplicar las correcciones</button><button class="btn" id="fixClose" type="button">Cerrar</button></div>
+      </div>
+      <p class="note">Hablando a ritmo normal, 1 minuto son unas 100–120 palabras; 5 minutos, unas 450–550.</p>
+    </div>
+    <div class="card tool" id="k-tool">
+      <h3>Para refutar <small>Aula Plus 5 U2 pp. 36–37 · Aula Plus 4 pp. 164–165</small></h3>
+      <p class="rule"><b>Regla:</b> si <b>niegas</b> lo que dice otro → <span class="form ps">pres. subj.</span> · si <b>afirmas</b> un dato → <span class="form ind">indicativo</span>.</p>
+      <table class="tt"><thead><tr><th></th><th>Lo que haces</th><th>Forma · ejemplo</th><th>English</th></tr></thead><tbody>
+        <tr><td><span class="code ps">R1</span></td><td><b>Negar lo que dice</b></td>
+          <td><span class="form ps">no es verdad / no es cierto que + pres. subj. (pasado: haya + part. / imp. subj.)</span><span class="ex ph" data-ins="No es verdad que el zumo limpie el hígado. "><b class="mk">No es verdad que</b> el zumo limpie el hígado.</span></td><td class="en">It&#x27;s not true that it cleans… (EN: indicative → ES: subj.)</td></tr>
+        <tr><td><span class="code ps">R2</span></td><td><b>Corregir la causa</b></td>
+          <td><span class="form ps">no es que + subj. (pres. / imp.) · lo que pasa es que + ind.</span><span class="ex ph" data-ins="No es que el pan sea malo, lo que pasa es que comemos demasiado. "><b class="mk">No es que</b> el pan sea malo, <b class="mk">lo que pasa es que</b> comemos demasiado.</span></td><td class="en">It&#x27;s not that…, it&#x27;s just that…</td></tr>
+        <tr><td><span class="code ind">R3</span></td><td><b>Conceder y contrastar</b></td>
+          <td><span class="form ind">es verdad que + ind., pero / aun así…</span><span class="ex ph" data-ins="Es verdad que la miel es natural, pero sigue siendo azúcar. "><b class="mk">Es verdad que</b> la miel es natural, pero sigue siendo azúcar.</span></td><td class="en">Admittedly…, but…</td></tr>
+        <tr><td><span class="code ind">R4</span></td><td><b>Dar el dato</b></td>
+          <td><span class="form ind">de hecho / en realidad + ind.</span><span class="ex ph" data-ins="En realidad, en Estambul llueve más que en Londres. "><b class="mk">En realidad</b>, en Estambul llueve más que en Londres.</span></td><td class="en">In fact / actually (✗ actualmente)</td></tr></tbody></table>
+      <h4 class="sub2">Y los temas de tu examen <small>los mismos números que en la teoría</small></h4>
+      <table class="tt"><tbody>
+        <tr><td><span class="code ind">T1</span></td><td><b>Contar lo que dijo otro</b></td>
+          <td><span class="form ind">dijo que + imperfecto (presente → imperfecto)</span><span class="ex ph" data-ins="La influencer dijo que el gluten era malo para todos. ">La influencer <b class="mk">dijo que</b> el gluten era malo para todos.</span></td><td class="en">She said it was… (is → was)</td></tr>
+        <tr><td><span class="code ps">T6</span></td><td><b>Cuando + futuro</b></td>
+          <td><span class="form ps">cuando + pres. subj. (futuro) · cuando + ind. (siempre / pasado)</span><span class="ex ph" data-ins="Cuando vuelvas a comer normal, recuperarás el peso. "><b class="mk">Cuando</b> vuelvas a comer normal, recuperarás el peso.</span></td><td class="en">When you eat… (EN present → ES pres. subj.)</td></tr>
+        <tr><td><span class="code is">T7</span></td><td><b>Expectativa, deseo, emoción</b></td>
+          <td><span class="form is">me alegro de que / no creo que + pres. subj. · esperaba que + imp. subj.</span><span class="ex ph" data-ins="Esperaba que lloviera todos los días, pero no. "><b class="mk">Esperaba que</b> lloviera todos los días, pero no.</span></td><td class="en">I expected it to rain…</td></tr>
+        <tr><td><span class="code is">T8</span></td><td><b>Pasado irreal</b></td>
+          <td><span class="form is">si hubiera + participio → habría + participio</span><span class="ex ph" data-ins="Si no hubieras bebido zumos, habrías perdido lo mismo. "><b class="mk">Si no hubieras</b> bebido zumos, <b class="mk">habrías</b> perdido lo mismo.</span></td><td class="en">If you hadn&#x27;t…, you would have…</td></tr>
+        <tr><td><span class="code is">H</span></td><td><b>Imaginar (hipótesis)</b></td>
+          <td><span class="form is">si + imp. subj. → condicional</span><span class="ex ph" data-ins="Si sudar quemara grasa, la sauna sería el mejor gimnasio. ">Si sudar quemara grasa, la sauna sería el mejor gimnasio.</span></td><td class="en">If sweating burned fat, … would be…</td></tr>
+        <tr><td><span class="code ps">T9</span></td><td><b>Hacer que alguien haga algo</b></td>
+          <td><span class="form ps">hace que + pres. subj. · hizo que + imp. subj.</span><span class="ex ph" data-ins="Esa imagen hace que muchos hombres no pidan ayuda. ">Esa imagen <b class="mk">hace que</b> muchos hombres no pidan ayuda.</span></td><td class="en">It makes people not ask… (✗ hace que piden)</td></tr>
+        <tr><td><span class="code ind">T2–5</span></td><td><b>Perífrasis</b></td>
+          <td><span class="form ind">llevar + gerundio · dejar de + inf. · seguir + gerundio</span><span class="ex ph" data-ins="Lleva más de 160 años modernizándose. ">Lleva más de 160 años modernizándose.</span></td><td class="en">It&#x27;s been modernising for over 160 years</td></tr></tbody></table>
+    </div>
+    <div class="card" id="k-no"><h3>✗ No <small>los errores típicos de inglés al refutar</small></h3><ul class="err"><li><s>No es verdad que el zumo limpia el hígado.</s><span><span class="ph okf" data-ins="No es verdad que el zumo limpie el hígado. ">No es verdad que el zumo limpie el hígado.</span><small>Niegas lo que dice otro → pres. subj. (en inglés: indicativo)</small></span></li><li><s>Es verdad que la miel sea natural.</s><span><span class="ph okf" data-ins="Es verdad que la miel es natural. ">Es verdad que la miel es natural.</span><small>Afirmas → indicativo</small></span></li><li><s>No es que es malo, lo que pasa es que sea caro.</s><span><span class="ph okf" data-ins="No es que sea malo, lo que pasa es que es caro. ">No es que sea malo, lo que pasa es que es caro.</span><small>No es que + subj. · lo que pasa es que + ind.</small></span></li><li><s>Actualmente, en Estambul llueve más.</s><span><span class="ph okf" data-ins="En realidad, en Estambul llueve más. ">En realidad, en Estambul llueve más.</span><small>actually = en realidad · actualmente = nowadays</small></span></li><li><s>Según el estudio dice que…</s><span><span class="ph okf" data-ins="Según el estudio, …  /  El estudio dice que… ">Según el estudio, …  /  El estudio dice que…</span><small>según + nombre, sin «dice que»</small></span></li><li><s>La gente piensan que…</s><span><span class="ph okf" data-ins="La gente piensa que… ">La gente piensa que…</span><small>la gente = singular</small></span></li><li><s>Cuando comerás normal, …</s><span><span class="ph okf" data-ins="Cuando comas normal, … ">Cuando comas normal, …</span><small>cuando + futuro → pres. subj.</small></span></li><li><s>Esa imagen hace que los hombres no piden ayuda.</s><span><span class="ph okf" data-ins="Esa imagen hace que los hombres no pidan ayuda. ">Esa imagen hace que los hombres no pidan ayuda.</span><small>hacer que + subj. (dos sujetos)</small></span></li><li><s>Depende en la dieta.</s><span><span class="ph okf" data-ins="Depende de la dieta. ">Depende de la dieta.</span><small>depend on = depender de</small></span></li></ul></div>
+    <div class="card cn" id="k-cn"><h3>Conectores para argumentar <small>Aula Plus 4 pp. 164–165</small></h3><div class="chips"><span class="chip ph" data-ins="De hecho,  "><b>De hecho</b><i>in fact</i></span><span class="chip ph" data-ins="En realidad,  "><b>En realidad</b><i>actually</i></span><span class="chip ph" data-ins="Es más,  "><b>Es más</b><i>what&#x27;s more</i></span><span class="chip ph" data-ins="Además,  "><b>Además</b><i>moreover</i></span><span class="chip ph" data-ins="Sin embargo,  "><b>Sin embargo</b><i>however</i></span><span class="chip ph" data-ins="Aun así,  "><b>Aun así</b><i>even so</i></span><span class="chip ph" data-ins="Aunque  "><b>Aunque</b><i>although</i></span><span class="chip ph" data-ins="A pesar de que  "><b>A pesar de que</b><i>despite the fact that</i></span><span class="chip ph" data-ins="Por eso,  "><b>Por eso</b><i>that&#x27;s why</i></span><span class="chip ph" data-ins="Por tanto,  "><b>Por tanto</b><i>therefore</i></span><span class="chip ph" data-ins="Así que  "><b>Así que</b><i>so</i></span><span class="chip ph" data-ins="Según  "><b>Según</b><i>according to</i></span><span class="chip ph" data-ins="Sobre todo,  "><b>Sobre todo</b><i>above all</i></span><span class="chip ph" data-ins="En concreto,  "><b>En concreto</b><i>specifically</i></span><span class="chip ph" data-ins="Ni siquiera  "><b>Ni siquiera</b><i>not even</i></span><span class="chip ph" data-ins="En resumen,  "><b>En resumen</b><i>in short</i></span></div></div>
+    <div class="card" id="k-plan"><h3>Debate final <small>5 minutos · elige 3 mitos</small></h3><ol class="steps"><li><span class="sn pa">1</span><div><b>Presenta los mitos</b> <i>~0,75 min</i><span>T1: «La carta decía que… · Una chica me dijo que…»</span></div></li><li><span class="sn pb">2</span><div><b>Lo que tienen de verdad</b> <i>~1,0 min</i><span>R3: «Es verdad que…, pero…»</span></div></li><li><span class="sn pc">3</span><div><b>La trampa</b> <i>~1,25 min</i><span>R1 · R2: «No es verdad que… · No es que…, lo que pasa es que…»</span></div></li><li><span class="sn pd">4</span><div><b>Los datos</b> <i>~1,25 min</i><span>R4 · T8: «De hecho… · Según… · Si mi prima hubiera mirado…»</span></div></li><li><span class="sn pe">5</span><div><b>Conclusión</b> <i>~0,75 min</i><span>T9 · H · T6: «Las redes hacen que… · Si todos preguntáramos… · Cuando vuelva…»</span></div></li></ol></div>
+    <div class="card" id="k-model"><h3>Un debate modelo <small id="mWords"></small></h3>
+      <div class="mkey"><b class="mk">marcador</b><span>cada parte, un color</span></div>
+      <div class="mt">Tres mitos que me han contado esta semana</div><p class="para p1"><span class="pt">Presenta los mitos</span> Esta semana he oído tres frases que suenan muy inteligentes, y quiero contaros por qué no me las creo. El domingo, en un café de Notting Hill, la carta decía que sus pancakes eran sanos porque no llevaban azúcar refinado, solo miel y sirope de agave. El lunes, en el gimnasio, una chica me <b class="mk">dijo que</b> le encantaba el hot yoga porque, cuanto más sudaba, más grasa quemaba. Y el martes, mi prima me llamó desde Estambul y me <b class="mk">dijo que</b> nunca viviría en Londres, porque aquí llovía más que en cualquier ciudad de Europa. Tres mitos distintos, pero con el mismo truco.</p><p class="para p2"><span class="pt">Lo que tienen de verdad</span> Antes de nada, quiero ser justa: los tres tienen algo de razón. <b class="mk">Es verdad que</b> la miel es natural y que, en pequeñas cantidades, no tiene nada de malo. <b class="mk">Es verdad que</b> después de una clase de hot yoga sales con un kilo menos: la báscula no miente. Y también <b class="mk">es verdad que</b> en Londres el cielo está gris muchos días; en noviembre, casi todos. Por eso estas ideas convencen tanto: todas empiezan con algo real y luego saltan a una conclusión falsa.</p><p class="para p3"><span class="pt">La trampa</span> Pero <b class="mk">no es verdad que</b> la miel sea mejor que el azúcar: para el cuerpo, las dos son azúcar libre, y el sirope de agave, también. <b class="mk">No es que</b> sudar sea malo —al contrario, así es como se enfría el cuerpo—, <b class="mk">lo que pasa es que</b> el sudor es agua y sal, no grasa. Y <b class="mk">no es cierto que</b> en Londres llueva más que en Roma: aquí llueve muchos días, pero poquito, mientras que en Roma llueve menos días, pero con más fuerza. El truco es siempre el mismo: empiezan con algo verdadero y saltan a una conclusión falsa.</p><p class="para p4"><span class="pt">Los datos</span> <b class="mk">De hecho</b>, el NHS cuenta la miel y los siropes como azúcares libres, y recomienda a los adultos no pasar de unos treinta gramos al día; un plato de pancakes con mucha miel puede acercarse a esa cifra él solo. <b class="mk">En realidad</b>, el kilo del hot yoga es agua, y esa chica lo recuperará en cuanto beba un par de vasos. Y <b class="mk">según</b> el Met Office, en Londres caen unos seiscientos milímetros de lluvia al año; en Roma, unos ochocientos. Si mi prima hubiera mirado los datos, no me <b class="mk">habría</b> dicho eso, y quizá ya <b class="mk">habría</b> venido a visitarme.</p><p class="para p5"><span class="pt">Conclusión</span> En resumen, una frase inteligente no es lo mismo que un dato. Las redes <b class="mk">hacen que</b> creamos cosas solo porque suenan bien o porque las dice alguien muy seguro de sí mismo. Si todos preguntáramos «¿y quién lo dice?» y «¿comparado con qué?», estos mitos durarían mucho menos. Yo, por mi parte, seguiré comiendo pancakes el domingo y yendo a hot yoga <b class="mk">cuando</b> me apetezca, pero sin engañarme: la miel es azúcar y el sudor es agua. Y <b class="mk">cuando</b> vuelva a hablar con mi prima, le mandaré los datos.</p></div>
+    <div class="card mold" id="k-mold"><h3>El esqueleto <small>toca una línea, rellena los ___</small></h3><h4 style="color:var(--in)">1 · Presenta los mitos</h4><div class="ph" data-ins="Esta semana he oído ___ frases que ___, y quiero contaros ___. El domingo, en ___, la carta decía que sus pancakes ___ (ser) sanos porque solo ___ (llevar) miel. El lunes, en el gimnasio, una chica me dijo que, cuanto más ___ (sudar), más grasa ___ (quemar). Y el martes, mi prima me dijo que nunca ___ (vivir) en Londres, porque aquí ___ (llover) más que ___. Tres mitos distintos, pero ___. ">Esta semana he oído <u>___</u> frases que <u>___</u>, y quiero contaros <u>___</u>. El domingo, en <u>___</u>, la carta decía que sus pancakes <u>___</u> <i>(ser)</i> sanos porque solo <u>___</u> <i>(llevar)</i> miel. El lunes, en el gimnasio, una chica me <b class="mk">dijo que</b>, cuanto más <u>___</u> <i>(sudar)</i>, más grasa <u>___</u> <i>(quemar)</i>. Y el martes, mi prima me <b class="mk">dijo que</b> nunca <u>___</u> <i>(vivir)</i> en Londres, porque aquí <u>___</u> <i>(llover)</i> más que <u>___</u>. Tres mitos distintos, pero <u>___</u>.</div><h4 style="color:var(--pr)">2 · Lo que tienen de verdad</h4><div class="ph" data-ins="Antes de nada, quiero ser justa: ___. Es verdad que la miel ___ (ser) ___ y que ___. Es verdad que después de una clase de hot yoga ___ (salir) ___. Y también es verdad que en Londres ___. Por eso estas ideas convencen tanto: ___. ">Antes de nada, quiero ser justa: <u>___</u>. <b class="mk">Es verdad que</b> la miel <u>___</u> <i>(ser)</i> <u>___</u> y que <u>___</u>. <b class="mk">Es verdad que</b> después de una clase de hot yoga <u>___</u> <i>(salir)</i> <u>___</u>. Y también <b class="mk">es verdad que</b> en Londres <u>___</u>. Por eso estas ideas convencen tanto: <u>___</u>.</div><h4 style="color:var(--hi)">3 · La trampa</h4><div class="ph" data-ins="Pero no es verdad que la miel ___ (ser) ___: para el cuerpo, ___. No es que sudar ___ (ser) malo —al contrario, ___—, lo que pasa es que el sudor ___. Y no es cierto que en Londres ___ (llover) más que ___: aquí ___, mientras que en Roma ___. El truco es siempre el mismo: ___. ">Pero <b class="mk">no es verdad que</b> la miel <u>___</u> <i>(ser)</i> <u>___</u>: para el cuerpo, <u>___</u>. <b class="mk">No es que</b> sudar <u>___</u> <i>(ser)</i> malo —al contrario, <u>___</u>—, <b class="mk">lo que pasa es que</b> el sudor <u>___</u>. Y <b class="mk">no es cierto que</b> en Londres <u>___</u> <i>(llover)</i> más que <u>___</u>: aquí <u>___</u>, mientras que en Roma <u>___</u>. El truco es siempre el mismo: <u>___</u>.</div><h4 style="color:var(--op)">4 · Los datos</h4><div class="ph" data-ins="De hecho, el NHS ___ y recomienda ___; un plato de pancakes ___. En realidad, el kilo del hot yoga ___, y esa chica lo recuperará en cuanto ___ (beber) ___. Y según el Met Office, en Londres ___; en Roma, ___. Si mi prima ___ (mirar) los datos, no me ___ (decir) eso, y quizá ya ___ (venir) a visitarme. "><b class="mk">De hecho</b>, el NHS <u>___</u> y recomienda <u>___</u>; un plato de pancakes <u>___</u>. <b class="mk">En realidad</b>, el kilo del hot yoga <u>___</u>, y esa chica lo recuperará en cuanto <u>___</u> <i>(beber)</i> <u>___</u>. Y <b class="mk">según</b> el Met Office, en Londres <u>___</u>; en Roma, <u>___</u>. Si mi prima <u>___</u> <i>(mirar)</i> los datos, no me <u>___</u> <i>(decir)</i> eso, y quizá ya <u>___</u> <i>(venir)</i> a visitarme.</div><h4 style="color:var(--co)">5 · Conclusión</h4><div class="ph" data-ins="En resumen, ___. Las redes hacen que ___ (creer) ___ solo porque ___. Si todos ___ (preguntar) «___», estos mitos ___ (durar) mucho menos. Yo, por mi parte, seguiré ___ (comer) pancakes y ___ (ir) a hot yoga cuando me ___ (apetecer), pero sin engañarme: ___. Y cuando ___ (volver) a hablar con mi prima, ___. ">En resumen, <u>___</u>. Las redes <b class="mk">hacen que</b> <u>___</u> <i>(creer)</i> <u>___</u> solo porque <u>___</u>. Si todos <u>___</u> <i>(preguntar)</i> «<u>___</u>», estos mitos <u>___</u> <i>(durar)</i> mucho menos. Yo, por mi parte, seguiré <u>___</u> <i>(comer)</i> pancakes y <u>___</u> <i>(ir)</i> a hot yoga <b class="mk">cuando</b> me <u>___</u> <i>(apetecer)</i>, pero sin engañarme: <u>___</u>. Y <b class="mk">cuando</b> <u>___</u> <i>(volver)</i> a hablar con mi prima, <u>___</u>.</div></div>
+    <div class="card qs" id="k-q"><h3>Preguntas para seguir <small>te las puede hacer tu profe · respóndelas en voz alta</small></h3><ul class="ls"><li class="ph" data-ins="¿Por qué crees que la gente se cree estos mitos? ">¿Por qué crees que la gente se cree estos mitos?</li><li class="ph" data-ins="¿Quién tiene más culpa: los influencers o nosotros? ">¿Quién tiene más culpa: los influencers o nosotros?</li><li class="ph" data-ins="¿Alguna vez te has creído un mito de comida? ¿Cuál? ">¿Alguna vez te has creído un mito de comida? ¿Cuál?</li><li class="ph" data-ins="¿Qué le dirías a una amiga que quiere hacer un detox? ">¿Qué le dirías a una amiga que quiere hacer un detox?</li><li class="ph" data-ins="¿Cómo sabes si una fuente es fiable? ">¿Cómo sabes si una fuente es fiable?</li><li class="ph" data-ins="¿Qué habrías hecho de otra manera si hubieras sabido todo esto antes de venir a Londres? ">¿Qué habrías hecho de otra manera si hubieras sabido todo esto antes de venir a Londres?</li><li class="ph" data-ins="¿Crees que las redes sociales deberían borrar estos mitos? ">¿Crees que las redes sociales deberían borrar estos mitos?</li><li class="ph" data-ins="¿En Turquía hay mitos parecidos? Cuéntame uno. ">¿En Turquía hay mitos parecidos? Cuéntame uno.</li></ul></div></div>
+  <div class="col" id="c-right"><div class="branch" id="b-tca">
+    <div class="card ghead co" id="g-tca">
+      <div class="sec"><span class="kick">Mitos 10–12 · con datos de Beat y el NHS</span><h2>Trastornos alimentarios</h2></div><p class="gnote">Tema serio: aquí solo desmontamos mitos. Si te preocupa alguien (o tú): <a href="https://www.beateatingdisorders.org.uk/" target="_blank" rel="noopener">Beat ↗</a> · NHS.</p>
+    </div>
+    <div class="card claim co" id="t1">
+      <div class="ctop"><span class="num">10</span><span class="who">Un comentario en un foro</span></div>
+      <blockquote class="said">«Los trastornos alimentarios son cosa de chicas adolescentes, blancas y de familia rica. Un hombre de cuarenta años no puede tener anorexia.»</blockquote>
+      <button class="pick" type="button" data-pick="t1">🎤 Refutar este</button>
+      <ul class="ls st2"><li class="ph" data-ins="No es cierto que solo ___ (afectar) a… "><b class="mk">No es cierto que</b> solo <u>___</u> <i>(afectar)</i> a… <em class="lab ps" title="Negar lo que dice">R1</em></li><li class="ph" data-ins="Esa imagen hace que muchos hombres no ___ (pedir) ayuda… ">Esa imagen <b class="mk">hace que</b> muchos hombres no <u>___</u> <i>(pedir)</i> ayuda… <em class="lab ps" title="Hacer que alguien haga algo">T9</em></li></ul>
+      <details class="dd"><summary>🔍 Pista</summary><p>¿Quién aparece en las fotos de los artículos? ¿Es todo el mundo?</p></details>
+      <details class="dd"><summary>✓ La trampa y los datos</summary>
+        <p class="trapn"><b>Todos / nunca / siempre</b> <i>hasty generalisation</i></p>
+        <ul class="facts"><li>Los trastornos alimentarios pueden afectar a cualquier persona: cualquier edad, género, origen o situación económica.</li><li>Beat calcula que unos 3,5 millones de personas en el Reino Unido tienen un trastorno alimentario; alrededor de 1 de cada 4 personas que lo desarrollan son hombres.</li><li>La imagen típica (chica joven) hace que muchas personas no pidan ayuda o tarden años en recibirla.</li></ul>
+        <a class="src" href="https://www.beateatingdisorders.org.uk/get-information-and-support/about-eating-disorders/eating-disorder-myths/" target="_blank" rel="noopener">Fuente: Beat · Eating disorder myths ↗</a></details>
+      <details class="dd"><summary>💬 Una respuesta modelo</summary>
+        <p class="ph model1" data-ins="No es cierto que los trastornos alimentarios solo afecten a chicas jóvenes y ricas: pueden afectar a cualquier persona, de cualquier edad, género u origen. De hecho, más o menos una de cada cuatro personas con un trastorno alimentario es un hombre. Lo que pasa es que en las fotos casi siempre aparece la misma chica. Esa imagen hace que muchos hombres no pidan ayuda, o que nadie se dé cuenta durante años. "><b class="mk">No es cierto que</b> los trastornos alimentarios solo afecten a chicas jóvenes y ricas: pueden afectar a cualquier persona, de cualquier edad, género u origen. <b class="mk">De hecho</b>, más o menos una de cada cuatro personas con un trastorno alimentario es un hombre. <b class="mk">Lo que pasa es que</b> en las fotos casi siempre aparece la misma chica. Esa imagen <b class="mk">hace que</b> muchos hombres no pidan ayuda, o que nadie se dé cuenta durante años.</p></details>
+    </div>
+    <div class="card claim co" id="t2">
+      <div class="ctop"><span class="num">11</span><span class="who">Una amiga, hablando de otra</span></div>
+      <blockquote class="said">«¿Ece con un trastorno alimentario? Imposible, si está normal, ni gorda ni delgada. Si estuviera mal, se le notaría.»</blockquote>
+      <button class="pick" type="button" data-pick="t2">🎤 Refutar este</button>
+      <ul class="ls st2"><li class="ph" data-ins="No es verdad que un trastorno alimentario se ___ (notar) siempre en el cuerpo; de hecho… "><b class="mk">No es verdad que</b> un trastorno alimentario se <u>___</u> <i>(notar)</i> siempre en el cuerpo; <b class="mk">de hecho</b>… <em class="lab ps" title="Negar lo que dice">R1</em><em class="lab ind" title="Dar el dato">R4</em></li><li class="ph" data-ins="Si yo ___ (estar) preocupada por Ece, le ___ (preguntar)… ">Si yo <u>___</u> <i>(estar)</i> preocupada por Ece, le <u>___</u> <i>(preguntar)</i>… <em class="lab is" title="Imaginar (hipótesis)">H</em></li></ul>
+      <details class="dd"><summary>🔍 Pista</summary><p>¿Se puede ver un trastorno alimentario en el cuerpo de una persona?</p></details>
+      <details class="dd"><summary>✓ La trampa y los datos</summary>
+        <p class="trapn"><b>Por eso… ¿por qué?</b> <i>non sequitur</i></p>
+        <ul class="facts"><li>No se puede saber si alguien tiene un trastorno alimentario solo por su aspecto.</li><li>Según Beat, la mayoría de las personas con un trastorno alimentario tienen un peso considerado «normal».</li><li>Son enfermedades mentales: lo importante es lo que la persona piensa y siente sobre la comida.</li></ul>
+        <a class="src" href="https://www.beateatingdisorders.org.uk/get-information-and-support/about-eating-disorders/eating-disorder-myths/" target="_blank" rel="noopener">Fuente: Beat · Eating disorder myths ↗</a></details>
+      <details class="dd"><summary>💬 Una respuesta modelo</summary>
+        <p class="ph model1" data-ins="No es verdad que un trastorno alimentario se note siempre en el cuerpo. De hecho, según Beat, la mayoría de las personas con un trastorno tienen un peso «sano» según los médicos. Es una enfermedad mental: lo importante es lo que la persona piensa y siente sobre la comida. Si yo estuviera preocupada por Ece, no hablaría de su cuerpo; le preguntaría cómo está, con calma y en privado. "><b class="mk">No es verdad que</b> un trastorno alimentario se note siempre en el cuerpo. <b class="mk">De hecho</b>, <b class="mk">según</b> Beat, la mayoría de las personas con un trastorno tienen un peso «sano» <b class="mk">según</b> los médicos. Es una enfermedad mental: lo importante es lo que la persona piensa y siente sobre la comida. Si yo estuviera preocupada por Ece, no hablaría de su cuerpo; le preguntaría cómo está, con calma y en privado.</p></details>
+    </div>
+    <div class="card claim co" id="t3">
+      <div class="ctop"><span class="num">12</span><span class="who">Un tío tuyo, en una cena familiar</span></div>
+      <blockquote class="said">«Eso de los trastornos alimentarios es pura vanidad. Si de verdad quisieran, comerían normal y ya está. En mi época nadie tenía esas tonterías.»</blockquote>
+      <button class="pick" type="button" data-pick="t3">🎤 Refutar este</button>
+      <ul class="ls st2"><li class="ph" data-ins="No es que no ___ (querer) comer normal, es que… "><b class="mk">No es que</b> no <u>___</u> <i>(querer)</i> comer normal, es que… <em class="lab ps" title="Corregir la causa">R2</em></li><li class="ph" data-ins="En tu época también había personas enfermas; lo que pasa es que nadie ___ (hablar)… ">En tu época también había personas enfermas; <b class="mk">lo que pasa es que</b> nadie <u>___</u> <i>(hablar)</i>… <em class="lab ps" title="Corregir la causa">R2</em></li></ul>
+      <details class="dd"><summary>🔍 Pista</summary><p>¿Alguien elige tener una enfermedad?</p></details>
+      <details class="dd"><summary>✓ La trampa y los datos</summary>
+        <p class="trapn"><b>Por eso… ¿por qué?</b> <i>non sequitur</i></p>
+        <ul class="facts"><li>Los trastornos alimentarios son enfermedades mentales graves, no una elección ni una moda.</li><li>Tienen causas genéticas, biológicas y sociales; nadie se cura solo «con fuerza de voluntad».</li><li>Antes también existían, pero se hablaba mucho menos de ellos y casi nadie pedía ayuda.</li></ul>
+        <a class="src" href="https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/behaviours/eating-disorders/overview/" target="_blank" rel="noopener">Fuente: NHS · Eating disorders ↗</a></details>
+      <details class="dd"><summary>💬 Una respuesta modelo</summary>
+        <p class="ph model1" data-ins="No es que no quieran comer normal, es que están enfermos: un trastorno alimentario es una enfermedad mental grave, no una elección. Nadie se cura solo con fuerza de voluntad, igual que nadie se cura así de una depresión. En tu época también había personas enfermas; lo que pasa es que nadie hablaba de ello. Lo que ayuda es escuchar sin juzgar y buscar ayuda profesional. "><b class="mk">No es que</b> no quieran comer normal, es que están enfermos: un trastorno alimentario es una enfermedad mental grave, no una elección. Nadie se cura solo con fuerza de voluntad, igual que nadie se cura así de una depresión. En tu época también había personas enfermas; <b class="mk">lo que pasa es que</b> nadie hablaba de ello. Lo que ayuda es escuchar sin juzgar y buscar ayuda profesional.</p></details>
+    </div></div><div class="branch" id="b-londres">
+    <div class="card ghead in" id="g-londres">
+      <div class="sec"><span class="kick">Mitos 13–16</span><h2>Londres</h2></div>
+    </div>
+    <div class="card claim in" id="l1">
+      <div class="ctop"><span class="num">13</span><span class="who">Tu prima de Estambul, por teléfono</span></div>
+      <blockquote class="said">«¿Vivir en Londres? Ni loca. Allí llueve más que en cualquier ciudad de Europa. Roma, en cambio, es mucho más seca.»</blockquote>
+      <button class="pick" type="button" data-pick="l1">🎤 Refutar este</button>
+      <ul class="ls st2"><li class="ph" data-ins="No es verdad que en Londres ___ (llover) más que en Roma; en realidad… "><b class="mk">No es verdad que</b> en Londres <u>___</u> <i>(llover)</i> más que en Roma; <b class="mk">en realidad</b>… <em class="lab ps" title="Negar lo que dice">R1</em><em class="lab ind" title="Dar el dato">R4</em></li><li class="ph" data-ins="Antes de venir, yo también esperaba que ___ (llover) todos los días, pero… ">Antes de venir, yo también <b class="mk">esperaba que</b> <u>___</u> <i>(llover)</i> todos los días, pero… <em class="lab is" title="Expectativa, deseo, emoción">T7</em></li></ul>
+      <details class="dd"><summary>🔍 Pista</summary><p>¿Llueve más días o cae más agua? No es lo mismo.</p></details>
+      <details class="dd"><summary>✓ La trampa y los datos</summary>
+        <p class="trapn"><b>La mitad de la verdad</b> <i>cherry-picking</i></p>
+        <ul class="facts"><li>En Londres caen unos 600 mm de lluvia al año; en Roma, unos 800, y en Estambul, algo más que en Londres.</li><li>Lo que tiene Londres son muchos días grises con lluvia ligera (unos 110 al año); en Roma llueve menos días, pero más fuerte.</li><li>Madrid sí es más seca: unos 420 mm al año.</li></ul>
+        <a class="src" href="https://www.metoffice.gov.uk/research/climate/maps-and-data/location-specific-long-term-averages/gcpsvg3nc" target="_blank" rel="noopener">Fuente: Met Office · Heathrow averages 1991–2020 ↗</a></details>
+      <details class="dd"><summary>💬 Una respuesta modelo</summary>
+        <p class="ph model1" data-ins="No es verdad que en Londres llueva más que en Roma; en realidad, en Roma cae bastante más agua al año, y en Estambul, un poco más que aquí. Lo que pasa es que en Londres llueve muchos días, pero poquito: es más gris que mojado. Antes de venir, yo también esperaba que lloviera todos los días, pero casi nunca uso paraguas. Eso sí: si quieres sol, vete a Madrid. "><b class="mk">No es verdad que</b> en Londres llueva más que en Roma; <b class="mk">en realidad</b>, en Roma cae bastante más agua al año, y en Estambul, un poco más que aquí. <b class="mk">Lo que pasa es que</b> en Londres llueve muchos días, pero poquito: es más gris que mojado. Antes de venir, yo también <b class="mk">esperaba que</b> lloviera todos los días, pero casi nunca uso paraguas. Eso sí: si quieres sol, vete a Madrid.</p></details>
+    </div>
+    <div class="card claim in" id="l2">
+      <div class="ctop"><span class="num">14</span><span class="who">Un turista español en un pub</span></div>
+      <blockquote class="said">«Los ingleses comen fatal, por eso el Reino Unido es el país con más obesidad de Europa. En Turquía, con la dieta mediterránea, eso no pasa.»</blockquote>
+      <button class="pick" type="button" data-pick="l2">🎤 Refutar este</button>
+      <ul class="ls st2"><li class="ph" data-ins="Me sorprendió que ___ (decir) eso, porque en realidad… "><b class="mk">Me sorprendió que</b> <u>___</u> <i>(decir)</i> eso, porque <b class="mk">en realidad</b>… <em class="lab is" title="Expectativa, deseo, emoción">T7</em><em class="lab ind" title="Dar el dato">R4</em></li><li class="ph" data-ins="No es que en Turquía se ___ (comer) mal, lo que pasa es que… "><b class="mk">No es que</b> en Turquía se <u>___</u> <i>(comer)</i> mal, <b class="mk">lo que pasa es que</b>… <em class="lab ps" title="Corregir la causa">R2</em></li></ul>
+      <details class="dd"><summary>🔍 Pista</summary><p>¿Qué dicen los datos de la OMS sobre Turquía y el Reino Unido?</p></details>
+      <details class="dd"><summary>✓ La trampa y los datos</summary>
+        <p class="trapn"><b>La mitad de la verdad</b> <i>cherry-picking</i></p>
+        <ul class="facts"><li>Según la OMS, la obesidad adulta en Turquía (alrededor del 32 %) es más alta que en el Reino Unido (alrededor del 28 %).</li><li>De hecho, en el informe de la OMS (datos de 2016) Turquía tiene la tasa más alta de los 53 países de la región europea.</li><li>La obesidad depende de muchas cosas (dinero, horarios, ciudad, ultraprocesados), no solo de la cocina tradicional.</li></ul>
+        <a class="src" href="https://www.who.int/europe/publications/i/item/9789289057738" target="_blank" rel="noopener">Fuente: WHO European Regional Obesity Report 2022 ↗</a></details>
+      <details class="dd"><summary>💬 Una respuesta modelo</summary>
+        <p class="ph model1" data-ins="Me sorprendió que dijera eso, porque en realidad, según la OMS, en Turquía hay más obesidad que en el Reino Unido; de hecho, es la más alta de la región europea. No es que en Turquía se coma mal —la comida de mi madre es lo mejor del mundo—, lo que pasa es que hoy en todas partes comemos más ultraprocesados y nos movemos menos. La cocina tradicional no protege a nadie si ya no la cocinamos. "><b class="mk">Me sorprendió que</b> dijera eso, porque <b class="mk">en realidad</b>, <b class="mk">según</b> la OMS, en Turquía hay más obesidad que en el Reino Unido; <b class="mk">de hecho</b>, es la más alta de la región europea. <b class="mk">No es que</b> en Turquía se coma mal —la comida de mi madre es lo mejor del mundo—, <b class="mk">lo que pasa es que</b> hoy en todas partes comemos más ultraprocesados y nos movemos menos. La cocina tradicional no protege a nadie si ya no la cocinamos.</p></details>
+    </div>
+    <div class="card claim in" id="l3">
+      <div class="ctop"><span class="num">15</span><span class="who">Un amigo sudando en la Central line en julio</span></div>
+      <blockquote class="said">«El metro de Londres es del siglo XIX, así que es imposible ponerle aire acondicionado. Ninguna línea lo tiene ni lo tendrá nunca.»</blockquote>
+      <button class="pick" type="button" data-pick="l3">🎤 Refutar este</button>
+      <ul class="ls st2"><li class="ph" data-ins="No es verdad que ninguna línea ___ (tener) aire acondicionado; en realidad… "><b class="mk">No es verdad que</b> ninguna línea <u>___</u> <i>(tener)</i> aire acondicionado; <b class="mk">en realidad</b>… <em class="lab ps" title="Negar lo que dice">R1</em><em class="lab ind" title="Dar el dato">R4</em></li><li class="ph" data-ins="Cuando ___ (llegar) los trenes nuevos de la Piccadilly, … "><b class="mk">Cuando</b> <u>___</u> <i>(llegar)</i> los trenes nuevos de la Piccadilly, … <em class="lab ps" title="Cuando + futuro">T6</em></li></ul>
+      <details class="dd"><summary>🔍 Pista</summary><p>¿Todas las líneas son igual de profundas y de viejas?</p></details>
+      <details class="dd"><summary>✓ La trampa y los datos</summary>
+        <p class="trapn"><b>Todos / nunca / siempre</b> <i>hasty generalisation</i></p>
+        <ul class="facts"><li>Las líneas poco profundas (Metropolitan, District, Circle, Hammersmith &amp; City) ya tienen trenes con aire acondicionado: alrededor del 40 % de la red.</li><li>En las líneas profundas falta espacio para sacar el calor; los nuevos trenes de la Piccadilly serán los primeros con aire en una línea profunda (entrada prevista entre diciembre de 2026 y junio de 2027).</li><li>El metro abrió en 1863 y es el más antiguo del mundo.</li></ul>
+        <a class="src" href="https://tfl.gov.uk/travel-information/improvements-and-projects/piccadilly-line-upgrade" target="_blank" rel="noopener">Fuente: Transport for London · Piccadilly line upgrade ↗</a></details>
+      <details class="dd"><summary>💬 Una respuesta modelo</summary>
+        <p class="ph model1" data-ins="No es verdad que ninguna línea tenga aire acondicionado; en realidad, la Metropolitan o la District ya lo tienen: cerca del cuarenta por ciento de la red. Lo que pasa es que en las líneas profundas, como la Central, no hay espacio para sacar el calor. Pero eso está cambiando: cuando lleguen los trenes nuevos de la Piccadilly, serán los primeros con aire en una línea profunda. Así que «nunca» es mucho decir. "><b class="mk">No es verdad que</b> ninguna línea tenga aire acondicionado; <b class="mk">en realidad</b>, la Metropolitan o la District ya lo tienen: cerca del cuarenta por ciento de la red. <b class="mk">Lo que pasa es que</b> en las líneas profundas, como la Central, no hay espacio para sacar el calor. Pero eso está cambiando: <b class="mk">cuando</b> lleguen los trenes nuevos de la Piccadilly, serán los primeros con aire en una línea profunda. Así que «nunca» es mucho decir.</p></details>
+    </div>
+    <div class="card claim in" id="l4">
+      <div class="ctop"><span class="num">16</span><span class="who">Un post de LinkedIn de un «coach» de bienestar</span></div>
+      <blockquote class="said">«Desde que en Inglaterra los restaurantes ponen las calorías en la carta, se venden más ensaladas. Está claro: la ley funciona.»</blockquote>
+      <button class="pick" type="button" data-pick="l4">🎤 Refutar este</button>
+      <ul class="ls st2"><li class="ph" data-ins="El post decía que la gente ___ (comer) más sano desde que ___ (haber) calorías en la carta. ">El post decía que la gente <u>___</u> <i>(comer)</i> más sano desde que <u>___</u> <i>(haber)</i> calorías en la carta. <em class="lab ind" title="Contar lo que dijo otro">T1</em></li><li class="ph" data-ins="Es verdad que la ley ___ (existir) desde 2022, pero no está claro que… "><b class="mk">Es verdad que</b> la ley <u>___</u> <i>(existir)</i> desde 2022, pero no está claro que… <em class="lab ind" title="Conceder y contrastar">R3</em><em class="lab ps" title="Negar lo que dice">R1</em></li></ul>
+      <details class="dd"><summary>🔍 Pista</summary><p>¿Que dos cosas pasen una después de otra significa que una causa la otra?</p></details>
+      <details class="dd"><summary>✓ La trampa y los datos</summary>
+        <p class="trapn"><b>Juntos ≠ causa</b> <i>correlation is not causation</i></p>
+        <ul class="facts"><li>Desde abril de 2022, en Inglaterra los restaurantes grandes (250 empleados o más) tienen que poner las calorías en la carta.</li><li>En comedores de empresa, los estudios no ven cambios en las calorías que la gente compra; lo que sí ha bajado un poco son las calorías de los platos de la carta.</li><li>«Pasó después» no significa «pasó por eso»: también cambiaron los precios, las modas y las apps de comida.</li></ul>
+        <a class="src" href="https://bmcnutr.biomedcentral.com/articles/10.1186/s40795-024-00914-1" target="_blank" rel="noopener">Fuente: Luick et al. 2024 · BMC Nutrition ↗</a></details>
+      <details class="dd"><summary>💬 Una respuesta modelo</summary>
+        <p class="ph model1" data-ins="El post decía que la gente comía más sano desde que había calorías en las cartas, pero no daba ningún dato. Es verdad que la ley existe desde 2022, pero no está claro que haya cambiado lo que la gente compra: los estudios en comedores de empresa no ven cambios en las calorías que se compran. Que algo pase después no significa que pase por eso. A lo mejor la gente come más ensalada porque hace calor o porque está de moda. ">El post decía que la gente comía más sano desde que había calorías en las cartas, pero no daba ningún dato. <b class="mk">Es verdad que</b> la ley existe desde 2022, pero no está claro que haya cambiado lo que la gente compra: los estudios en comedores de empresa no ven cambios en las calorías que se compran. <b class="mk">Que algo pase</b> después <b class="mk">no significa que</b> pase por eso. A lo mejor la gente come más ensalada porque hace calor o porque está de moda.</p></details>
+    </div></div></div>
+
+</div>
+</div>
+
+<div class="nav">
+  <div class="go" id="go">
+    <button type="button" data-go="all">Todo</button>
+    <button type="button" data-go="k-write" data-k="w">🎤 Mi respuesta</button>
+    <button type="button" data-go="info" data-k="hi">Las trampas</button>
+    <button type="button" data-go="b-comida" data-k="pr">Comida</button>
+    <button type="button" data-go="b-dietas" data-k="so">Dietas y gimnasio</button>
+    <button type="button" data-go="b-tca" data-k="co">Trastornos alimentarios</button>
+    <button type="button" data-go="b-londres" data-k="in">Londres</button>
+    <button type="button" data-go="k-tool" data-k="gr">Para refutar</button>
+    <button type="button" data-go="k-no">✗ No</button>
+    <button type="button" data-go="k-cn" data-k="cn">Conectores</button>
+    <button type="button" data-go="k-plan" data-k="op">Debate final</button>
+    <button type="button" data-go="k-model">Modelo</button>
+    <button type="button" data-go="k-q">Preguntas</button>
+  </div>
+  <div class="zoom"><button class="btn" id="zo" type="button" aria-label="Alejar">−</button><button class="btn" id="zi" type="button" aria-label="Acercar">+</button></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+const view=document.getElementById('view'), board=document.getElementById('board');
+const MIN=0.05, MAX=2.6;
+let s=1, x=0, y=0, anim=null, settleT=null;
+
+function apply(){
+  board.style.transform=`translate(${x}px,${y}px) scale(${s})`;
+  board.classList.add('moving');
+  clearTimeout(settleT);
+  settleT=setTimeout(()=>board.classList.remove('moving'),180); // re-rasterise text crisply at rest
+}
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function zoomAt(f,cx,cy){ const ns=clamp(s*f,MIN,MAX); f=ns/s; x=cx-(cx-x)*f; y=cy-(cy-y)*f; s=ns; apply(); }
+function stopAnim(){ if(anim){cancelAnimationFrame(anim);anim=null;} }
+
+function insets(){
+  const t=document.querySelector('.top').getBoundingClientRect().bottom;
+  const b=document.querySelector('.nav').getBoundingClientRect().height;
+  return {t:t+16,b:b+16,l:16,r:16};
+}
+function worldRect(el){            // layout position, independent of the current zoom
+  let x0=0,y0=0,n=el;
+  while(n && n!==board){ x0+=n.offsetLeft; y0+=n.offsetTop; n=n.offsetParent; }
+  return {x:x0, y:y0, w:el.offsetWidth, h:el.offsetHeight};
+}
+function fitTarget(r,maxS,topW){
+  const vr=view.getBoundingClientRect(), i=insets(), aw=vr.width-i.l-i.r, ah=vr.height-i.t-i.b;
+  const ns=clamp(topW?Math.min(aw/r.w,maxS):Math.min(aw/r.w,ah/r.h,maxS),MIN,MAX);
+  return {s:ns, x:i.l+(aw-r.w*ns)/2-r.x*ns, y:(r.h*ns>ah ? i.t : i.t+(ah-r.h*ns)/2)-r.y*ns};
+}
+function flyTo(t,ms=650){
+  stopAnim();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) ms=0;
+  const s0=s,x0=x,y0=y,t0=performance.now(), ease=k=>1-Math.pow(1-k,3);
+  (function step(now){
+    const k=ms?Math.min(1,((now||t0)-t0)/ms):1, e=ease(k);
+    s=Math.exp(Math.log(s0)+(Math.log(t.s)-Math.log(s0))*e); x=x0+(t.x-x0)*e; y=y0+(t.y-y0)*e; apply();
+    anim=k<1?requestAnimationFrame(step):null;
+  })();
+}
+function goAll(ms){ flyTo(fitTarget({x:0,y:0,w:board.offsetWidth,h:board.offsetHeight},1),ms); }
+function goEl(id,ms){
+  if(id==='all') return goAll(ms);
+  const el=document.getElementById(id); if(!el) return;
+  const tall=id==='k-write'||id==='info'||id==='k-model'||id.startsWith('b-')||id==='k-tool';
+  flyTo(fitTarget(worldRect(el), id==='k-write'?0.85:1.2, tall), ms);
+}
+
+/* ---- gestures ----
+   Touch and pencil: one finger only taps; two fingers pan and pinch (like FigJam, tldraw or a Google Map
+   embedded in a page), so the map never moves by accident. Mouse: drag pans. Trackpad: scroll pans, pinch zooms. */
+const pts=new Map(); let last=null, moved=0, vel={x:0,y:0}, lastT=0, pinch=null, hinted=false;
+const two=document.createElement('div'); let twoT;
+let twoSeen=true;
+function hintTwo(){ if(twoSeen) return; twoSeen=true; try{localStorage.setItem('mitos-two','1');}catch(_){} two.classList.add('on'); clearTimeout(twoT); twoT=setTimeout(()=>two.classList.remove('on'),1300); }
+let inField=false;
+view.addEventListener('pointerdown',e=>{
+  if(pts.size>=2) return;                                  // ignore a palm or third finger
+  // a finger on the text or a button still counts for a two-finger pinch, but is not captured,
+  // so a single tap keeps placing the cursor or pressing the button as usual
+  const field=!!e.target.closest('textarea,button,summary,a');
+  if(field && e.pointerType==='mouse') return;
+  stopAnim();
+  if(!field){ try{ view.setPointerCapture(e.pointerId); }catch(_){} }
+  if(pts.size===0) inField=field;
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY,type:e.pointerType});
+  if(e.pointerType!=='mouse') lastTouch=performance.now();
+  if(pts.size===1){ last={x:e.clientX,y:e.clientY}; moved=0; hinted=false; vel={x:0,y:0}; lastT=performance.now(); }
+  if(pts.size===2){ const [a,b]=[...pts.values()]; pinch={d:Math.hypot(a.x-b.x,a.y-b.y),cx:(a.x+b.x)/2,cy:(a.y+b.y)/2};
+    moved=99; hinted=true; vel={x:0,y:0}; lastT=performance.now(); two.classList.remove('on'); }
+  if(e.pointerType==='mouse') view.classList.add('grabbing');
+});
+addEventListener('pointermove',e=>{
+  const p=pts.get(e.pointerId); if(!p) return;
+  p.x=e.clientX; p.y=e.clientY;
+  const now=performance.now(), dt=Math.max(1,now-lastT);
+  if(pts.size===2 && pinch){
+    const [a,b]=[...pts.values()], d=Math.hypot(a.x-b.x,a.y-b.y), cx=(a.x+b.x)/2, cy=(a.y+b.y)/2;
+    const dx=cx-pinch.cx, dy=cy-pinch.cy;
+    x+=dx; y+=dy;
+    zoomAt(d/pinch.d,cx,cy);   // #view is fixed at 0,0: no layout read per frame
+    vel={x:.8*vel.x+.2*dx/dt*16, y:.8*vel.y+.2*dy/dt*16}; lastT=now;
+    pinch={d,cx,cy};
+  } else if(pts.size===1 && last){
+    const dx=e.clientX-last.x, dy=e.clientY-last.y;
+    moved+=Math.abs(dx)+Math.abs(dy);
+    last={x:e.clientX,y:e.clientY};
+    if(p.type==='mouse'){
+      x+=dx; y+=dy; apply();
+      vel={x:.8*vel.x+.2*dx/dt*16, y:.8*vel.y+.2*dy/dt*16}; lastT=now;
+    } else if(moved>14 && !hinted && !inField){ hinted=true; hintTwo(); }
+  }
+});
+function up(e){
+  if(!pts.has(e.pointerId)) return;
+  pts.delete(e.pointerId);
+  if(pts.size===1){                                        // one finger of a pinch lifted: stop, don't pan
+    pinch=null; const q=[...pts.values()][0]; last={x:q.x,y:q.y}; return;
+  }
+  if(pts.size===0){
+    pinch=null; view.classList.remove('grabbing');
+  }
+}
+addEventListener('pointerup',up); addEventListener('pointercancel',up);
+function glide(){ stopAnim(); (function step(){ vel.x*=.93; vel.y*=.93; x+=vel.x; y+=vel.y; apply();
+  anim=Math.hypot(vel.x,vel.y)>.3?requestAnimationFrame(step):null; })(); }
+/* Trackpad and mouse wheel. Chrome, Edge and Firefox send a trackpad pinch as ctrl+wheel; scroll pans.
+   ZOOM_SPEED 0.02 = twice the browser's own pinch rate, which felt sluggish on a big board.
+   Line and page deltas (some mice) become pixels; one wheel notch is capped so a mouse doesn't jump. */
+const ZOOM_SPEED=0.02;
+let gs=null, lastTouch=-1e9;
+view.addEventListener('wheel',e=>{
+  e.preventDefault(); stopAnim();
+  if(gs!==null) return;                                    // Safari pinch in progress: the gesture events zoom
+  const k=e.deltaMode===1?16:e.deltaMode===2?view.clientHeight:1;
+  if(e.ctrlKey||e.metaKey) zoomAt(Math.exp(-clamp(e.deltaY*k,-20,20)*ZOOM_SPEED),e.clientX,e.clientY);
+  else { x-=e.deltaX*k; y-=e.deltaY*k; apply(); }
+},{passive:false});
+/* Safari on the Mac (and an iPad with a trackpad) sends a pinch as gesturestart/change/end with a cumulative
+   scale, not as ctrl+wheel. On a touch screen the pointer code already handles the pinch, so a gesture that
+   comes with or right after a finger is ignored (otherwise iPad and iPhone would zoom twice). */
+document.addEventListener('gesturestart',e=>{ e.preventDefault(); if(pts.size||performance.now()-lastTouch<800) return; stopAnim(); gs=e.scale||1; });
+document.addEventListener('gesturechange',e=>{ e.preventDefault(); if(gs===null) return; const sc=e.scale||1; zoomAt(Math.pow(sc/gs,1.4),e.clientX,e.clientY); gs=sc; });
+document.addEventListener('gestureend',e=>{ e.preventDefault(); gs=null; });
+function zoomCenter(f){ const vr=view.getBoundingClientRect(), ns=clamp(s*f,MIN,MAX);
+  flyTo({s:ns, x:vr.width/2-(vr.width/2-x)*ns/s, y:vr.height/2-(vr.height/2-y)*ns/s},300); }
+document.getElementById('zi').onclick=()=>zoomCenter(1.5);
+document.getElementById('zo').onclick=()=>zoomCenter(1/1.5);
+
+// the board moves only by transform; never let the browser scroll the container (hash links, focus)
+const unscroll=()=>{ if(view.scrollTop||view.scrollLeft){ view.scrollTop=0; view.scrollLeft=0; } };
+view.addEventListener('scroll',unscroll);
+
+/* ---- taps ---- */
+let downEl=null; view.addEventListener('pointerdown',e=>{ downEl=e.target; },true);
+view.addEventListener('click',e=>{
+  if(moved>8) return;                                   // that was a drag
+  const tgt=(downEl&&view.contains(downEl))?downEl:e.target;
+  if(tgt.closest('details,a,button')&&!tgt.closest('.ph')) return;
+  const ph=tgt.closest('.ph');
+  if(ph){ insert(ph.dataset.ins||ph.textContent.trim()+' '); ph.classList.add('flash'); setTimeout(()=>ph.classList.remove('flash'),400); return; }
+  const card=tgt.closest('.card');
+  if(card && card.id!=='k-write') flyTo(fitTarget(worldRect(card),1.2));
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.nav [data-go], .top [data-go]'); if(b) goEl(b.dataset.go);
+});
+
+/* ---- the writing page ---- */
+const draft=document.getElementById('draft'), wc=document.getElementById('wc'), paras=document.getElementById('paras'), undoBtn=document.getElementById('undoBtn');
+const KEY='mitos-draft', WORD=/[A-Za-zÀ-ÿ0-9₂]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
+try{ draft.value=localStorage.getItem(KEY)||''; }catch(_){}
+function grow(){ draft.style.height='auto'; draft.style.height=Math.max(460,draft.scrollHeight+40)+'px'; }
+function refresh(){
+  const n=(draft.value.match(WORD)||[]).length;
+  const m=Math.round(n/110*60);                              // ~110 words a minute, normal pace
+  wc.textContent=n+' palabras · ≈ '+Math.floor(m/60)+':'+String(m%60).padStart(2,'0')+' min';
+  const lo=MODE==='debate'?420:90, hi=MODE==='debate'?600:150; wc.className='wc'+(n>=lo&&n<=hi?' ok':n>hi?' over':'');
+  const p=draft.value.split(/\n\s*\n/).filter(t=>t.trim()).length;
+  paras.textContent=p?p+(p===1?' párrafo':' párrafos'):'';
+  grow();
+  try{localStorage.setItem(KEY,draft.value);}catch(_){}
+}
+draft.addEventListener('input',refresh);
+let caret=null; const undo=[];
+draft.addEventListener('blur',()=>{ caret=[draft.selectionStart,draft.selectionEnd]; });
+function insert(txt){
+  const v=draft.value;
+  const [a,b]=document.activeElement===draft?[draft.selectionStart,draft.selectionEnd]:(caret||[v.length,v.length]);
+  const before=v.slice(0,a), after=v.slice(b);
+  if(before && !/\s$/.test(before)) txt=' '+txt;
+  undo.push(v); if(undo.length>30) undo.shift(); undoBtn.disabled=false;
+  draft.value=before+txt+after;
+  const pos=(before+txt).length; caret=[pos,pos];
+  if(document.activeElement===draft) draft.setSelectionRange(pos,pos);
+  refresh(); toast('→ '+txt.trim());
+}
+undoBtn.onclick=()=>{ if(!undo.length) return; draft.value=undo.pop(); caret=null; refresh(); undoBtn.disabled=!undo.length; toast('Deshecho'); };
+document.getElementById('copyBtn').onclick=async()=>{
+  try{ await navigator.clipboard.writeText(draft.value); toast('Texto copiado'); }
+  catch(_){ draft.focus(); draft.select(); toast('Selecciona y copia'); }
+};
+
+/* ---- the recorder: speak, see the words appear, watch the 10-minute clock ----
+   Speech-to-text is the browser's own (Web Speech API: Chrome, Edge, Safari; on iPad it needs Siri/Dictation on).
+   The audio is also recorded with MediaRecorder so she can listen back. Nothing leaves the device but what the
+   browser's speech service needs; the audio blob stays in memory only. */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const recBtn=document.getElementById('recBtn'), clock=document.getElementById('clock'), prog=document.getElementById('prog'),
+      recSt=document.getElementById('recSt'), live=document.getElementById('live'), play=document.getElementById('play'),
+      parts=document.getElementById('parts'), planEl=document.getElementById('plan');
+let chips=[];
+let PLAN=[], GOAL=60;                                        // set by the mode (setMode)
+let recOn=false, sr=null, mr=null, stream=null, chunks=[], t0=0, tickT=null, takeWords=0, audioURL=null;
+if(!SR) recSt.textContent='Este navegador no escribe lo que dices (prueba Chrome o Safari). Puedes grabar y escucharte igual.';
+const fmt=sec=>Math.floor(sec/60)+':'+String(Math.floor(sec%60)).padStart(2,'0');
+function tick(){
+  const sec=(performance.now()-t0)/1000;
+  clock.textContent=fmt(sec);
+  prog.style.width=Math.min(100,sec/GOAL*100)+'%';
+  clock.parentElement.classList.toggle('over',sec>GOAL);
+  let acc=0, cur=PLAN.length-1;
+  for(let i=0;i<PLAN.length;i++){ acc+=PLAN[i]*60; if(sec<acc){cur=i;break;} }
+  chips.forEach((c,i)=>c.classList.toggle('now',i===cur));
+}
+function appendSpoken(t){
+  t=t.trim(); if(!t) return;
+  t=t.charAt(0).toUpperCase()+t.slice(1);
+  if(!/[.!?…]$/.test(t)) t+='.';
+  const v=draft.value; draft.value=v+(v && !/\s$/.test(v)?' ':'')+t+' ';
+  takeWords+=(t.match(WORD)||[]).length; refresh();
+}
+function startSR(){
+  if(!SR) return;
+  sr=new SR(); sr.lang='es-ES'; sr.continuous=true; sr.interimResults=true;
+  sr.onresult=e=>{ let tmp='';
+    for(let i=e.resultIndex;i<e.results.length;i++){ const r=e.results[i]; if(r.isFinal) appendSpoken(r[0].transcript); else tmp+=r[0].transcript; }
+    live.textContent=tmp; };
+  sr.onerror=e=>{ if(e.error==='not-allowed'||e.error==='service-not-allowed') recSt.textContent='Sin permiso para escribir lo que dices: activa el micrófono (y en el iPad, Siri y Dictado).'; };
+  sr.onend=()=>{ live.textContent=''; if(recOn){ try{ sr.start(); }catch(_){} } };   // Safari and Chrome stop after a pause
+  try{ sr.start(); }catch(_){}
+}
+async function startRec(){
+  undo.push(draft.value); if(undo.length>30) undo.shift(); undoBtn.disabled=false;
+  if(draft.value.trim()) draft.value=draft.value.replace(/\s*$/,'')+'\n\n';
+  takeWords=0; recOn=true; recBtn.classList.add('on'); recBtn.textContent='■ Parar';
+  recSt.textContent='Te escucho… habla despacio y claro.';
+  t0=performance.now(); tick(); tickT=setInterval(tick,250);
+  startSR();
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    if(!recOn){ stream.getTracks().forEach(t=>t.stop()); return; }
+    chunks=[]; mr=new MediaRecorder(stream);
+    mr.ondataavailable=e=>{ if(e.data.size) chunks.push(e.data); };
+    mr.onstop=()=>{ if(audioURL) URL.revokeObjectURL(audioURL); audioURL=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType||'audio/mp4'}));
+      play.src=audioURL; play.hidden=false; };
+    mr.start();
+  }catch(_){ if(!SR){ recSt.textContent='No hay acceso al micrófono.'; stopRec(); } }
+}
+function stopRec(){
+  if(!recOn) return; recOn=false;
+  const sec=(performance.now()-t0)/1000; clearInterval(tickT);
+  try{ sr&&sr.stop(); }catch(_){} try{ mr&&mr.state!=='inactive'&&mr.stop(); }catch(_){} if(stream) stream.getTracks().forEach(t=>t.stop());
+  recBtn.classList.remove('on'); recBtn.textContent='🎤 Grabar otra vez';
+  chips.forEach(c=>c.classList.remove('now'));
+  setTimeout(()=>{ const wpm=sec>5?Math.round(takeWords/(sec/60)):0;
+    recSt.textContent='Has hablado '+fmt(sec)+(SR?' · '+takeWords+' palabras · '+wpm+' palabras por minuto':'')+(sec<GOAL?' · faltan '+fmt(GOAL-sec)+' para '+fmt(GOAL):' · ¡'+fmt(GOAL)+' min! ✓')+(takeWords?' · pulsa ✓ Corregir':'');
+  },600);
+}
+recBtn.onclick=()=>{ recOn?stopRec():startRec(); };
+document.getElementById('clearBtn').onclick=()=>{ if(!draft.value) return; undo.push(draft.value); undoBtn.disabled=false; draft.value=''; caret=null; refresh(); toast('Borrado · ↶ para recuperarlo'); };
+
+/* ---- correct what she said ----
+   1. Her own typical mistakes (from the 20 nov class) and what speech-to-text keeps: fixed rules, offline.
+   2. LanguageTool's free public API for general grammar (agreement, accents). Needs internet; the text goes
+      to api.languagetool.org. If it fails, the rules alone still run. Her rules win where both overlap. */
+
+/* Her typical mistakes when refuting (English-speaker traps, Aula Plus 5 U2 pp. 36–37): offline rules. */
+const SUBJ={es:'sea',son:'sean','está':'esté','están':'estén',tiene:'tenga',tienen:'tengan',hace:'haga',hacen:'hagan',puede:'pueda',pueden:'puedan',
+  quema:'queme',quemas:'quemes',queman:'quemen',engorda:'engorde',engordan:'engorden',limpia:'limpie',limpian:'limpien',funciona:'funcione',funcionan:'funcionen',
+  llueve:'llueva',ayuda:'ayude',ayudan:'ayuden',existe:'exista',sirve:'sirva',sirven:'sirvan',provoca:'provoque',causa:'cause',va:'vaya',van:'vayan',hay:'haya',
+  come:'coma',comen:'coman',comes:'comas',pierdes:'pierdas',pierde:'pierda',pierden:'pierdan',sabe:'sepa',quiere:'quiera',adelgaza:'adelgace',
+  deja:'deje',dejas:'dejes',afecta:'afecte',afectan:'afecten',significa:'signifique',protege:'proteja',necesita:'necesite',necesitas:'necesites',
+  duerme:'duerma',acelera:'acelere',inflama:'inflame',demuestra:'demuestre',dice:'diga',dicen:'digan',
+  cree:'crea',piensa:'piense',pide:'pida',busca:'busque'};
+const IND=Object.fromEntries(Object.entries(SUBJ).filter(([k])=>!['comes','quemas','pierdes','dejas','necesitas'].includes(k)).map(([k,v])=>[v,k]));
+const SV=Object.keys(SUBJ).join('|'), IV=Object.keys(IND).join('|');
+const RULES=[
+  [new RegExp('\\b(no es (?:verdad|cierto) que|no es que|no creo que|no significa que|dudo que|no está claro que)((?: [^ .,;:!?]+){0,3}?) ('+SV+')\\b','gi'),
+     (m,a,b,v)=>a+b+' '+SUBJ[v.toLowerCase()], 'Niegas lo que dice otro → pres. subj.'],
+  [new RegExp('(?<!no )\\b(es (?:verdad|cierto) que|está claro que|creo que|es obvio que)((?: [^ .,;:!?]+){0,3}?) ('+IV+')\\b','gi'),
+     (m,a,b,v)=>a+b+' '+IND[v.toLowerCase()], 'Afirmas un dato → indicativo'],
+  [/\b(lo que pasa es que|(?<!no )es que|sino que)((?: [^ .,;:!?]+){0,3}?) (sea|sean|tenga|tengan|haga|hagan|pueda|puedan)\b/gi,
+     (m,a,b,v)=>a+b+' '+IND[v.toLowerCase()], 'Lo que pasa es que / sino que + indicativo (explicas un hecho)'],
+  [/\bla gente (son|creen|piensan|comen|dicen|hacen|tienen|quieren|saben|pueden)\b/gi,
+     (m,v)=>'la gente '+({son:'es',creen:'cree',piensan:'piensa',comen:'come',dicen:'dice',hacen:'hace',tienen:'tiene',quieren:'quiere',saben:'sabe',pueden:'puede'})[v.toLowerCase()], 'La gente = singular (la gente cree)'],
+  [/\bdepende en\b/gi, 'depende de', 'depender de (no «en»: depend on)'],
+  [/\bactualmente\b/gi, 'en realidad', 'actually = en realidad (actualmente = nowadays)'],
+  [/\bmás mejor(es)?\b/gi, (m,a)=>'mejor'+(a||''), 'más bueno → mejor'],
+  [/\b(hace|hacen) que (la gente|el cuerpo|el metabolismo|mucha gente|muchas personas) (come|cree|piensa|engorda|quema|pide|busca)\b/gi,
+     (m,h,s,v)=>h+' que '+s+' '+(SUBJ[v.toLowerCase()]||v), 'Hacer que + pres. subj. (dos sujetos)'],
+  [/\bcuando (comerás|comeremos|cenarás|vendrás|llegarás|empezarás|dejarás)\b/gi,
+     (m,v)=>'cuando '+({'comerás':'comas','comeremos':'comamos','cenarás':'cenes','vendrás':'vengas','llegarás':'llegues','empezarás':'empieces','dejarás':'dejes'})[v.toLowerCase()], 'Cuando + futuro → pres. subj.'],
+  [/\bun estudio (prueba|probó|prueban)\b/gi, (m,v)=>'un estudio '+({prueba:'demuestra','probó':'demostró',prueban:'demuestra'})[v.toLowerCase()], 'Un estudio demuestra (probar = to try / taste)'],
+  [/\b(es|era|está) basad[oa] (en|sobre) (la )?evidencia\b/gi, 'se basa en datos', 'evidence = pruebas, datos (la evidencia = obviousness)'],
+  [/\b(las |unas |muchas )?evidencias\b/gi, (m,a)=>(a||'')+'pruebas', 'evidence = pruebas / datos'],
+];
+// JS \b ignores accented letters (él, música): use Unicode letter boundaries instead
+for(const r of RULES){ const re=r[0];
+  r[0]=new RegExp(re.source.replace(/^\\b/,'(?<![\\p{L}\\p{N}])').replace(/\\b$/,'(?![\\p{L}\\p{N}])'), re.flags.replace('u','')+'u'); }
+const fixBtn=document.getElementById('fixBtn'), fixBox=document.getElementById('fixBox'), fixText=document.getElementById('fixText'),
+      fixList=document.getElementById('fixList'), fixSum=document.getElementById('fixSum');
+let fixes=[], fixSrc='';
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function keepCase(orig,rep){ return /^[A-ZÁÉÍÓÚÑ]/.test(orig) ? rep.charAt(0).toUpperCase()+rep.slice(1) : rep; }
+function ruleFixes(t){
+  const out=[];
+  for(const [re,rep,why] of RULES){ re.lastIndex=0; let m;
+    while((m=re.exec(t))){ const r=typeof rep==='function'?rep(...m):rep; if(r!==m[0]) out.push({o:m.index,l:m[0].length,from:m[0],to:keepCase(m[0],r),why,mine:true}); }
+  }
+  return out;
+}
+async function ltFixes(t){
+  const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),15000);
+  try{
+    const body=new URLSearchParams({text:t,language:'es',disabledCategories:'TYPOGRAPHY,STYLE',disabledRules:'WHITESPACE_RULE,UPPERCASE_SENTENCE_START'});
+    const r=await fetch('https://api.languagetool.org/v2/check',{method:'POST',body,signal:ctl.signal});
+    if(!r.ok) return null;
+    const d=await r.json();
+    return d.matches.filter(m=>m.replacements.length).map(m=>{ const from=t.substr(m.offset,m.length);
+      return {o:m.offset,l:m.length,from,to:m.replacements[0].value,why:m.shortMessage||m.message.replace(/^Posible error de /,'Error de '),
+              skip: m.rule.category.id==='TYPOS' && /^[A-ZÁÉÍÓÚÑ]/.test(from)}; })   // names (Imelda, Unkrich) are not typos
+      .filter(f=>!f.skip && f.to!==f.from);
+  }catch(_){ return null; } finally{ clearTimeout(to); }
+}
+/* Claude, through the Supabase function ../supabase/functions/corregir: tenses, articles, ser/estar,
+   personal a, subjunctive… everything rules can't judge. Empty URL = not deployed yet. */
+const FN_URL='https://harjybveicpnqhlkeezk.supabase.co/functions/v1/corregir';
+// Who is speaking and about what: the function corrects any student, this tells it the task and the facts.
+
+const FIX_BASE=`Estudiante: Irmak, 26 años, turca, vive en Londres; mujer (formas femeninas). Nivel B1–B2 (KCL), español de España.
+Tarea: refutar en voz alta (1 minuto, o 5 minutos en el «debate final») una afirmación sobre comida, dietas, trastornos alimentarios o Londres que suena lógica pero tiene una trampa.
+Estructuras que practica: no es verdad que / no es cierto que / no es que + pres. subj.; lo que pasa es que / es que / sino que + indicativo;
+es verdad que + indicativo, pero / aun así; de hecho / en realidad; dijo que + imperfecto (discurso referido); cuando + pres. subj. (futuro);
+esperaba que / me alegro de que / no creo que + subjuntivo; si hubiera + participio → habría + participio; hacer que + subjuntivo; llevar + gerundio.
+Etiquetas: di «pres. subj.» o «imp. subj.», nunca «presente» o «imperfecto» solos si es subjuntivo. Errores típicos de inglés: actually ≠ actualmente, evidence ≠ evidencia, depender de, la gente + singular.`;
+function fixContext(){ return FIX_BASE; }
+function claimText(){
+  if(!picked.length) return '';
+  return picked.map(id=>{ const c=CL[id]; return 'Afirmación: «'+c.claim+'» ('+c.who+')\nTrampa: '+c.trap+'\nDatos reales: '+c.facts.join(' ');}).join('\n\n').slice(0,1990);
+}
+async function aiFixes(t){
+  if(!FN_URL) return null;
+  const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),60000);
+  try{
+    const r=await fetch(FN_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:t,context:fixContext(),claim:claimText()}),signal:ctl.signal});
+    if(!r.ok){ console.warn('corregir: HTTP',r.status); return null; }
+    const d=await r.json(); if(!Array.isArray(d.corrections)) return null; lastArg=d.argument||null;
+    const out=[]; let from=0;                    // place each piece in order; fall back to the first occurrence
+    for(const c of d.corrections){
+      if(typeof c.from!=='string'||typeof c.to!=='string') continue;
+      let o=t.indexOf(c.from,from); if(o<0) o=t.indexOf(c.from); if(o<0) continue;
+      out.push({o,l:c.from.length,from:c.from,to:c.to,why:String(c.why||''),ai:true}); from=o+c.from.length;
+    }
+    return out;
+  }catch(e){ console.warn('corregir: failed',e); return null; } finally{ clearTimeout(to); }
+}
+function merge(list){
+  const rank=f=>f.ai?2:f.mine?1:0;              // Claude first, then her rules, then LanguageTool
+  list.sort((a,b)=>rank(b)-rank(a)||a.o-b.o);
+  const kept=[]; for(const f of list){ if(!kept.some(k=>f.o<k.o+k.l && k.o<f.o+f.l)) kept.push(f); }
+  return kept.sort((a,b)=>a.o-b.o);
+}
+function showFixes(t,online,full){
+  let h='', p=0;
+  for(const f of fixes){ h+=esc(t.slice(p,f.o))+'<s>'+esc(f.from)+'</s><ins>'+esc(f.to)+'</ins>'; p=f.o+f.l; }
+  fixText.innerHTML=h+esc(t.slice(p));
+  fixList.innerHTML=fixes.map(f=>'<li><s>'+esc(f.from)+'</s><span><span class="ok">'+esc(f.to)+'</span><small>'+esc(f.why)+'</small></span></li>').join('');
+  fixSum.textContent=(fixes.length?fixes.length+(fixes.length===1?' corrección':' correcciones'):'¡Sin errores! ✓')+(full?'':online?' · corrección básica (sin tiempos verbales)':' · sin internet: solo tus errores típicos');
+  document.getElementById('fixApply').hidden=!fixes.length;
+  fixBox.hidden=false;
+}
+fixBtn.onclick=async()=>{
+  const t=draft.value; if(!t.trim()){ toast('Primero graba o escribe algo'); return; }
+  fixBtn.disabled=true; fixBtn.textContent='Corrigiendo… (unos 20 segundos)';
+  lastArg=null; const ai=await aiFixes(t);
+  const lt=ai?[]:await ltFixes(t);                // the grammar checker only when Claude can't be reached
+  fixSrc=t; fixes=merge([...(ai||[]),...ruleFixes(t),...(lt||[])]);
+  showFixes(t,!!(ai||lt),!!ai); showArg();
+  fixBtn.disabled=false; fixBtn.textContent='✓ Corregir otra vez';
+};
+document.getElementById('fixApply').onclick=()=>{
+  if(draft.value!==fixSrc){ toast('Has cambiado el texto: corrige otra vez'); return; }
+  undo.push(draft.value); undoBtn.disabled=false;
+  let t=draft.value; for(const f of [...fixes].reverse()) t=t.slice(0,f.o)+f.to+t.slice(f.o+f.l);
+  draft.value=t; caret=null; refresh(); fixBox.hidden=true; toast('Corregido · ↶ para volver');
+};
+document.getElementById('fixClose').onclick=()=>{ fixBox.hidden=true; };
+
+
+/* ---- the claims: pick one (short answer) or up to 3 (debate), modes and plan ---- */
+const CL={"m1": {"n": 1, "who": "Una influencer de «clean eating» en TikTok", "claim": "Por la noche el metabolismo se ralentiza, así que lo que comes después de las ocho no se quema: se guarda como grasa. Por eso las francesas cenan tan poco.", "trap": "Por eso… ¿por qué? (non sequitur)", "facts": ["Mientras duermes, el cuerpo sigue gastando energía: respira, repara músculos, mantiene la temperatura.", "Lo que más cuenta para el peso es la energía de todo el día; la hora influye, pero menos.", "En un estudio, comer lo mismo cuatro horas más tarde dio más hambre e hizo gastar un poco menos de energía (≈5 %)."]}, "m2": {"n": 2, "who": "Tu compañera de piso, después de un «detox» de tres días", "claim": "Hice tres días de zumos verdes y perdí dos kilos. Me siento más ligera y con la piel mejor. Está claro: los zumos limpian el hígado de toxinas.", "trap": "A mí me funcionó (anecdote)", "facts": ["El hígado y los riñones eliminan las sustancias de desecho; ningún zumo «limpia» el hígado.", "Los kilos de un ayuno corto son sobre todo agua y comida en el intestino: vuelven en pocos días.", "Sentirse «más ligera» también puede venir de comer menos sal o procesados esos días."]}, "m3": {"n": 3, "who": "Un café de brunch en Notting Hill", "claim": "Nuestros pancakes no llevan azúcar refinado: solo miel y sirope de agave. Son naturales, así que puedes comerlos sin culpa.", "trap": "Natural = sano (appeal to nature)", "facts": ["La miel, los siropes y los zumos cuentan como «azúcares libres», igual que el azúcar blanco.", "El NHS recomienda a los adultos no más de 30 g de azúcares libres al día (unos 7 terrones).", "«Natural» no es una categoría nutricional; el arsénico también es natural."]}, "m4": {"n": 4, "who": "Un titular en Instagram", "claim": "Un estudio demuestra que la gente que desayuna está más delgada. Conclusión: saltarte el desayuno te hace engordar.", "trap": "Juntos ≠ causa (correlation is not causation)", "facts": ["Los estudios observacionales ven que quienes desayunan tienen otros hábitos: duermen más, fuman menos, hacen más deporte.", "Cuando se hacen ensayos (unos desayunan y otros no, por sorteo), el desayuno no ayuda a perder peso (BMJ, 2019).", "Desayunar o no es sobre todo cuestión de hambre y de horario."]}, "m5": {"n": 5, "who": "Un restaurante nuevo de Shoreditch, «seed-oil free»", "claim": "Aquí solo cocinamos con mantequilla y sebo de vaca. Los aceites de semillas, como el de girasol, son industriales y tóxicos: por eso hay tanta inflamación hoy.", "trap": "Natural = sano (appeal to nature)", "facts": ["El NHS recomienda cambiar grasas saturadas (mantequilla, sebo) por insaturadas, como el aceite de colza o de girasol.", "Cambiar grasa saturada por insaturada ayuda a bajar el colesterol.", "Que se produzcan en una fábrica no los hace tóxicos; el aceite de oliva también se procesa."]}, "d1": {"n": 6, "who": "Un chico del gimnasio que acaba de comprarse una bañera de hielo", "claim": "Después de pesas, diez minutos en agua helada: baja la inflamación, así que el músculo se recupera antes y crece más. Lo hacen todos los atletas.", "trap": "La mitad de la verdad (cherry-picking)", "facts": ["Después de las pesas, el frío parece frenar las señales que hacen crecer el músculo.", "En un estudio de 12 semanas, quienes hacían baño frío (10 °C, 10 min) tras las pesas ganaron menos músculo y fuerza que quienes hacían recuperación activa.", "El frío puede ayudar a sentirte mejor tras un partido, pero si buscas músculo, mejor no justo después."]}, "d2": {"n": 7, "who": "Un entrenador de Instagram con abdominales perfectos", "claim": "Los abdominales queman calorías, y las calorías salen de la grasa. Así que, si haces cien cada día, la grasa que se va es la de la barriga: es la que está pegada al músculo que trabajas.", "trap": "Por eso… ¿por qué? (non sequitur)", "facts": ["No se puede quemar grasa «solo de una zona»: el cuerpo usa la grasa de todo el cuerpo.", "En un estudio, seis semanas de abdominales no redujeron la grasa de la barriga.", "Dónde se acumula o se pierde primero depende sobre todo de la genética y las hormonas."]}, "d3": {"n": 8, "who": "Una chica en la cinta de correr de al lado", "claim": "Me encanta la clase de hot yoga porque sudo muchísimo: cuanto más sudas, más grasa quemas. Salgo con un kilo menos.", "trap": "Juntos ≠ causa (correlation is not causation)", "facts": ["El sudor es agua y sales: sirve para enfriar el cuerpo, no es grasa que sale.", "El kilo que pierdes en una clase es agua y vuelve en cuanto bebes.", "Puedes quemar mucha energía sin sudar mucho (nadando, con frío) y sudar mucho sin quemar casi nada (en la sauna)."]}, "d4": {"n": 9, "who": "Un chico del gimnasio con un batido en la mano", "claim": "Si no tomas la proteína en la media hora siguiente al entrenamiento, pierdes casi todo el efecto del entrenamiento. Por eso siempre llevo el batido en la bolsa.", "trap": "La mitad de la verdad (cherry-picking)", "facts": ["La «ventana anabólica» es mucho más larga de lo que se creía: unas horas (4–6 h alrededor del entrenamiento, según Schoenfeld y Aragon), no treinta minutos.", "Lo más importante es la proteína total del día, repartida en varias comidas.", "Un batido es cómodo, pero un yogur, huevos o lentejas sirven igual."]}, "t1": {"n": 10, "who": "Un comentario en un foro", "claim": "Los trastornos alimentarios son cosa de chicas adolescentes, blancas y de familia rica. Un hombre de cuarenta años no puede tener anorexia.", "trap": "Todos / nunca / siempre (hasty generalisation)", "facts": ["Los trastornos alimentarios pueden afectar a cualquier persona: cualquier edad, género, origen o situación económica.", "Beat calcula que unos 3,5 millones de personas en el Reino Unido tienen un trastorno alimentario; alrededor de 1 de cada 4 personas que lo desarrollan son hombres.", "La imagen típica (chica joven) hace que muchas personas no pidan ayuda o tarden años en recibirla."]}, "t2": {"n": 11, "who": "Una amiga, hablando de otra", "claim": "¿Ece con un trastorno alimentario? Imposible, si está normal, ni gorda ni delgada. Si estuviera mal, se le notaría.", "trap": "Por eso… ¿por qué? (non sequitur)", "facts": ["No se puede saber si alguien tiene un trastorno alimentario solo por su aspecto.", "Según Beat, la mayoría de las personas con un trastorno alimentario tienen un peso considerado «normal».", "Son enfermedades mentales: lo importante es lo que la persona piensa y siente sobre la comida."]}, "t3": {"n": 12, "who": "Un tío tuyo, en una cena familiar", "claim": "Eso de los trastornos alimentarios es pura vanidad. Si de verdad quisieran, comerían normal y ya está. En mi época nadie tenía esas tonterías.", "trap": "Por eso… ¿por qué? (non sequitur)", "facts": ["Los trastornos alimentarios son enfermedades mentales graves, no una elección ni una moda.", "Tienen causas genéticas, biológicas y sociales; nadie se cura solo «con fuerza de voluntad».", "Antes también existían, pero se hablaba mucho menos de ellos y casi nadie pedía ayuda."]}, "l1": {"n": 13, "who": "Tu prima de Estambul, por teléfono", "claim": "¿Vivir en Londres? Ni loca. Allí llueve más que en cualquier ciudad de Europa. Roma, en cambio, es mucho más seca.", "trap": "La mitad de la verdad (cherry-picking)", "facts": ["En Londres caen unos 600 mm de lluvia al año; en Roma, unos 800, y en Estambul, algo más que en Londres.", "Lo que tiene Londres son muchos días grises con lluvia ligera (unos 110 al año); en Roma llueve menos días, pero más fuerte.", "Madrid sí es más seca: unos 420 mm al año."]}, "l2": {"n": 14, "who": "Un turista español en un pub", "claim": "Los ingleses comen fatal, por eso el Reino Unido es el país con más obesidad de Europa. En Turquía, con la dieta mediterránea, eso no pasa.", "trap": "La mitad de la verdad (cherry-picking)", "facts": ["Según la OMS, la obesidad adulta en Turquía (alrededor del 32 %) es más alta que en el Reino Unido (alrededor del 28 %).", "De hecho, en el informe de la OMS (datos de 2016) Turquía tiene la tasa más alta de los 53 países de la región europea.", "La obesidad depende de muchas cosas (dinero, horarios, ciudad, ultraprocesados), no solo de la cocina tradicional."]}, "l3": {"n": 15, "who": "Un amigo sudando en la Central line en julio", "claim": "El metro de Londres es del siglo XIX, así que es imposible ponerle aire acondicionado. Ninguna línea lo tiene ni lo tendrá nunca.", "trap": "Todos / nunca / siempre (hasty generalisation)", "facts": ["Las líneas poco profundas (Metropolitan, District, Circle, Hammersmith & City) ya tienen trenes con aire acondicionado: alrededor del 40 % de la red.", "En las líneas profundas falta espacio para sacar el calor; los nuevos trenes de la Piccadilly serán los primeros con aire en una línea profunda (entrada prevista entre diciembre de 2026 y junio de 2027).", "El metro abrió en 1863 y es el más antiguo del mundo."]}, "l4": {"n": 16, "who": "Un post de LinkedIn de un «coach» de bienestar", "claim": "Desde que en Inglaterra los restaurantes ponen las calorías en la carta, se venden más ensaladas. Está claro: la ley funciona.", "trap": "Juntos ≠ causa (correlation is not causation)", "facts": ["Desde abril de 2022, en Inglaterra los restaurantes grandes (250 empleados o más) tienen que poner las calorías en la carta.", "En comedores de empresa, los estudios no ven cambios en las calorías que la gente compra; lo que sí ha bajado un poco son las calorías de los platos de la carta.", "«Pasó después» no significa «pasó por eso»: también cambiaron los precios, las modas y las apps de comida."]}};
+const MODES={short:{goal:60,plan:[["Lo que dice", 0.15], ["Lo que es verdad", 0.2], ["La trampa", 0.35], ["El dato", 0.3]]},debate:{goal:300,plan:[["Presenta los mitos", 0.75], ["Lo que tienen de verdad", 1.0], ["La trampa", 1.25], ["Los datos", 1.25], ["Conclusión", 0.75]]}};
+const PC=['pa','pb','pc','pd','pe'];
+let MODE='short', picked=[], lastArg=null;
+try{ const st=JSON.parse(localStorage.getItem('mitos-state')||'{}'); if(st.mode) MODE=st.mode; if(Array.isArray(st.picked)) picked=st.picked.filter(id=>CL[id]); }catch(_){}
+const save=()=>{ try{ localStorage.setItem('mitos-state',JSON.stringify({mode:MODE,picked})); }catch(_){} };
+function setMode(m){
+  MODE=m; const M=MODES[m];
+  PLAN=M.plan.map(p=>p[1]); GOAL=M.goal;
+  if(MODE==='short' && picked.length>1) picked=picked.slice(-1);
+  document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
+  parts.innerHTML=M.plan.map((p,i)=>'<span class="'+PC[i]+'">'+(i+1)+' · '+p[0]+'</span>').join('');
+  planEl.innerHTML=M.plan.map((p,i)=>'<i class="'+PC[i]+'" style="flex:'+p[1]+'"></i>').join('');
+  chips=[...parts.querySelectorAll('span')];
+  document.getElementById('clockOf').textContent='/ '+fmt(GOAL);
+  showCur(); refresh(); save();
+}
+function showCur(){
+  const cur=document.getElementById('cur');
+  document.querySelectorAll('.pick').forEach(b=>{ const on=picked.includes(b.dataset.pick); b.classList.toggle('sel',on); b.textContent=on?'✓ Elegido':'🎤 Refutar este'; });
+  if(!picked.length){ cur.innerHTML='<p class="cur0">'+(MODE==='debate'?'Elige <b>3 mitos</b> del mapa (🎤 Refutar este) para tu debate.':'Toca <b>🎤 Refutar este</b> en un mito del mapa.')+'</p>'; return; }
+  cur.innerHTML=picked.map(id=>{ const c=CL[id];
+    return '<div class="ci"><span class="num">'+c.n+'</span><p>«'+esc(c.claim)+'»<small>'+esc(c.who)+'</small></p><span><button type="button" class="go" data-goc="'+id+'">ver</button><button type="button" data-unpick="'+id+'" aria-label="Quitar">✕</button></span></div>'; }).join('')
+    +(MODE==='debate'&&picked.length<3?'<p class="cur0">Elige '+(3-picked.length)+' más.</p>':'');
+}
+function pick(id){
+  if(picked.includes(id)){ if(MODE==='debate'){ picked=picked.filter(x=>x!==id); showCur(); save(); return; } }
+  else if(MODE==='short') picked=[id];
+  else { if(picked.length>=3) picked.shift(); picked.push(id); }
+  showCur(); save(); lastArg=null;
+  if(MODE==='short' || picked.length>=3) goEl('k-write'); else toast('Elegido · '+picked.length+' de 3');
+}
+document.addEventListener('click',e=>{
+  const p=e.target.closest('[data-pick]'); if(p){ pick(p.dataset.pick); return; }
+  const u=e.target.closest('[data-unpick]'); if(u){ picked=picked.filter(x=>x!==u.dataset.unpick); showCur(); save(); return; }
+  const g=e.target.closest('[data-goc]'); if(g){ goEl(g.dataset.goc); return; }
+  const m=e.target.closest('.mode'); if(m){ setMode(m.dataset.mode); }
+});
+function showArg(){
+  const box=document.getElementById('argBox');
+  if(!picked.length){ box.hidden=true; return; }
+  const c=CL[picked[picked.length-1]];
+  const reveal='<details><summary>Ver la trampa y los datos</summary><p><b>'+esc(c.trap)+'</b></p><ul class="facts">'+c.facts.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul></details>';
+  if(!lastArg){ box.className='arg'; box.innerHTML='<b class="v">¿Has encontrado la trampa?</b><p>Compruébalo tú: ¿has dicho cuál es el fallo y has dado un dato?</p>'+reveal; box.hidden=false; return; }
+  const V={'sí':['si','✓ ¡Trampa encontrada!'],'en parte':['parte','≈ Casi: has encontrado parte de la trampa'],'no':['no','✗ Todavía no has refutado la trampa']}[lastArg.verdict]||['parte','Tu argumento'];
+  box.className='arg '+V[0];
+  box.innerHTML='<b class="v">'+V[1]+'</b>'+(lastArg.good?'<p>👍 '+esc(lastArg.good)+'</p>':'')+(lastArg.missing?'<p>➕ '+esc(lastArg.missing)+'</p>':'')+reveal;
+  box.hidden=false;
+}
+setMode(MODE);
+let tt; function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),1400); }
+
+/* ---- mini dictionary EN ⇄ ES: topic words + everyday base; anything else → WordReference in a small window ---- */
+const TOPIC=`el mito|myth;la trampa|trap, catch;refutar|to refute;desmentir|to debunk, to deny;el argumento|argument;el dato|fact, piece of data;los datos|data;la prueba|proof, evidence;las pruebas|evidence;la fuente|source;fiable|reliable;el estudio|study;la investigación|research;el ensayo|trial (study), essay;demostrar|to prove, to show;comprobar|to check;la causa|cause;la consecuencia|consequence;la correlación|correlation;el titular|headline;el post|post (social media);el influencer|influencer;las redes sociales|social media;engañar|to deceive, to fool;creerse|to believe, to fall for;exagerar|to exaggerate;generalizar|to generalise;la anécdota|anecdote;la conclusión|conclusion;tener razón|to be right;estar equivocado|to be wrong;la dieta|diet;hacer dieta|to be on a diet;adelgazar|to lose weight;engordar|to put on weight;perder peso|to lose weight;el peso|weight;la caloría|calorie;contar calorías|to count calories;la grasa|fat;quemar grasa|to burn fat;el azúcar|sugar;los azúcares libres|free sugars;la miel|honey;el sirope|syrup;el zumo|juice;el batido|shake, smoothie;la proteína|protein;los carbohidratos|carbohydrates, carbs;el gluten|gluten;celíaco|coeliac;la celiaquía|coeliac disease;el desayuno|breakfast;desayunar|to have breakfast;saltarse una comida|to skip a meal;la cena|dinner;cenar|to have dinner;picar|to snack;el tentempié|snack;los ultraprocesados|ultra-processed food;la bollería|pastries;el metabolismo|metabolism;digerir|to digest;la digestión|digestion;el hígado|liver;los riñones|kidneys;las toxinas|toxins;eliminar|to remove, to get rid of;el ayuno|fast, fasting;sano|healthy;saludable|healthy;natural|natural;refinado|refined;la etiqueta|label;la carta|menu;el menú del día|set lunch menu;el gimnasio|gym;entrenar|to train, to work out;el entrenador|trainer, coach;los abdominales|sit-ups, abs;el músculo|muscle;sudar|to sweat;el sudor|sweat;la sauna|sauna;la cinta de correr|treadmill;hidratarse|to hydrate;el agua|water;la sal|salt;la genética|genetics;las hormonas|hormones;el trastorno alimentario|eating disorder;la anorexia|anorexia;la bulimia|bulimia;el atracón|binge;la enfermedad mental|mental illness;pedir ayuda|to ask for help;la vanidad|vanity;la fuerza de voluntad|willpower;juzgar|to judge;preocuparse por|to worry about;el aspecto|appearance, look;a simple vista|at a glance, to the naked eye;la obesidad|obesity;la OMS|WHO (World Health Organization);el NHS|NHS;la ley|law;el metro|underground, tube;la línea|line (tube);llover|to rain;la lluvia|rain;el paraguas|umbrella;gris|grey;seco|dry;mojado|wet;el clima|climate;la media|average;al año|a year, per year;el tópico|cliché, stereotype;no es verdad que|it's not true that;no es que|it's not that;lo que pasa es que|the thing is that;de hecho|in fact;en realidad|actually, in fact;aun así|even so;sin embargo|however;según|according to;es decir|that is;por lo tanto|therefore;sobre todo|above all;ni siquiera|not even;provocar|to cause;causar|to cause;significar|to mean;depender de|to depend on;influir en|to influence;afectar a|to affect;mejorar|to improve;empeorar|to get worse;funcionar|to work (function);servir para|to be useful for;encargarse de|to take care of;recuperar|to recover, to get back;durar|to last;la culpa|guilt, blame;sin culpa|guilt-free;el marketing|marketing;la moda|fashion, trend;el truco|trick;el filtro|filter;la mentira|lie;mentir|to lie;sorprender|to surprise;convencer|to convince;dudar|to doubt;negar|to deny;admitir|to admit;reconocer|to admit, to recognise;matizar|to qualify (a statement)`;        // ← this map's words
+const BASE=`ser|to be (who, what);estar|to be (where, how);tener|to have;haber (hay)|there is, there are;hacer|to do, to make;ir|to go;venir|to come;volver|to come back, to return;salir|to go out, to leave;llegar|to arrive;entrar|to go in, to enter;quedarse|to stay;quedar|to meet up, to be left;irse|to leave, to go away;marcharse|to leave;subir|to go up, to get on;bajar|to go down, to get off;caer|to fall;caerse|to fall over;correr|to run;andar|to walk;caminar|to walk;pasear|to go for a walk;nadar|to swim;volar|to fly;viajar|to travel;conducir|to drive;coger|to take, to catch;tomar|to take, to have (drink);llevar|to carry, to wear, to take;traer|to bring;mover|to move;mudarse|to move house;cambiar|to change;poner|to put;ponerse|to put on, to become;quitar|to take away, to remove;dejar|to leave, to let, to lend;dar|to give;recibir|to receive;enviar|to send;mandar|to send, to order;coger el avión|to take the plane;perder|to lose, to miss;encontrar|to find;buscar|to look for;
+vivir|to live;trabajar|to work;estudiar|to study;aprender|to learn;enseñar|to teach, to show;hablar|to speak, to talk;decir|to say, to tell;contar|to tell, to count;explicar|to explain;preguntar|to ask (a question);pedir|to ask for, to order;contestar|to answer;responder|to reply;llamar|to call;escribir|to write;leer|to read;escuchar|to listen;oír|to hear;ver|to see, to watch;mirar|to look at;parecer|to seem;sentir|to feel, to be sorry;sentirse|to feel (well, bad);pensar|to think;creer|to believe, to think;saber|to know (facts), to know how;conocer|to know (people, places), to meet;entender|to understand;comprender|to understand;recordar|to remember;acordarse de|to remember;olvidar|to forget;decidir|to decide;elegir|to choose;intentar|to try;tratar de|to try to;conseguir|to get, to manage;lograr|to achieve;poder|to be able to, can;deber|must, should, to owe;querer|to want, to love;gustar|to like;encantar|to love (things);odiar|to hate;preferir|to prefer;necesitar|to need;esperar|to wait, to hope, to expect;empezar|to start, to begin;terminar|to finish, to end;acabar|to finish;seguir|to follow, to keep on;continuar|to continue;parar|to stop;dejar de|to stop (doing);volver a|to do again;soler|to usually do;
+comer|to eat;beber|to drink;cocinar|to cook;desayunar|to have breakfast;comer fuera|to eat out;cenar|to have dinner;probar|to try, to taste;comprar|to buy;vender|to sell;pagar|to pay;costar|to cost;gastar|to spend (money);ahorrar|to save (money);ganar|to earn, to win;cobrar|to charge, to get paid;alquilar|to rent;reservar|to book;
+dormir|to sleep;despertarse|to wake up;levantarse|to get up;acostarse|to go to bed;ducharse|to have a shower;vestirse|to get dressed;arreglarse|to get ready;maquillarse|to put on make-up;peinarse|to do your hair;descansar|to rest;relajarse|to relax;
+jugar|to play (a game);tocar|to touch, to play (an instrument);bailar|to dance;cantar|to sing;reír|to laugh;sonreír|to smile;llorar|to cry;gritar|to shout;besar|to kiss;abrazar|to hug;ayudar|to help;cuidar|to look after;proteger|to protect;compartir|to share;invitar|to invite;celebrar|to celebrate;quejarse|to complain;
+abrir|to open;cerrar|to close;romper|to break;arreglar|to fix;limpiar|to clean;lavar|to wash;usar|to use;utilizar|to use;funcionar|to work (a machine);llenar|to fill;vaciar|to empty;cortar|to cut;construir|to build;crear|to create;crecer|to grow;nacer|to be born;morir|to die;matar|to kill;sufrir|to suffer;doler|to hurt, to ache;enfermar|to get ill;curar|to cure, to heal;
+ocurrir|to happen;pasar|to happen, to pass, to spend (time);suceder|to happen;existir|to exist;faltar|to be missing, to lack;sobrar|to be left over;bastar|to be enough;depender de|to depend on;tener que|to have to;hay que|one must;tener ganas de|to feel like;tener miedo|to be afraid;tener razón|to be right;tener suerte|to be lucky;tener prisa|to be in a hurry;
+el avión|plane;el aeropuerto|airport;el vuelo|flight;el billete|ticket;la maleta|suitcase;el equipaje|luggage;el tren|train;el coche|car;el autobús|bus;el metro|underground, metro;el taxi|taxi;el barco|boat, ship;el hotel|hotel;el viaje|trip, journey;las vacaciones|holidays;el pasaporte|passport;el retraso|delay;cancelar|to cancel;
+la persona|person;la gente|people;el hombre|man;la mujer|woman;el chico|boy, guy;la chica|girl;el niño|child, boy;la niña|child, girl;el bebé|baby;el amigo|friend (m);la amiga|friend (f);el vecino|neighbour;el jefe|boss;el compañero|colleague, classmate;la familia|family;la madre|mother;el padre|father;los padres|parents;el hermano|brother;la hermana|sister;el hijo|son;la hija|daughter;el marido|husband;la mujer (esposa)|wife;
+el cuerpo|body;la cabeza|head;la cara|face;los ojos|eyes;la boca|mouth;el pelo|hair;la mano|hand;el brazo|arm;la pierna|leg;el pie|foot;el corazón|heart;la piel|skin;la espalda|back;el estómago|stomach;la salud|health;el médico|doctor;la enfermedad|illness;el dolor|pain;
+la casa|house, home;el piso|flat, apartment;la habitación|room;la cocina|kitchen;el baño|bathroom;la puerta|door;la ventana|window;la mesa|table;la silla|chair;la cama|bed;la ciudad|city;el pueblo|village, town;el barrio|neighbourhood;la calle|street;el país|country;el mundo|world;el campo|countryside, field;el mar|sea;la playa|beach;la montaña|mountain;el río|river;
+el tiempo|time, weather;el momento|moment;la vez|time (occasion);el día|day;la semana|week;el mes|month;el año|year;la hora|hour, time;el minuto|minute;hoy|today;ayer|yesterday;mañana|tomorrow;ahora|now;antes|before;después|after, afterwards;luego|later, then;siempre|always;nunca|never;a veces|sometimes;todavía|still, yet;ya|already;pronto|soon;tarde|late;temprano|early;de repente|suddenly;hace un año|a year ago;el año pasado|last year;el año que viene|next year;
+el trabajo|work, job;la empresa|company;la oficina|office;la reunión|meeting;el dinero|money;el precio|price;la tienda|shop;el problema|problem;la solución|solution;la idea|idea;la razón|reason;la verdad|truth;la mentira|lie;la vida|life;la muerte|death;el amor|love;la suerte|luck;el miedo|fear;la fiesta|party;el regalo|present, gift;la foto|photo;el móvil|mobile phone;la noticia|piece of news;el sueño|dream, sleepiness;
+la comida|food, lunch;la cena|dinner;el desayuno|breakfast;el agua|water;el vino|wine;la cerveza|beer;el café|coffee;el pan|bread;la carne|meat;el pescado|fish (food);la fruta|fruit;la verdura|vegetables;el huevo|egg;el queso|cheese;
+bueno|good;malo|bad;mejor|better, best;peor|worse, worst;grande|big;pequeño|small;nuevo|new;viejo|old;joven|young;guapo|good-looking;feo|ugly;bonito|pretty, nice;delgado|thin, slim;gordo|fat;alto|tall, high;bajo|short, low;fuerte|strong;débil|weak;rico|rich, tasty;pobre|poor;caro|expensive;barato|cheap;fácil|easy;difícil|difficult;importante|important;necesario|necessary;posible|possible;imposible|impossible;seguro|sure, safe;peligroso|dangerous;libre|free (not busy);gratis|free (no cost);lleno|full;vacío|empty;cansado|tired;enfadado|angry;triste|sad;feliz|happy;contento|glad, happy;preocupado|worried;nervioso|nervous;tranquilo|calm, quiet;aburrido|bored, boring;divertido|fun, funny;raro|strange;normal|normal;listo|clever, ready;tonto|silly, stupid;amable|kind;simpático|nice, friendly;
+muy|very;mucho|a lot, much;poco|a little;bastante|quite, enough;demasiado|too, too much;más|more;menos|less;también|also, too;tampoco|neither, not either;solo|only;casi|almost;incluso|even;quizás|maybe, perhaps;tal vez|maybe;a lo mejor|maybe;y|and;o|or;pero|but;porque|because;como|as, since, like;si|if;aunque|although, even if;entonces|then, so;así que|so;por eso|that's why;sin embargo|however;además|besides, moreover;con|with;sin|without;para|for, in order to;por|for, because of, through;hasta|until, up to;desde|since, from;durante|during;mientras|while;cuando|when;donde|where;nadie|nobody;nada|nothing;algo|something;alguien|someone;todo|everything, all;cada|each, every;otro|other, another;la mosca|fly (insect)`;             // ← paste dictionary-base-es.txt
+const WR_EN='enes', WR_TL='esen';
+const DICT=(()=>{ const seen=new Set(), out=[];
+  (TOPIC+';'+BASE).split(';').map(s=>s.trim()).filter(Boolean).forEach(s=>{ const [es,en]=s.split('|'); if(!en||seen.has(es)) return; seen.add(es); out.push({es,en}); });
+  return out; })();
+const fold=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const ART=/^(el|la|los|las) /;
+DICT.forEach(d=>{ d.fe=fold(d.es.replace(ART,'')); d.fn=fold(d.en).split(/,\s*/).map(x=>x.replace(/^to /,'').replace(/\s*\(.*\)$/,'')); });
+/* English forms → the dictionary form: flew → fly, dresses → dress, crying → cry */
+const IRR={flew:'fly',flown:'fly',went:'go',gone:'go',ate:'eat',eaten:'eat',drank:'drink',saw:'see',seen:'see',took:'take',taken:'take',gave:'give',given:'give',came:'come',got:'get',made:'make',said:'say',told:'tell',thought:'think',knew:'know',known:'know',felt:'feel',left:'leave',met:'meet',bought:'buy',brought:'bring',fell:'fall',fallen:'fall',broke:'break',broken:'break',wore:'wear',worn:'wear',ran:'run',swam:'swim',sang:'sing',slept:'sleep',woke:'wake',wrote:'write',written:'write',spoke:'speak',spoken:'speak',tore:'tear',torn:'tear',lost:'lose',found:'find',kept:'keep',began:'begin',begun:'begin',chose:'choose',chosen:'choose',forgot:'forget',forgotten:'forget',understood:'understand',sold:'sell',paid:'pay',spent:'spend',won:'win',did:'do',done:'do',was:'be',were:'be',been:'be',had:'have',sent:'send',stood:'stand',sat:'sit',lay:'lie',hurt:'hurt',grew:'grow',grown:'grow',drove:'drive',driven:'drive',rode:'ride',hid:'hide',hidden:'hide',shook:'shake',caught:'catch',taught:'teach',fought:'fight',built:'build',cut:'cut',put:'put',children:'child',women:'woman',men:'man',feet:'foot',teeth:'tooth',people:'person'};
+function forms(q){
+  const f=new Set([q]); if(IRR[q]) f.add(IRR[q]);
+  if(!/\s/.test(q) && q.length>3){
+    [[/ies$/,'y'],[/ied$/,'y'],[/(ss|sh|ch|x|o)es$/,'$1'],[/s$/,''],[/ing$/,''],[/ing$/,'e'],[/(.)\1ing$/,'$1'],[/ed$/,''],[/ed$/,'e'],[/(.)\1ed$/,'$1']]
+      .forEach(([r,t])=>{ if(r.test(q)) f.add(q.replace(r,t)); });
+  }
+  return [...f];
+}
+const dq=document.getElementById('dq'), dres=document.getElementById('dres'), dl=document.getElementById('dl'), dwr=document.getElementById('dwr');
+function dscore(d,qs){
+  let best=9;
+  qs.forEach((q,i)=>{ const p=i?1:0;                         // an inflected form ranks just below the exact word
+    const try1=w=>{ if(w===q) best=Math.min(best,p); else if(w.startsWith(q)) best=Math.min(best,p+2); else if(w.split(/\s+/).some(x=>x===q)) best=Math.min(best,p+3); else if(q.length>2&&(w.split(/\s+/).some(x=>x.startsWith(q))||w.includes(' '+q))) best=Math.min(best,p+4); };
+    try1(d.fe); d.fn.forEach(try1); });
+  return best;
+}
+/* WordReference opens in a small pop-up window over the map, not a new tab.
+   It cannot be embedded in the page: inside an iframe it only says "WordReference needs cookies" (third-party
+   cookies are blocked; Safari always blocks them) — tested 2026-11-25. iPad Safari ignores window sizes and
+   opens a tab; a blocked pop-up falls back to the link's normal new tab. */
+function openWR(word,dict){
+  const url='https://www.wordreference.com/'+dict+'/'+encodeURIComponent(word);
+  const w=Math.min(560,screen.availWidth-40), h=Math.min(720,screen.availHeight-80);
+  const win=window.open(url,'wordreference','popup=yes,width='+w+',height='+h+',left='+(screen.availWidth-w-20)+',top=60');
+  if(!win) return false;
+  try{ win.focus(); }catch(_){}
+  dres.hidden=true; dq.blur(); return true;
+}
+let wrDict=WR_EN;
+const dwr2=document.getElementById('dwr2');
+dwr.addEventListener('click',e=>{ if(openWR(dq.value.trim(),wrDict)) e.preventDefault(); });
+dwr2.addEventListener('click',e=>{ if(openWR(dq.value.trim(),wrDict===WR_EN?WR_TL:WR_EN)) e.preventDefault(); });
+/* a word that is not in the lists: target language if it has accents or appears on the page (the text, the cards) */
+let pageWords=null;
+function looksTL(raw,q){
+  if(/[áéíóúüñ¿¡]/i.test(raw)) return true;
+  if(!pageWords) pageWords=new Set(fold(document.getElementById('board').textContent).match(/[a-z]+/g)||[]);
+  return pageWords.has(q);
+}
+function dsearch(){
+  const raw=dq.value.trim(), q=fold(raw).replace(/^to /,'');
+  if(!q){ dres.hidden=true; return; }
+  const qs=forms(q);
+  const hits=DICT.map(d=>[dscore(d,qs),d]).filter(r=>r[0]<9).sort((a,b)=>a[0]-b[0]||a[1].es.length-b[1].es.length).slice(0,8);
+  dl.innerHTML='';
+  if(!hits.length){ const n=document.createElement('div'); n.className='none'; n.textContent='No está en la lista. Búscala en WordReference ↓'; dl.appendChild(n); }
+  hits.forEach(([,d])=>{
+    const b=document.createElement('button'); b.type='button'; b.className='dr';
+    const m=d.es.match(ART), es=document.createElement('span'); es.className='es';
+    if(m){ const sm=document.createElement('small'); sm.textContent=m[1]; es.appendChild(sm); }
+    es.appendChild(document.createTextNode(d.es.replace(ART,'')));
+    const en=document.createElement('span'); en.className='en'; en.textContent=d.en;
+    b.append(es,en);
+    b.onclick=()=>{ insert(d.es.replace(/ \(.*\)$/,'')+' '); dres.hidden=true; dq.blur(); };
+    dl.appendChild(b);
+  });
+  const tlFirst=hits.length ? hits[0][1].fe.startsWith(q) && !hits[0][1].fn.some(w=>w.startsWith(q)) : looksTL(raw,q);
+  wrDict=tlFirst?WR_TL:WR_EN;
+  const other=tlFirst?WR_EN:WR_TL, lab=d=>d===WR_TL?'español → inglés':'inglés → español';
+  dwr.href='https://www.wordreference.com/'+wrDict+'/'+encodeURIComponent(raw);
+  dwr.textContent='«'+raw+'» '+lab(wrDict)+' · WordReference ↗';
+  dwr2.href='https://www.wordreference.com/'+other+'/'+encodeURIComponent(raw);
+  dwr2.textContent='o al revés: '+lab(other)+' ↗';
+  dres.hidden=false;
+}
+dq.addEventListener('input',dsearch);
+dq.addEventListener('focus',()=>{ if(dq.value.trim()) dsearch(); });
+dq.addEventListener('keydown',e=>{ if(e.key==='Escape'){ dres.hidden=true; dq.blur(); } if(e.key==='Enter'){ const f=dl.querySelector('.dr'); if(f) f.click(); else openWR(dq.value.trim(),wrDict); } });
+document.addEventListener('pointerdown',e=>{ if(!e.target.closest('#dict')) dres.hidden=true; });
+
+/* model word count */
+(function(){ const txt=[...document.querySelectorAll('#k-model .mt, #k-model .para')].map(e=>e.textContent).join(' ');
+  document.getElementById('mWords').textContent=(txt.match(WORD)||[]).length+' palabras · ≈ 5 min'; })();
+
+
+/* start on the whole map; re-fit once fonts load unless she has already moved */
+function start(){ unscroll(); refresh(); const id=location.hash.slice(1); if(id&&document.getElementById(id)) goEl(id,0); else goAll(0); }
+let touched=false; view.addEventListener('pointerdown',()=>touched=true,{once:true});
+const again=()=>{ if(!touched) start(); };
+start(); addEventListener('load',again);
+if(document.fonts){ document.fonts.ready.then(again); document.fonts.addEventListener('loadingdone',again); }
+let rz; addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(()=>{ if(!pts.size && !touched) goAll(300); },250); });
+})();
+</script>
+</body></html>
