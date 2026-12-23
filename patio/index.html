@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El patio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1E2A44;--wall:#33476B;--wall2:#2B3C5D;--trim:#D9DFEA;--glow:#FFC861;--paper:#F4F6FA;--ink:#17213A;--soft:#5C6883;--line:#D5DBE7;
+ --red:#D2374A;--green:#217A5B;--greenbg:#DDF1E8;--redbg:#FBE3E6;--d:'Bricolage Grotesque',system-ui,sans-serif;--b:Figtree,system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:17px/1.45 var(--b);color:var(--ink);background:var(--night)}
+button,input,textarea{font:inherit;color:inherit} button{cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+h1,h2,h3{font-family:var(--d);line-height:1.1;margin:0;letter-spacing:-.01em}
+/* ---- stage ---- */
+#stage{min-height:100vh;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:14px;padding:12px 20px;color:#fff}
+.bar h1{font-size:24px;font-weight:800}.bar p{margin:0;opacity:.85;font-size:16px}.bar .sp{flex:1}
+.bar button,.bar a{background:transparent;border:1px solid #ffffff66;color:#fff;border-radius:999px;padding:7px 14px;font-size:15px;text-decoration:none}
+#fac{background:linear-gradient(var(--wall) 85%,#18233C 85%);flex:1;display:grid;place-items:center;min-height:0}
+#fac svg{display:block;width:100%;height:calc(100vh - 66px)} .tall #fac svg{height:auto}
+.win{cursor:pointer}.win .pane{fill:#22304E;transition:fill .5s}.win.lit .pane{fill:var(--glow)}
+.win text{font:700 17px var(--b);fill:#fff}.win:hover .frame,.win:focus .frame{stroke:var(--glow)} .win:focus{outline:none}
+.gar{cursor:pointer;transform-box:fill-box;transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate}
+.gar:hover{filter:brightness(1.12)} .gar.new{animation:drop .8s cubic-bezier(.2,1.4,.4,1),sway 5s .8s ease-in-out infinite alternate}
+.pot.new{animation:grow .8s cubic-bezier(.2,1.5,.4,1);transform-box:fill-box;transform-origin:50% 100%}
+@keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+@keyframes drop{from{transform:translateY(-90px) rotate(18deg);opacity:0}}@keyframes grow{from{transform:scale(0)}}
+/* ---- scene over the stage ---- */
+.over{position:fixed;inset:0;background:#131C30F2;display:grid;grid-template-columns:minmax(260px,36vw) 1fr;gap:4vw;padding:4vh 4vw;align-items:center;overflow:auto;z-index:5}
+.over.one{grid-template-columns:minmax(0,900px);justify-content:center}
+.big{width:100%;max-height:78vh}
+.sc{color:#fff;display:grid;gap:20px;align-content:center}
+.sc .who{color:var(--glow);font-weight:700;font-size:20px;margin:0}.sc h2{font-size:clamp(30px,4vw,54px);font-weight:800;text-wrap:balance}
+.sc .do{font-size:21px;margin:0;color:#D5DCEB}
+.bl{display:grid;gap:12px}
+.blind{position:relative;border-radius:10px;overflow:hidden;background:var(--glow);color:var(--ink);min-height:82px;display:flex;align-items:center;padding:14px 22px;font:700 24px/1.25 var(--b)}
+.blind .sh{position:absolute;inset:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 22px;background:repeating-linear-gradient(#4A7B6A 0 11px,#3D6B5B 11px 13px);transition:transform .9s cubic-bezier(.6,0,.2,1)}
+.blind.up .sh{transform:translateY(-102%)} .blind .sh span{background:#fff;border-radius:6px;padding:4px 12px;font-size:22px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt{background:#fff;color:var(--ink);border-radius:12px;padding:20px;font-size:21px;font-weight:600;line-height:1.3;min-height:120px;transition:.4s}
+.opt b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-size:17px;margin-right:10px}
+.opt.dim{opacity:.28}.opt.on{background:var(--glow)}
+.say{background:#fff;color:var(--ink);border-radius:18px 18px 18px 4px;padding:16px 22px;font-size:24px;font-weight:600;margin:0;justify-self:start}
+.sym{fill:#3A2115;opacity:.13;transition:opacity 1.2s,transform 1.2s;transform-box:fill-box;transform-origin:50% 50%;transform:scale(.8) rotate(-14deg)}.sym.on{opacity:1;transform:none}
+.sy{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;background:#fff;color:var(--ink);border-radius:12px;padding:14px 20px;font-size:22px;font-weight:700}.sy small{font-weight:500;color:var(--soft);font-size:17px}.sy em{grid-row:1/3;grid-column:2;font-style:normal;background:#3A2115;color:#fff;border-radius:8px;padding:8px 14px}
+.mesa{cursor:pointer}.steam{animation:st 4s ease-in-out infinite alternate}@keyframes st{from{opacity:.25;transform:translateY(5px)}to{opacity:.8;transform:translateY(-4px)}}
+.twist{position:fixed;left:50%;bottom:5vh;transform:translateX(-50%) rotate(-1.2deg);background:var(--red);color:#fff;font:800 clamp(24px,3vw,38px)/1.15 var(--d);padding:20px 32px;border-radius:8px;z-index:9;max-width:86vw;text-align:center;animation:tw .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes tw{from{transform:translateX(-50%) translateY(140px) rotate(6deg)}}
+.dirty{font:800 clamp(30px,4.4vw,58px)/1.15 var(--d);margin:0;color:#fff;text-wrap:balance}
+.steps{margin:0;padding-left:24px;font-size:22px;display:grid;gap:6px;color:#D5DCEB}
+.sc textarea{width:100%;min-height:110px;border:0;border-radius:12px;padding:14px;font-size:18px;background:#fff;color:var(--ink)}
+.rowb{display:flex;gap:10px;flex-wrap:wrap}
+.pb{border:0;border-radius:10px;padding:12px 18px;font-weight:700;background:var(--glow);color:var(--ink)}.pb.q{background:transparent;border:1px solid #ffffff77;color:#fff}
+@media(max-width:760px){.over{grid-template-columns:1fr;align-content:start}.over .big{max-height:30vh}.opts{grid-template-columns:1fr}.bar p{display:none}.sc h2{font-size:28px}.bar{padding:10px 14px}}
+/* ---- teacher's private window ---- */
+#profe{background:var(--paper);min-height:100vh;padding-bottom:190px}
+.pw{max-width:640px;margin:0 auto;padding:16px}
+.ph{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.ph h1{font-size:23px;flex:1}
+.k{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 13px;font-weight:600;font-size:15px;color:var(--ink)}
+.k.p{background:var(--ink);border-color:var(--ink);color:#fff}.k.g{background:var(--green);border-color:var(--green);color:#fff}.k.r{background:var(--red);border-color:var(--red);color:#fff}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:14px}.tabs button{border:0;background:none;padding:9px 12px;font-weight:600;color:var(--soft);border-bottom:3px solid transparent;margin-bottom:-2px}.tabs .on{color:var(--ink);border-color:var(--red)}
+.nb{display:grid;grid-template-columns:54px 1fr auto;gap:4px 12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.nb svg{width:54px;height:54px;border-radius:8px;background:var(--glow);grid-row:span 2}
+.nb b{font-size:17px}.nb small{color:var(--soft);font-size:14px;grid-column:2}.nb .bs{display:flex;gap:6px;grid-row:1/3;grid-column:3;flex-direction:column}
+.nb .k{padding:6px 11px;font-size:14px}
+.role{border-left:4px solid var(--red);padding:2px 0 2px 14px;margin:14px 0}.role p{margin:4px 0}
+.tr{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.tr small{display:block;color:var(--soft)}.tr.ok{color:var(--green)}
+.lb{font-weight:700;margin:20px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}.chips button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 11px;font-size:15px;text-align:left}.chips s{color:var(--red)}.chips b{color:var(--green)}.chips .on{background:var(--ink);color:#fff}
+.dock{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:11px 16px calc(12px + env(safe-area-inset-bottom));z-index:4}.dock>div{max-width:608px;margin:0 auto;display:grid;gap:8px}
+.dock input,.f input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:16px;background:#fff}.dock .r2{display:grid;grid-template-columns:1fr auto auto;gap:7px}
+.dock .chips{flex-wrap:nowrap;overflow-x:auto}.dock .chips button{flex:none;padding:5px 10px;font-size:14px}
+.li{padding:12px 0;border-bottom:1px solid var(--line)}.li p{margin:0 0 7px}.li .fx{color:var(--green);font-weight:600}.li small{color:var(--soft)}.li .rowb .k{padding:7px 11px;font-size:14px}
+.note{color:var(--soft);font-size:15px;margin:6px 0 12px}.f{display:grid;gap:8px}
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:9px;z-index:20;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="app"></div><div id="toast" role="status" hidden></div>
+<script>
+/* EL PATIO. Two windows of the same browser talk through localStorage:
+   stage (share this one on Zoom)  ·  #profe (private: roles, secrets, judging)
+   #casa=… is a link for the student with her clothesline; nothing is corrected automatically, on purpose. */
+const TOPICS={ser:['Ser / estar','#F3F5F9'],cambio:['Verbos de cambio','#F08A9B'],porpara:['Por / para','#7CC6E8'],prep:['Preposiciones','#F6C453'],verbos:['Verbo + prep.','#8FD3A7'],otro:['Otro','#C9A9E9']};
+// look: skin, hair, style, top, extra
+const V=[
+{id:'marisa',z:'Escorpio',zd:'no olvida nada',n:'Marisa',p:'3.º A',look:['#EDC09B','#8C8FA0','bun','#A23B5A','glasses'],
+ q:'¿Por qué Marisa ya no saluda a nadie?',
+ role:'Eres Marisa, 68 años. Contestas con otra pregunta: «¿Y tú por qué quieres saberlo?». Acusas a Dani sin pruebas.',
+ t:[['desconfiada · desde · la bici','Se ha vuelto muy desconfiada desde que le robaron la bici.','«Yo antes dejaba la puerta abierta, ¿eh?»'],
+    ['Dani · enfadada · el ruido','Está enfadada con Dani por el ruido.','«A las tres de la mañana. ¡A las tres!»'],
+    ['la bici · el trastero · olvidarse','La bici está en el trastero: se olvidó de que la dejó allí.','«¿El trastero? Uy, hace años que no bajo.»']],
+ e:[['Se ha puesto desconfiada','Se ha vuelto desconfiada','cambio'],['enfadada a Dani','enfadada con Dani','verbos'],['La bici es en el trastero','La bici está en el trastero','ser'],['por el ruido → para el ruido','por el ruido','porpara']],
+ w:'aburrida · lista',m:[['When she talks, everyone yawns.','Marisa es aburrida.','Pues no la sientes a mi lado en la cena.'],['It’s raining and she has nothing to do.','Marisa está aburrida.','Que baje, que jugamos a las cartas.'],['She did the crossword in two minutes.','Marisa es lista.','Entonces, que me haga la declaración de la renta.'],['Coat on, keys in her hand.','Marisa está lista.','Pues corre, que el taxi espera.']],mt:'ser'},
+{id:'paco',z:'Leo',zd:'necesita público',n:'Paco',p:'3.º B',look:['#D9A27C','#2B2320','short','#1F2A44','tache'],
+ q:'Paco baja la basura con traje. ¿Por qué?',
+ role:'Eres Paco, 45 años, muy teatral. Hablas de «mis proyectos» y nunca dices cuáles. Si te preguntan por dinero, cambias de tema.',
+ t:[['actor · camarero · bodas','Es actor, pero está de camarero en bodas.','«Trabajo mucho los sábados. Con público.»'],
+    ['el traje · impresionar · Rocío','Se pone el traje para impresionar a Rocío.','«¿Rocío está en casa? Pregunto por preguntar.»'],
+    ['sin dinero · el traje · el teatro','Se ha quedado sin dinero: el traje es del teatro.','«La etiqueta no la mires, por favor.»']],
+ e:[['Está actor','Es actor','ser'],['Es de camarero','Está de camarero','ser'],['por impresionar','para impresionar','porpara'],['impresionar Rocío','impresionar a Rocío','prep'],['Se ha puesto sin dinero','Se ha quedado sin dinero','cambio']],
+ w:'flores · Ana · Valencia',m:[['The flowers are a present. Ana gets them.','Ha comprado flores para Ana.','¡Qué suerte tiene Ana!'],['Ana is angry. She’s the reason he bought flowers for the house.','Ha comprado flores por Ana.','Uf, ¿qué le has hecho a Ana?'],['His train’s last stop is Valencia.','Sale para Valencia.','Tráeme naranjas.'],['His train goes through Valencia, but he stays on.','Pasa por Valencia.','¿Y no se baja ni a comer paella?']],mt:'porpara'},
+{id:'dani',z:'Piscis',zd:'vive en las nubes',n:'Dani',p:'3.º C',look:['#F0C8A8','#B5612C','curly','#2F8F83','phones'],
+ q:'Dani nunca duerme en casa los martes.',
+ role:'Eres Dani, 21 años, medio dormido. Dices «¿eh?» y «depende». Tienes miedo de que tu madre se entere.',
+ t:[['DJ · hasta · las seis','Los martes está de DJ hasta las seis de la mañana.','«Los miércoles no madrugo, no.»'],
+    ['su madre · pensar · la biblioteca','Su madre piensa que está en la biblioteca.','«¿Mi madre? ¿Has hablado con mi madre?»'],
+    ['famoso · el barrio de al lado','Se ha hecho famoso en el barrio de al lado.','«Allí me piden fotos. Aquí, silencio.»']],
+ e:[['Es de DJ','Está de DJ','ser'],['a las seis en la mañana','hasta las seis de la mañana','prep'],['Se ha puesto famoso','Se ha hecho famoso','cambio'],['En los martes','Los martes','prep']],
+ w:'quedar · quedarse · Bea',m:[['He’s meeting Bea at nine.','Ha quedado con Bea a las nueve.','¿Y qué se va a poner?'],['He borrowed Bea’s umbrella and never gave it back.','Se ha quedado con el paraguas de Bea.','¡Qué cara! Con lo que llueve.'],['He and Bea agreed to talk tomorrow.','Ha quedado con Bea en hablar mañana.','Eso es que hoy han discutido.'],['He had a plan, but he didn’t go out.','Se ha quedado en casa.','Entonces es él el de la música.']],mt:'verbos'},
+{id:'rocio',z:'Cáncer',zd:'todo le llega al corazón',n:'Rocío',p:'2.º A',look:['#C98B62','#1E1718','long','#E2574C','hoops'],
+ q:'Rocío ha roto con su novio. ¿Otra vez?',
+ role:'Eres Rocío, 30 años. Dices que estás «perfectamente» y suspiras. Si te preguntan por la comida, te pones nerviosa.',
+ t:[['discutir · una lasaña','Discutieron por una lasaña.','«Hay cosas que no se congelan.»'],
+    ['él · un fanático · el gimnasio','Él se ha convertido en un fanático del gimnasio.','«Me hablaba de proteínas en la cama.»'],
+    ['amigos · quedar · soñar','Han quedado en ser amigos, pero ella sueña con él.','«Yo duermo fenomenal. Bueno, menos ayer.»']],
+ e:[['Discutieron para una lasaña','Discutieron por una lasaña','porpara'],['Se ha vuelto en un fanático','Se ha convertido en un fanático','cambio'],['sueña de él','sueña con él','verbos'],['Han quedado ser amigos','Han quedado en ser amigos','verbos']],
+ w:'¿cómo ha cambiado?',m:[['She saw her ex. Her face changed colour.','Se puso roja.','¿Y él la vio?'],['Since the promotion, she gives everyone orders.','Se ha vuelto muy mandona.','A mí ya me ha dicho dónde aparcar.'],['She decided: no more meat.','Se ha hecho vegetariana.','Adiós a la lasaña, entonces.'],['She saw the new rent. Not one word.','Se quedó sin palabras.','Como todos en este barrio.']],mt:'cambio'},
+{id:'julian',z:'Virgo',zd:'educado y muy ordenado',n:'Don Julián',p:'2.º B',look:['#F1CDB2','#E6E8EE','bald','#5B6B4A','bow'],
+ q:'Don Julián compra flores todos los viernes. ¿Para quién?',
+ role:'Eres don Julián, 74 años, muy educado. Hablas de usted. Cuando oyes «Carmen», pierdes el hilo de la frase.',
+ t:[['Carmen · atreverse · dar','Son para Carmen, la portera, pero no se atreve a dárselas.','«Se me mueren todas en el salón, señorita.»'],
+    ['enamorado · diez años','Está enamorado de ella desde hace diez años.','«Desde que cambió la bombilla del portal…»'],
+    ['rojo · cuando','Se pone rojo cuando la ve.','«Es la calefacción, que está muy alta.»']],
+ e:[['Son por Carmen','Son para Carmen','porpara'],['no se atreve dar','no se atreve a dar','verbos'],['enamorado con ella','enamorado de ella','verbos'],['Se hace rojo','Se pone rojo','cambio'],['para diez años','desde hace diez años','prep']],
+ w:'las ocho',m:[['He arrives at 8:00 exactly.','Llega a las ocho.','Pongo la mesa a menos cinco.'],['He arrives at 7:50, 8:10… who knows.','Llega hacia las ocho.','O sea, que cenamos a las nueve.'],['Not before 8. Impossible.','No llega hasta las ocho.','Entonces me da tiempo a ducharme.'],['He sat down at 8 and is still waiting.','Está esperando desde las ocho.','¡Pobre hombre, que alguien le abra!']],mt:'prep'},
+{id:'nuria',z:'Aries',zd:'empieza todo, no termina nada',n:'Nuria',p:'2.º C',look:['#E9B995','#D9A441','bob','#6C5BA8','paint'],
+ q:'Nuria ha pintado el piso tres veces este año.',
+ role:'Eres Nuria, 38 años, llena de energía. Pides opinión sobre colores todo el tiempo y no escuchas la respuesta.',
+ t:[['arrepentirse · el color','Siempre se arrepiente del color.','«Este verde… ¿no es muy verde?»'],
+    ['no pensar · el trabajo','Pinta para no pensar en el trabajo.','«¿Mañana es lunes? No me lo digas.»'],
+    ['sin muebles · vender · la pintura','Se ha quedado sin muebles: los ha vendido para comprar pintura.','«Siéntate. Bueno, no hay dónde.»']],
+ e:[['se arrepiente el color','se arrepiente del color','verbos'],['por no pensar','para no pensar','porpara'],['pensar sobre el trabajo','pensar en el trabajo','verbos'],['Se ha vuelto sin muebles','Se ha quedado sin muebles','cambio']],
+ w:'acabar · pensar · su ex',m:[['She got home one minute ago.','Acaba de llegar.','Ya decía yo que olía a pintura.'],['She tried to cook. In the end: pizza.','Acabó por pedir una pizza.','Pues que me guarde un trozo.'],['Her ex is on her mind all day.','Piensa en su ex.','¡No! Con lo bien que estaba.'],['Her opinion of him? Terrible.','Piensa fatal de su ex.','En eso estamos todos de acuerdo.']],mt:'verbos'},
+{id:'erasmus',z:'Géminis',zd:'son dos, claro',n:'Luca y Mei',p:'1.º A',look:['#F3D3B4','#15151B','fringe','#E8A13A','star'],
+ q:'Huele muy raro en el 1.º A.',
+ role:'Eres Luca (o Mei), estudiante Erasmus. Dices que «todo está bajo control». No dejas entrar a nadie en el baño.',
+ t:[['oler · queso · doce kilos','Huele a queso: tienen doce kilos.','«¿Oler? Yo no huelo nada. ¿Tienes pan?»'],
+    ['el queso · la fiesta · la azotea','El queso es para la fiesta, que es en la azotea.','«El sábado no hagas planes.»'],
+    ['la bañera · una nevera','Han convertido la bañera en una nevera.','«Nos duchamos en el gimnasio.»']],
+ e:[['Huele como queso','Huele a queso','verbos'],['La fiesta está en la azotea','La fiesta es en la azotea','ser'],['por la fiesta','para la fiesta','porpara'],['convertido la bañera a una nevera','convertido la bañera en una nevera','cambio']],
+ w:'la azotea · bueno',m:[['Party location: the roof.','La fiesta es en la azotea.','¿Y si llueve?'],['Where’s the speaker? On the roof.','El altavoz está en la azotea.','Pues que alguien lo baje.'],['This guacamole, tonight: wow.','El guacamole está buenísimo.','¿Queda algo?'],['Avocado: healthy food, says every magazine.','El aguacate es muy bueno.','Bueno y carísimo.']],mt:'ser'},
+{id:'carmen',z:'Capricornio',zd:'trabaja y vigila',n:'Carmen, la portera',p:'1.º B',look:['#DDAA84','#6B2F2A','perm','#3E7CB1','keys'],
+ q:'Carmen dice que se jubila. ¿Seguro?',
+ role:'Eres Carmen, la portera. Lo sabes todo y lo cuentas «sin querer». Apuntas cosas en una libreta mientras ella habla.',
+ t:[['negarse · jubilarse','Se niega a jubilarse.','«¿Y quién va a vigilar esto? ¿Tú?»'],
+    ['una novela · los vecinos','Está escribiendo una novela sobre los vecinos.','«Repite eso, que lo apunto.»'],
+    ['la novela · una serie','La novela se va a convertir en una serie.','«¿Qué actriz te gusta para hacer de ti?»']],
+ e:[['Se niega jubilarse','Se niega a jubilarse','verbos'],['una novela en los vecinos','una novela sobre los vecinos','prep'],['se va a hacer una serie','se va a convertir en una serie','cambio']],
+ w:'por · para',m:[['Paint the stairs, don’t paint them… she doesn’t care.','Por mí, que la pinten.','Pues entonces decido yo: amarilla.'],['Her opinion: that green is horrible.','Para mí, ese verde es horrible.','No se lo digas a Nuria.'],['Twenty letters, still not delivered.','Hay veinte cartas por repartir.','¡Por eso no me llega la mía!'],['Bad day. No jokes, please.','Hoy no está para bromas.','Vale, vale. Vuelvo mañana.']],mt:'porpara'}
+];
+const GIROS=['¡Se va la luz! Termina la historia en voz muy baja.','Llama tu madre: cuéntaselo en una frase.','El vecino lo ha oído todo. Discúlpate.','Cuéntalo como si fueras la portera.','Mentira. Eso no pasó así. ¿Cómo pasó?','Dale un consejo a este vecino.','Dilo otra vez, pero en pasado.','Hazle una pregunta que no quiera contestar.'];
+const C=[
+['el pájaro','kuş','una noticia','por','Por una noticia inesperada, vas a cambiar de planes.','porpara','M8 40Q28 18 48 46Q68 16 94 32Q72 38 62 58Q54 76 34 74L16 88L24 66Q36 54 8 40Z'],
+['el pez','balık','la suerte','estar a punto de','Estás a punto de tener mucha suerte con el dinero.','ser','M6 50Q34 14 70 46L94 26V74L70 54Q34 86 6 50Z'],
+['el camino','yol','un viaje','para','Antes del verano, saldrás para un sitio con mar.','porpara','M40 96Q74 74 46 54Q24 38 56 6H68Q44 38 66 52Q98 74 62 96Z'],
+['el corazón','kalp','el amor','enamorarse de','Te vas a enamorar de alguien que cocina mejor que tú.','verbos','M50 90Q4 54 12 28Q26 4 50 30Q74 4 88 28Q96 54 50 90Z'],
+['la serpiente','yılan','la envidia','fiarse de','No te fíes de la persona que siempre te dice que sí.','verbos','M10 82Q34 96 40 70Q44 40 66 48Q82 54 80 30L94 22L84 8L68 20Q70 38 58 36Q30 30 28 62Q26 78 10 82Z'],
+['la llave','anahtar','una casa','convertirse en','Un piso pequeño se va a convertir en tu lugar favorito.','cambio','M26 6A22 22 0 1 0 27 6ZM42 44L84 82L94 72L88 64L80 72L74 66L82 58L74 50L52 34Z'],
+['el ojo','göz','las miradas','ponerse','Alguien se pondrá muy nervioso cuando te vea.','cambio','M4 50Q50 2 96 50Q50 98 4 50ZM50 30A20 20 0 1 0 51 30Z'],
+['la luna','ay','la paciencia','volverse','Este mes te vas a volver más paciente. Un poco.','cambio','M66 6A46 46 0 1 0 90 74A40 40 0 0 1 66 6Z'],
+['la montaña','dağ','un obstáculo','tardar en','Vas a tardar en conseguirlo, pero lo vas a conseguir.','verbos','M4 88L36 24L50 50L66 14L96 88Z'],
+['el anillo','yüzük','un compromiso','llegar a ser','Vas a llegar a ser la jefa de alguien que conoces.','cambio','M50 26A33 33 0 1 0 51 26ZM50 40A20 20 0 1 1 49 40ZM36 6H64L72 16L50 32L28 16Z']];
+const DAYS=[0,2,7],DAY=864e5,KEY='patio-irmak-v1';
+const fresh=()=>({g:[],f:[],p:[],done:{},scene:null,twist:'',own:null});
+let S=load();
+function load(){try{return Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)))}catch(_){return fresh()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){toast('Este navegador no guarda datos')}render()}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const all=()=>S.own?[...V,S.own]:V, byId=id=>all().find(v=>v.id===id);
+const tkey=t=>Object.hasOwn(TOPICS,t)?t:'otro';
+let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2400)}
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return +d};
+const active=()=>S.g.filter(g=>g.lv<3), due=()=>active().filter(g=>g.due<=Date.now());
+
+/* ---------- drawing ---------- */
+function person([sk,h,st,top,x]){
+  const back={long:`<path d="M31 50Q28 14 60 14T89 50L94 104H26Z" fill="${h}"/>`,bob:`<path d="M30 50Q28 15 60 15T90 50L92 76H28Z" fill="${h}"/>`,bun:`<circle cx="60" cy="13" r="11" fill="${h}"/>`,curly:'',perm:`<g fill="${h}"><circle cx="34" cy="40" r="13"/><circle cx="86" cy="40" r="13"/><circle cx="32" cy="58" r="11"/><circle cx="88" cy="58" r="11"/></g>`,fringe:`<path d="M31 48Q30 14 60 14T89 48L90 84H30Z" fill="${h}"/>`}[st]||'';
+  const front={long:`<path d="M34 50Q34 22 62 20Q86 22 86 50Q78 32 60 30Q46 34 34 50Z" fill="${h}"/>`,bob:`<path d="M34 50Q34 20 62 20Q86 22 86 50Q80 34 52 30Q40 36 34 50Z" fill="${h}"/>`,bun:`<path d="M34 48Q34 20 60 20T86 48Q74 31 60 31T34 48Z" fill="${h}"/>`,short:`<path d="M33 48Q31 18 60 18T87 48L82 38Q60 26 39 36Z" fill="${h}"/>`,
+    curly:`<g fill="${h}"><circle cx="38" cy="33" r="11"/><circle cx="50" cy="24" r="12"/><circle cx="66" cy="22" r="12"/><circle cx="80" cy="31" r="11"/></g>`,perm:`<g fill="${h}"><circle cx="42" cy="28" r="12"/><circle cx="58" cy="22" r="13"/><circle cx="75" cy="27" r="12"/></g>`,bald:`<path d="M34 56Q30 42 37 36Q36 48 38 56Z M86 56Q90 42 83 36Q84 48 82 56Z" fill="${h}"/>`,fringe:`<path d="M33 48Q32 18 60 18T87 48Q60 40 33 48Z" fill="${h}"/>`}[st]||'';
+  const ex={glasses:`<g fill="none" stroke="#17213A" stroke-width="2"><circle cx="49" cy="52" r="8"/><circle cx="71" cy="52" r="8"/><path d="M57 52h6"/></g>`,tache:`<path d="M47 67Q54 61 60 65Q66 61 73 67Q66 70 60 67Q54 70 47 67Z" fill="${h}"/>`,
+    phones:`<path d="M33 52Q32 12 60 12T87 52" fill="none" stroke="#17213A" stroke-width="5"/><rect x="28" y="46" width="9" height="18" rx="4" fill="#D2374A"/><rect x="83" y="46" width="9" height="18" rx="4" fill="#D2374A"/>`,hoops:`<g fill="none" stroke="#FFC861" stroke-width="2.5"><circle cx="35" cy="69" r="5"/><circle cx="85" cy="69" r="5"/></g>`,
+    bow:`<path d="M60 92L47 85V99ZM60 92L73 85V99Z" fill="#D2374A"/>`,paint:`<path d="M72 60q6 1 8 6M42 40q3-4 7-4" stroke="#2F8F83" stroke-width="4" stroke-linecap="round" fill="none"/>`,star:`<circle cx="60" cy="104" r="6" fill="#fff"/>`,keys:`<g fill="none" stroke="#FFC861" stroke-width="3"><circle cx="78" cy="101" r="5"/><path d="M78 106v10m0-3h4"/></g>`}[x]||'';
+  return `${back}<path d="M14 122Q16 90 48 86H72Q104 90 106 122Z" fill="${top}"/><path d="M50 72h20v15q-10 8-20 0Z" fill="${sk}" style="filter:brightness(.9)"/><ellipse cx="60" cy="52" rx="26" ry="29" fill="${sk}"/>
+  <g fill="#17213A"><circle cx="49" cy="52" r="2.6"/><circle cx="71" cy="52" r="2.6"/></g><g fill="none" stroke="#17213A" stroke-width="2" stroke-linecap="round"><path d="M44 43q5-3 9 0M67 43q5-3 9 0"/><path d="M53 70q7 5 14 0"/></g>${front}${ex}`}
+const SHAPE={ser:'M14 4L26 0Q34 8 42 0L54 4L66 20L54 27V74H14V27L2 20Z',cambio:'M22 0H27Q34 10 41 0H46L49 24Q50 34 64 74H4Q18 34 19 24Z',porpara:'M6 0H28V42L38 56Q32 68 22 62L6 46ZM40 0H62V42L70 54Q66 66 56 62L40 46Z',prep:'M6 0H62V74H6ZM6 56H62M6 62H62',verbos:'M12 0H56L62 76H40L34 28L28 76H6Z',otro:'M8 0H60L56 48L34 62L12 48Z'};
+function garment(g,x,y,isNew,tilt){
+  const [n,c]=TOPICS[tkey(g.t)],op=[.62,.34,.13][g.lv]||0,ready=g.due<=Date.now();
+  return `<g transform="translate(${x} ${y})"><g class="gar${isNew?' new':''}" style="animation-delay:-${tilt}s" data-g="${esc(g.id)}" tabindex="0" role="button" aria-label="${esc(n+': '+g.s)}"><path d="${SHAPE[tkey(g.t)]}" fill="${c}" stroke="#17213A33"/><rect x="14" y="-6" width="5" height="13" rx="2" fill="#E8B98A"/><rect x="48" y="-6" width="5" height="13" rx="2" fill="#E8B98A"/>
+  <path d="M24 34q8-9 17-2q9 1 5 10q2 9-9 8q-9 5-13-3q-8-5 0-13Z" fill="#6B4A2B" opacity="${op}"/>${ready?'':'<path d="M52 12l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#fff"/>'}</g></g>`}
+const pot=(f,x,y,n)=>`<g transform="translate(${x} ${y})"><g class="pot${n?' new':''}" data-f="${esc(f.id)}" tabindex="0" role="button" aria-label="${esc('Frase bonita: '+f.s)}" style="cursor:pointer"><path d="M10 -14Q4 -26 12 -34M14 -14Q16 -28 24 -32M12 -14V-40" stroke="#3E9A63" stroke-width="3" fill="none"/><g fill="#E5384F"><circle cx="12" cy="-42" r="7"/><circle cx="25" cy="-33" r="6"/><circle cx="3" cy="-33" r="6"/></g><path d="M0 -16H25L21 4H4Z" fill="#C9653C"/></g></g>`;
+const seen=new Set([...S.g,...S.f].map(o=>o.id));
+function facade(home=mode()==='casa'){
+  const tall=innerWidth<innerHeight*.95,cols=tall?2:3,cells=[...V,S.own||{id:'libre',n:'Se alquila',p:'1.º C'}],rows=Math.ceil(cells.length/cols),W=tall?860:1600,rh=282,H=rows*rh+132;
+  document.body.classList.toggle('tall',tall);
+  let o=`<rect width="${W}" height="${H}" fill="var(--wall)"/>`;
+  for(let i=0;i<rows;i++)o+=`<rect y="${i*rh+rh-6}" width="${W}" height="6" fill="var(--wall2)"/>`;
+  const gy=rows*rh;o+=`<rect y="${gy}" width="${W}" height="132" fill="#18233C"/>`;
+  for(let i=0;i<W/80;i++)o+=`<path d="M${i*80} ${gy}l${(i*80-W/2)*.18} 132" stroke="#24345A" stroke-width="2"/>`;
+  if(!home||S.p.length)o+=`<g class="mesa" data-c="1" tabindex="0" role="button" aria-label="El café: leer la taza" transform="translate(${W/2} ${gy+6})"><ellipse cx="0" cy="58" rx="130" ry="22" fill="#D9DFEA"/><path d="M-8 78h16v40h34v6h-84v-6h34Z" fill="#8896B3"/><ellipse cx="0" cy="52" rx="54" ry="11" fill="#fff" stroke="#2F5FA8" stroke-width="3"/><path d="M-32 14H32Q31 46 12 50H-12Q-31 46 -32 14Z" fill="#fff"/><path d="M-31 23H31" stroke="#D2374A" stroke-width="4"/><ellipse cx="0" cy="14" rx="32" ry="7" fill="#3A2115" stroke="#D9B45A" stroke-width="3"/><path d="M32 20q18 0 14 13q-4 8-18 7" fill="none" stroke="#fff" stroke-width="6"/><g class="steam" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"><path d="M-10 0q-9-12 0-22t0-20M10 0q9-12 0-22t0-20"/></g></g>`;
+  const cw=W/cols,flowers=S.f.slice(-cells.length*4);
+  cells.forEach((v,i)=>{const x=(i%cols)*cw+cw/2-118,y=Math.floor(i/cols)*rh+20,free=v.id==='libre',lit=S.done[v.id];
+    o+=`<g class="win${lit?' lit':''}" data-v="${esc(v.id)}" tabindex="0" role="button" aria-label="${esc(v.n+', '+v.p)}"><rect class="frame" x="${x-7}" y="${y-7}" width="250" height="156" fill="#18233C" stroke="var(--trim)" stroke-width="7"/><rect class="pane" x="${x}" y="${y}" width="236" height="142"/>`;
+    o+=free?`<g transform="rotate(-3 ${x+118} ${y+70})"><rect x="${x+32}" y="${y+38}" width="172" height="62" fill="#F6C453"/><text x="${x+118}" y="${y+77}" text-anchor="middle" style="fill:#17213A;font-size:26px;font-weight:800">SE ALQUILA</text></g>`
+      :`<svg x="${x+48}" y="${y+4}" width="140" height="138" viewBox="0 0 120 120" ${lit?'':'opacity=".5"'}>${person(v.look)}</svg>`;
+    o+=`<path d="M${x} ${y}V${y+142}h-0" stroke="none"/><rect x="${x-44}" y="${y-7}" width="34" height="156" fill="#4A7B6A"/><rect x="${x+246}" y="${y-7}" width="34" height="156" fill="#4A7B6A"/>`;
+    for(let k=0;k<11;k++)o+=`<path d="M${x-40} ${y+4+k*13}h26M${x+250} ${y+4+k*13}h26" stroke="#37614F" stroke-width="3"/>`;
+    o+=`<rect x="${x-14}" y="${y+149}" width="264" height="9" fill="var(--trim)"/><rect x="${x-2}" y="${y-2}" width="${v.n.length*10+22}" height="25" fill="#17213A"/><text x="${x+8}" y="${y+16}">${esc(v.n)}</text></g>`;
+    flowers.filter((_,k)=>k%cells.length===i).forEach((f,k)=>{o+=pot(f,x+(k%2?205-k*17:6+k*17),y+145,!seen.has(f.id))})});
+  const per=Math.floor((W-80)/88),gs=active().slice(0,rows*per);
+  for(let r=0;r<rows;r++){const y=r*rh+190;o+=`<path d="M0 ${y-4}Q${W/2} ${y+12} ${W} ${y-4}" stroke="#E9EEF7" stroke-width="2" fill="none"/>`}
+  gs.forEach((g,i)=>{const r=i%rows,k=Math.floor(i/rows),x=46+((k*5+r*2)%per)*88,y=r*rh+190+8*(1-Math.pow((x+34)/(W/2)-1,2));o+=garment(g,x,y,!seen.has(g.id),(i*1.3)%5)});
+  [...S.g,...S.f].forEach(q=>seen.add(q.id));
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-label="Patio de vecinos">${o}</svg>`}
+const bigWin=v=>`<svg class="big" viewBox="0 0 320 330" aria-hidden="true"><rect x="30" y="10" width="260" height="280" fill="var(--glow)" stroke="var(--trim)" stroke-width="12"/><svg x="42" y="62" width="236" height="228" viewBox="0 0 120 118">${person(v.look)}</svg><rect x="14" y="290" width="292" height="16" fill="var(--trim)"/></svg>`;
+
+function rnd(seed){return()=>(seed=(seed*16807)%2147483647)/2147483647}
+function cup(c){
+  const R=rnd(c.seed),pos=[[-88,-62],[34,-96],[-22,32]];let o='<svg class="big" viewBox="-250 -250 500 500" aria-label="Taza de café con posos"><circle r="240" fill="#F4F6FA"/><circle r="226" fill="none" stroke="#2F5FA8" stroke-width="3"/>';
+  for(let i=0;i<24;i++)o+=`<path transform="rotate(${i*15})" d="M0 -218Q12 -204 0 -188Q-12 -204 0 -218Z" fill="${i%2?'#2F5FA8':'#D2374A'}"/>`;
+  o+='<circle r="176" fill="#D9B45A"/><circle r="169" fill="#FFFDF8"/><rect x="164" y="-17" width="66" height="34" rx="17" fill="none" stroke="#D9B45A" stroke-width="10"/><g fill="#3A2115">';
+  for(let i=0;i<46;i++){const a=R()*6.283,d=118+R()*44,q=6+R()*19;o+=`<ellipse cx="${Math.cos(a)*d}" cy="${Math.sin(a)*d}" rx="${q}" ry="${q*(.4+R()*.5)}" transform="rotate(${R()*180} ${Math.cos(a)*d} ${Math.sin(a)*d})" opacity="${.35+R()*.5}"/>`}
+  for(let i=0;i<70;i++){const a=R()*6.283,d=R()*150;o+=`<circle cx="${Math.cos(a)*d}" cy="${Math.sin(a)*d}" r="${1+R()*3}" opacity="${.3+R()*.5}"/>`}
+  o+='</g>';c.sy.forEach((k,i)=>{const on=c.up.includes(i);o+=`<g transform="translate(${pos[i][0]} ${pos[i][1]}) scale(.86)"><path class="sym${on?' on':''}" fill-rule="evenodd" d="${C[k][6]}"/></g>`});
+  return o+'</svg>'}
+const ago=d=>{const n=Math.round((today()-new Date(d).setHours(0,0,0,0))/DAY);return n<1?'Hoy':n===1?'Ayer':'Hace '+n+' días'};
+const newCup=who=>{const a=C.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return{k:'fal',id:uid(),seed:1+Math.floor(Math.random()*1e6),sy:a.slice(0,3),up:[],who}};
+
+/* ---------- stage ---------- */
+let homeSel=null,homeData=null,homeText={};
+function sceneHTML(){
+  const c=S.scene;if(!c)return'';
+  if(c.k==='wash'){const g=S.g.find(q=>q.id===c.id);if(!g)return'';return `<div class="over one"><div class="sc"><p class="who">${c.ok?'¡Limpia!':'Trapos sucios'} · ${esc(TOPICS[tkey(g.t)][0])}</p><p class="dirty">${c.ok&&g.x?'«'+esc(g.x)+'»':'«'+esc(g.s)+'»'}</p>${c.ok?'':'<ol class="steps"><li>¿Qué está mal? Dilo bien.</li><li>¿Por qué?</li><li>Ahora, una frase nueva y verdadera sobre tu vida.</li></ol>'}</div></div>`}
+  if(c.k==='pred'){const p=S.p.find(q=>q.id===c.id);return p?`<div class="over one"><div class="sc"><p class="who">${ago(p.d)}, la taza dijo:</p><p class="dirty">«${esc(p.s)}»</p><p class="do">¿Se ha cumplido? Cuéntalo todo.</p></div></div>`:''}
+  if(c.k==='fal'){const ella=c.who==='ella';return `<div class="over">${cup(c)}<div class="sc"><p class="who">El café de las cinco</p><h2>${ella?'Irmak lee la taza de Andrés':'Andrés lee la taza de Irmak'}</h2><p class="do">${c.up.length?'Una predicción por símbolo. Usa las palabras marcadas.':'Pide un deseo en silencio. Neyse halin, çıksın falın.'}</p>${c.up.map(i=>C[c.sy[i]]).map(q=>`<div class="sy"><span>${q[0]}</span><small>${q[1]} · ${q[2]}</small><em>${q[3]}</em></div>`).join('')}</div></div>`}
+  if(c.k==='flor'){const f=S.f.find(q=>q.id===c.id);return f?`<div class="over one"><div class="sc"><p class="who">Una frase para guardar</p><p class="dirty">«${esc(f.s)}»</p></div></div>`:''}
+  const v=byId(c.id);if(!v)return'';
+  let r=`<p class="who">${esc(v.n)} · ${esc(v.p)}${v.z?' · '+v.z:''}</p>`;
+  if(c.k==='secret')r+=`<h2>${esc(v.q)}</h2><p class="do">Habla con tu vecino. Cuando sepas algo, dilo con estas palabras.</p><div class="bl">${v.t.map((t,i)=>`<div class="blind${c.up.includes(i)?' up':''}"><div>${c.up.includes(i)?esc(t[1]):''}</div><div class="sh">${t[0].split('·').map(w=>`<span>${esc(w.trim())}</span>`).join('')}</div></div>`).join('')}</div>`;
+  else r+=`<h2>${esc(v.w)}</h2><p class="do">Elige una en secreto. Dila en español, con una sola frase. Andrés solo entiende lo que dices.</p><div class="opts">${v.m.map((m,i)=>`<div class="opt${c.pick===i?' on':c.pick!=null?' dim':''}"><b>${'ABCD'[i]}</b>${esc(m[0])}</div>`).join('')}</div>${c.pick!=null?`<p class="say">«${esc(v.m[c.pick][2])}»</p>`:''}`;
+  return `<div class="over">${bigWin(v)}<div class="sc">${r}</div></div>`}
+let last='';
+function stage(){
+  const d=due().length,sig=JSON.stringify([S.g,S.f,S.p.length,S.done,S.own,innerWidth<innerHeight*.95]);
+  let st=document.getElementById('stage');
+  if(!st){app.innerHTML='<div id="stage"><div class="bar"><h1>El patio</h1><p id="cnt"></p><span class="sp"></span><button id="full" type="button">Pantalla completa</button><button id="open" type="button">Profe</button></div><div id="fac"></div><div id="ov"></div><div id="tw"></div></div>';
+    document.getElementById('open').onclick=()=>{const w=open(location.pathname+'#profe','patio-profe','width=560,height=860');if(!w)toast('Permite las ventanas emergentes')};
+    document.getElementById('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+    document.getElementById('fac').addEventListener('click',pick);document.getElementById('fac').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}})}
+  document.getElementById('cnt').textContent=`Calle de Lagasca, Madrid · ${d?d+(d===1?' prenda sucia':' prendas sucias'):'todo limpio'} · ${S.f.length} ${S.f.length===1?'geranio':'geranios'}`;
+  if(sig!==last){last=sig;document.getElementById('fac').innerHTML=facade()}
+  const ov=document.getElementById('ov'),h=sceneHTML(),key=S.scene&&S.scene.k+S.scene.id;
+  // keep the node when only a blind moves, so the animation plays
+  if(ov.dataset.k===key&&S.scene?.k==='fal'){ov.querySelectorAll('.sym').forEach((q,i)=>q.classList.toggle('on',S.scene.up.includes(i)));const d=document.createElement('div');d.innerHTML=h;ov.querySelector('.sc').replaceWith(d.querySelector('.sc'))}
+  else if(ov.dataset.k===key&&S.scene?.k==='secret'){const v=byId(S.scene.id);ov.querySelectorAll('.blind').forEach((b,i)=>{const up=S.scene.up.includes(i);b.firstElementChild.textContent=up?v.t[i][1]:'';b.classList.toggle('up',up)})}
+  else ov.innerHTML=h;ov.dataset.k=key||'';
+  const tw=document.getElementById('tw');if(tw.dataset.t!==S.twist){tw.dataset.t=S.twist;tw.innerHTML=S.twist?`<div class="twist">${esc(S.twist)}</div>`:''}
+}
+function pick(e){const t=e.target.closest('[data-g],[data-f],[data-v],[data-c]');if(!t)return;if(t.dataset.c){go(newCup('ella'));return}
+  if(t.dataset.g)go({k:'wash',id:t.dataset.g});else if(t.dataset.f)go({k:'flor',id:t.dataset.f});
+  else if(t.dataset.v==='libre')toast('Este piso lo alquila el profe');else go({k:'secret',id:t.dataset.v,up:[]})}
+function go(sc){S.scene=sc;S.twist='';save()}
+
+/* ---------- teacher ---------- */
+let tab='vec',topic='ser',draft={s:'',x:''};
+function profe(){
+  const c=S.scene,v=c&&(c.k==='secret'||c.k==='pair')&&byId(c.id),ae=document.activeElement,fid=ae&&ae.id,pos=fid&&ae.selectionStart;
+  let h=`<div class="ph"><h1>Tu ventana secreta</h1>${c||S.twist?'<button class="k" data-a="close">Volver al patio</button>':''}<button class="k p" data-a="stage">Abrir el patio</button></div>`;
+  if(c&&c.k==='pred'){const p=S.p.find(q=>q.id===c.id);if(p)h+=`<h2>«${esc(p.s)}»</h2><p class="note">Pregúntale qué ha pasado de verdad y tira del hilo.</p><div class="rowb"><button class="k g" data-a="fate" data-i="si">Se ha cumplido</button><button class="k" data-a="fate" data-i="aun">Todavía no</button><button class="k r" data-a="fate" data-i="no">Qué va</button></div>`}
+  else if(c&&c.k==='fal'){const ella=c.who==='ella';h+=`<h2>${ella?'Ella lee tu taza':'Tú lees su taza'}</h2><div class="role"><p>${ella?'<b>Ella es la experta.</b> Pide un deseo en voz alta y desconfía: «¿Seguro? ¿Dónde ves eso?». Así tiene que explicar.':'<b>Eres el adivino.</b> Di la predicción, despacio. Ella pregunta detalles y decide si te cree.'}</p></div><div class="chips"><button class="${ella?'on':''}" data-a="who" data-i="ella">Lee Irmak</button><button class="${ella?'':'on'}" data-a="who" data-i="yo">Leo yo</button><button data-a="fal">Otra taza</button></div>`+
+    c.sy.map((k,i)=>`<div class="tr${c.up.includes(i)?' ok':''}"><div><b>${C[k][0]} → ${C[k][3]}</b><small>${ella?'Por ejemplo':'Di'}: «${esc(C[k][4])}»</small></div><button class="k ${c.up.includes(i)?'':'g'}" data-a="sym" data-i="${i}">${c.up.includes(i)?'Esconder':'Aparece'}</button></div>`).join('')+'<p class="note">Escribe abajo la mejor predicción y pulsa Destino. Otro día le preguntas si se ha cumplido.</p>'}
+  else if(c&&c.k==='flor')h+='<p class="note">Su frase está en la pantalla. Pídele que la continúe.</p>';
+  else if(c&&c.k==='wash'){const g=S.g.find(q=>q.id===c.id);if(g)h+=`<h2>«${esc(g.s)}»</h2>${g.x?`<p class="note">Bien: <b style="color:var(--green)">${esc(g.x)}</b></p>`:'<p class="note">No escribiste la corrección. Decides tú.</p>'}<p class="note">Pide tres cosas: la forma correcta, el porqué y una frase nueva sobre su vida.</p><div class="rowb"${c.ok?' hidden':''}><button class="k g" data-a="clean" data-i="${g.id}">Limpia</button><button class="k r" data-a="again" data-i="${g.id}">Sigue sucia</button></div>`}
+  else if(v){
+    if(c.k==='secret'){h+=`<h2>${esc(v.n)}: ${esc(v.q)}</h2><div class="role"><p><b>Tu papel.</b> ${esc(v.role)}</p>${v.z?`<p><b>${v.z}:</b> ${esc(v.zd)}. Pregúntale si ese signo es así de verdad.</p>`:''}</div><p class="note">Ella pregunta, tú contestas en el papel. Sube la persiana solo cuando diga la verdad entera y bien.</p>`;
+      h+=v.t.map((t,i)=>`<div class="tr${c.up.includes(i)?' ok':''}"><div><b>${esc(t[1])}</b>${t[2]?`<small>Pista para ella: ${esc(t[2])}</small>`:''}</div><button class="k ${c.up.includes(i)?'':'g'}" data-a="up" data-i="${i}">${c.up.includes(i)?'Bajar':'Lo ha dicho'}</button></div>`).join('')}
+    else{h+=`<h2>${esc(v.n)}: ${esc(v.w)}</h2><p class="note">Ella ha elegido una situación en secreto. Toca la que entiendes <b>con sus palabras exactas</b>, no la que imaginas. Después pregúntale: ¿era esa?</p>`;
+      h+=v.m.map((m,i)=>`<div class="tr${c.pick===i?' ok':''}"><div><b>${'ABCD'[i]}. ${esc(m[1])}</b><small>${esc(m[0])}</small></div><button class="k" data-a="pick" data-i="${i}">Entiendo esta</button></div>`).join('')+(c.pick!=null?'<p><button class="k g" data-a="repick">Otra ronda</button></p>':'')}
+    if(v.e?.length)h+=`<p class="lb">Errores probables: un toque y al tendedero</p><div class="chips">${v.e.map((q,i)=>`<button data-a="err" data-i="${i}"><s>${esc(q[0].split(' → ').pop())}</s> <b>${esc(q[1])}</b></button>`).join('')}</div>`;
+    h+=`<p class="lb">Lanza un giro</p><div class="chips">${GIROS.map((g,i)=>`<button class="${S.twist===g?'on':''}" data-a="giro" data-i="${i}">${esc(g)}</button>`).join('')}</div><div class="f" style="margin-top:8px"><input id="giro" placeholder="O escribe el tuyo y pulsa Enter" aria-label="Tu giro"></div>`}
+  else{
+    h+=`<div class="tabs">${[['vec','Vecinos'],['ten',`Tendedero (${due().length})`],['flo',`Geranios (${S.f.length})`],['des',`Destino (${S.p.filter(p=>!p.r).length})`]].map(([k,n])=>`<button class="${tab===k?'on':''}" data-a="tab" data-i="${k}">${n}</button>`).join('')}</div>`;
+    if(tab==='vec'){
+      h+=`<p class="note"><b>Cotilleo:</b> tú eres el vecino y guardas tres secretos. <b>Malentendido:</b> ella elige en secreto y tú entiendes solo lo que dice.</p>`;
+      const old=S.p.find(p=>!p.r&&p.d<today());if(old)h+=`<p><button class="k" data-a="pred" data-i="${old.id}">¿Se ha cumplido lo de la taza?</button></p>`;
+      if(due().length)h+=`<p><button class="k r" data-a="wash" data-i="${due()[0].id}">Empezar lavando: ${due().length} ${due().length===1?'prenda':'prendas'}</button></p>`;
+      h+='<p><button class="k p" data-a="fal">El café: leer la taza</button></p>';
+      h+=all().map(q=>`<div class="nb"><svg viewBox="0 0 120 120">${person(q.look)}</svg><b>${esc(q.n)}${S.done[q.id]?' ✓':''}</b><small>${esc(q.q)}</small><span class="bs"><button class="k p" data-a="secret" data-i="${q.id}">Cotilleo</button>${q.m?`<button class="k" data-a="pair" data-i="${q.id}">Malentendido</button>`:''}</span></div>`).join('');
+      const o=S.own;h+=`<p class="lb">${o?'Cambiar tu vecino':'Se alquila: inventa un vecino'}</p><form class="f" id="own"><input name="n" required placeholder="Nombre (o alguien que conocéis)" value="${esc(o?.n||'')}"><input name="q" required placeholder="El misterio que ve ella" value="${esc(o?.q||'')}">${[0,1,2].map(i=>`<input name="k${i}" required placeholder="Palabras clave ${i+1}, separadas con ·" value="${esc(o?.t[i][0]||'')}"><input name="t${i}" required placeholder="El secreto ${i+1}, frase completa" value="${esc(o?.t[i][1]||'')}">`).join('')}<button class="k p">Alquilar el piso</button></form>`}
+    if(tab==='ten'){
+      const wait=active().filter(g=>g.due>Date.now()),arm=S.g.filter(g=>g.lv>=3),row=g=>`<div class="li"><p>«${esc(g.s)}» ${g.x?`<span class="fx">${esc(g.x)}</span>`:''}</p><small>${esc(TOPICS[tkey(g.t)][0])} · ${g.lv} de 3 lavados${g.due>Date.now()&&g.lv<3?' · vuelve el '+new Date(g.due).toLocaleDateString('es',{day:'numeric',month:'long'}):''}</small><div class="rowb" style="margin-top:7px">${g.lv<3?`<button class="k p" data-a="wash" data-i="${g.id}">Lavar</button>`:''}<button class="k" data-a="del" data-i="${g.id}">Quitar</button></div></div>`;
+      h+=`<p class="note">Cada error vuelve: hoy, a los dos días y a la semana. Con tres lavados va al armario.</p><p><button class="k p" data-a="link">Copiar el enlace para Irmak</button></p><p class="lb">Toca lavar</p>${due().map(row).join('')||'<p class="note">Nada sucio. Cuelga un error desde abajo mientras habla.</p>'}${wait.length?'<p class="lb">Secándose</p>'+wait.map(row).join(''):''}${arm.length?'<p class="lb">En el armario</p>'+arm.map(row).join(''):''}`}
+    if(tab==='des')h+=`<p class="note">Lo que dijo la taza. Empieza la clase preguntando: ¿se ha cumplido?</p><p><button class="k p" data-a="fal">Preparar un café</button></p>${[...S.p].reverse().map(p=>`<div class="li"><p>«${esc(p.s)}»</p><small>${ago(p.d)} · ${{si:'Se ha cumplido',no:'Qué va'}[p.r]||'En espera'}</small><div class="rowb" style="margin-top:7px"><button class="k p" data-a="pred" data-i="${p.id}">Preguntar</button><button class="k" data-a="delp" data-i="${p.id}">Quitar</button></div></div>`).join('')}`;
+    if(tab==='flo')h+=`<p class="note">Las frases suyas que quieres guardar. Cada una es un geranio en el patio.</p>${S.f.map(f=>`<div class="li"><p>«${esc(f.s)}»</p><div class="rowb"><button class="k" data-a="flor" data-i="${f.id}">Enseñar</button><button class="k" data-a="delf" data-i="${f.id}">Quitar</button></div></div>`).join('')||'<p class="note">Todavía ninguna.</p>'}`}
+  app.innerHTML=`<div id="profe"><div class="pw">${h}</div><div class="dock"><div><div class="chips">${Object.entries(TOPICS).map(([k,t])=>`<button type="button" class="${topic===k?'on':''}" data-a="topic" data-i="${k}">${t[0]}</button>`).join('')}</div><input id="ds" placeholder="${c&&c.k==='fal'?'Lo que ha dicho Irmak, o la predicción':'Lo que ha dicho Irmak'}" aria-label="Lo que ha dicho Irmak" value="${esc(draft.s)}"><div class="r2"><input id="dx" placeholder="Corrección (opcional, no se ve)" aria-label="Corrección" value="${esc(draft.x)}"><button class="k r" data-a="hang">Colgar</button>${c&&c.k==='fal'?'<button class="k g" data-a="dest">Destino</button>':'<button class="k g" data-a="star">Geranio</button>'}</div></div></div></div>`;
+  if(fid){const n=document.getElementById(fid);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}}
+}
+const hang=(s,x,t)=>{S.g.push({id:uid(),s,x,t,lv:0,due:0,d:Date.now()});toast('Colgado en el tendedero')};
+const A={stage(){const w=open(location.pathname,'patio-escena');if(!w)toast('Permite las ventanas emergentes')},close(){go(null)},tab(i){tab=i;render()},topic(i){topic=i;render()},
+ secret(i){go({k:'secret',id:i,up:[]});scrollTo(0,0)},pair(i){topic=byId(i).mt;go({k:'pair',id:i,pick:null});scrollTo(0,0)},
+ up(i){i=+i;const u=S.scene.up;S.scene.up=u.includes(i)?u.filter(q=>q!==i):[...u,i];if(S.scene.up.length===3){S.done[S.scene.id]=1;toast('¡Misterio resuelto! Su ventana se enciende.')}save()},
+ pick(i){S.scene.pick=+i;save()},repick(){S.scene.pick=null;save()},
+ err(i){const q=byId(S.scene.id).e[i];hang(q[0].split(' → ').pop(),q[1],q[2]);save()},
+ giro(i){S.twist=S.twist===GIROS[i]?'':GIROS[i];save()},
+ wash(i){go({k:'wash',id:i});scrollTo(0,0)},
+ clean(i){const g=S.g.find(q=>q.id===i);g.lv++;g.due=g.lv<3?today()+DAYS[g.lv]*DAY:0;S.scene={k:'wash',id:i,ok:1};save();toast(g.lv>=3?'Al armario: dominado':'Limpia. Volverá otro día.');setTimeout(()=>{if(S.scene?.ok&&S.scene.id===i)next()},2600)},
+ again(i){const g=S.g.find(q=>q.id===i);g.lv=0;g.due=Date.now()+1;S.g=[...S.g.filter(q=>q!==g),g];next(i)},
+ del(i){if(armed!==i){armed=i;toast('Pulsa Quitar otra vez para borrarla');return}S.g=S.g.filter(q=>q.id!==i);save()},
+ delf(i){if(armed!==i){armed=i;toast('Pulsa Quitar otra vez para borrarla');return}S.f=S.f.filter(q=>q.id!==i);save()},
+ fal(){go(newCup(S.scene?.who||'ella'));scrollTo(0,0)},who(i){S.scene.who=i;save()},sym(i){i=+i;const u=S.scene.up;S.scene.up=u.includes(i)?u.filter(q=>q!==i):[...u,i];if(!u.includes(i))topic=C[S.scene.sy[i]][5];save()},
+ dest(){if(!draft.s.trim()){toast('Escribe la predicción');return}S.p.push({id:uid(),s:draft.s.trim(),d:Date.now()});draft={s:'',x:''};save();toast('Guardado en el destino')},
+ pred(i){go({k:'pred',id:i});scrollTo(0,0)},fate(r){const p=S.p.find(q=>q.id===S.scene.id);p.r=r==='aun'?'':r;go(null)},
+ delp(i){if(armed!==i){armed=i;toast('Pulsa Quitar otra vez para borrarla');return}S.p=S.p.filter(q=>q.id!==i);save()},
+ flor(i){go({k:'flor',id:i})},
+ hang(){if(!draft.s.trim()){toast('Escribe lo que ha dicho');return}hang(draft.s.trim(),draft.x.trim(),topic);draft={s:'',x:''};save()},
+ star(){if(!draft.s.trim()){toast('Escribe su frase');return}S.f.push({id:uid(),s:draft.s.trim()});draft={s:'',x:''};save();toast('Un geranio nuevo en el patio')},
+ link(){const d={g:active().map(g=>[g.s,g.t,g.lv]),f:S.f.slice(-24).map(f=>f.s),p:S.p.filter(p=>!p.r).slice(-6).map(p=>p.s),w:Object.keys(S.done).filter(k=>V.some(v=>v.id===k))};
+  const b=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');copy(location.origin+location.pathname+'#casa='+b,'Enlace copiado: mándaselo a Irmak')}
+};
+let armed=null;
+function next(skip){const d=due().filter(g=>g.id!==skip);go(d.length?{k:'wash',id:d[0].id}:null)}
+async function copy(t,m){try{await navigator.clipboard.writeText(t);toast(m)}catch(_){prompt('Copia el texto:',t)}}
+
+/* ---------- at home: her own patio, no answers given ---------- */
+function home(){
+  if(homeData===null){try{const b=location.hash.slice(6).replace(/-/g,'+').replace(/_/g,'/'),d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))));
+      homeData=1;S=fresh();S.g=d.g.map(([s,t,lv],i)=>({id:'g'+i,s:String(s),t:tkey(t),lv:Math.min(2,Math.max(0,+lv||0)),due:0}));S.f=d.f.map((s,i)=>({id:'f'+i,s:String(s)}));S.p=(d.p||[]).map(s=>({s:String(s)}));(d.w||[]).forEach(k=>S.done[k]=1);[...S.g,...S.f].forEach(o=>seen.add(o.id))}
+    catch(_){app.innerHTML='<div class="bar"><h1>El enlace está incompleto</h1><p>Pídele a Andrés que te lo mande otra vez.</p></div>';return}}
+  app.innerHTML=`<div id="stage"><div class="bar"><h1>Tu patio</h1><p>Toca una prenda sucia para lavarla.</p></div><div id="fac">${facade()}</div><div id="ov"></div></div>`;
+  const ov=document.getElementById('ov');
+  const show=id=>{const g=S.g.find(q=>q.id===id),f=S.f.find(q=>q.id===id);if(!g&&!f)return;
+    ov.innerHTML=`<div class="over one"><div class="sc"><p class="who">${g?'Dijiste…':'Tu frase'}</p><p class="dirty">«${esc((g||f).s)}»</p>${g?`<ol class="steps"><li>Busca el error.</li><li>Escribe la frase bien.</li><li>Añade una frase nueva y verdadera sobre tu vida.</li></ol><textarea id="ht" lang="es" aria-label="Tus frases" placeholder="Escribe aquí…"></textarea>`:''}<div class="rowb">${g?'<button class="pb" id="hs">Mandar a Andrés</button>':''}<button class="pb q" id="hc">Volver al patio</button></div></div></div>`;
+    document.getElementById('hc').onclick=()=>{ov.innerHTML=''};
+    if(g){const t=document.getElementById('ht');t.value=homeText[id]||'';t.oninput=()=>homeText[id]=t.value;
+      document.getElementById('hs').onclick=async()=>{if(!t.value.trim()){toast('Escribe primero tus frases');return}const m='Sucia: «'+g.s+'»\nLimpia: '+t.value.trim();if(navigator.share){try{await navigator.share({text:m});return}catch(e){if(e.name==='AbortError')return}}copy(m,'Copiado: pégalo en WhatsApp')}}};
+  const taza=()=>{ov.innerHTML=`<div class="over one"><div class="sc"><p class="who">La taza dijo…</p>${S.p.map(p=>`<p class="dirty" style="font-size:28px">«${esc(p.s)}»</p>`).join('')}<p class="do">¿Se ha cumplido? Cuéntaselo a Andrés en clase.</p><div class="rowb"><button class="pb q" id="hc">Volver al patio</button></div></div></div>`;document.getElementById('hc').onclick=()=>{ov.innerHTML=''}};
+  const f=e=>{const t=e.target.closest('[data-g],[data-f],[data-v],[data-c]');if(!t)return;if(t.dataset.c){taza();return}if(t.dataset.v)toast('A este vecino lo conocerás en clase');else show(t.dataset.g||t.dataset.f)};
+  const fc=document.getElementById('fac');fc.onclick=f;fc.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f(e)}}
+}
+const app=document.getElementById('app'),mode=()=>location.hash==='#profe'?'profe':location.hash.startsWith('#casa=')?'casa':'stage';
+function render(){const m=mode();m==='profe'?profe():m==='casa'?home():stage();document.title=m==='profe'?'Profe · El patio':'El patio'}
+document.addEventListener('click',e=>{if(mode()!=='profe')return;const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(!['del','delf','delp'].includes(a))armed=null;A[a](b.dataset.i)});
+document.addEventListener('input',e=>{if(e.target.id==='ds')draft.s=e.target.value;if(e.target.id==='dx')draft.x=e.target.value});
+document.addEventListener('submit',e=>{if(e.target.id!=='own')return;e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+  S.own={id:'propio',n:d.n,p:'1.º C',q:d.q,role:'Este papel es tuyo.',look:['#E3B08A','#3B2A22','short','#C2487A','hoops'],t:[0,1,2].map(i=>[d['k'+i],d['t'+i],'']),e:[]};delete S.done.propio;save();toast('Ya tiene vecino')});
+document.addEventListener('keydown',e=>{if(mode()==='profe'&&e.key==='Enter'){if(e.target.id==='giro'){const t=e.target.value.trim();e.target.value='';S.twist=t;save()}if(e.target.id==='ds'||e.target.id==='dx')A.hang()}
+  if(e.key==='Escape'){if(mode()==='casa')document.getElementById('ov').innerHTML='';else if(S.scene)go(null)}});
+addEventListener('storage',e=>{if(e.key===KEY&&mode()!=='casa'){S=load();render()}});
+addEventListener('hashchange',()=>location.reload());
+let rz;addEventListener('resize',()=>{if(mode()!=='stage')return;clearTimeout(rz);rz=setTimeout(render,200)});
+render();
+</script></body></html>
