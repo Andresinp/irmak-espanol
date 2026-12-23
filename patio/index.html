@@ -52,7 +52,14 @@ h1,h2,h3{font-family:var(--d);line-height:1.1;margin:0;letter-spacing:-.01em}
 .rowb{display:flex;gap:10px;flex-wrap:wrap}
 .pb{border:0;border-radius:10px;padding:12px 18px;font-weight:700;background:var(--glow);color:var(--ink)}.pb.q{background:transparent;border:1px solid #ffffff77;color:#fff}
 @media(max-width:760px){.over{grid-template-columns:1fr;align-content:start}.over .big{max-height:30vh}.opts{grid-template-columns:1fr}.bar p{display:none}.sc h2{font-size:28px}.bar{padding:10px 14px}}
+.how{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:h}.how li{counter-increment:h;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;font-size:21px;line-height:1.35}.how li::before{content:counter(h);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--glow);color:var(--ink);font:800 22px var(--d)}
+.leg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid #ffffff33;padding-top:18px}.leg div{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;font-size:17px;line-height:1.35;color:#D5DCEB}.leg b{display:block;color:#fff}.leg svg{width:52px;height:60px}
+.nav{position:fixed;top:14px;left:20px;right:20px;display:flex;justify-content:space-between;gap:10px;z-index:6}.nav button{border-radius:999px;padding:10px 18px;font-weight:700;border:0;background:#fff;color:var(--ink)}.nav button+button{background:#131C30;border:1px solid #ffffff77;color:#fff}
+.over.has{padding-top:76px}.todo{margin:0;padding-left:24px;display:grid;gap:4px;font-size:19px;line-height:1.35;color:#D5DCEB}.todo b{color:#fff}
+.sc.intro h2{font-size:clamp(28px,3.6vw,46px)}.intro .pb{justify-self:start;font-size:20px;padding:14px 26px}
+@media(max-width:760px){.leg{grid-template-columns:1fr;gap:12px}.how li{font-size:18px}.sc.intro{gap:16px}}
 /* ---- teacher's private window ---- */
+.help{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:14px}.help ol{margin:8px 0 12px;padding-left:22px;display:grid;gap:7px}.help p{margin:0}
 #profe{background:var(--paper);min-height:100vh;padding-bottom:190px}
 .pw{max-width:640px;margin:0 auto;padding:16px}
 .ph{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.ph h1{font-size:23px;flex:1}
@@ -82,7 +89,7 @@ h1,h2,h3{font-family:var(--d);line-height:1.1;margin:0;letter-spacing:-.01em}
 const TOPICS={ser:['Ser / estar','#F3F5F9'],cambio:['Verbos de cambio','#F08A9B'],porpara:['Por / para','#7CC6E8'],prep:['Preposiciones','#F6C453'],verbos:['Verbo + prep.','#8FD3A7'],otro:['Otro','#C9A9E9']};
 // look: skin, hair, style, top, extra
 const V=[
-{id:'marisa',z:'Escorpio',zd:'no olvida nada',n:'Marisa',p:'3.º A',look:['#EDC09B','#8C8FA0','bun','#A23B5A','glasses'],
+{id:'marisa',z:'Escorpio',zd:'no olvida nada',n:'Marisa',p:'Bebek',look:['#EDC09B','#8C8FA0','bun','#A23B5A','glasses'],
  q:'¿Por qué Marisa ya no saluda a nadie?',
  role:'Eres Marisa, 68 años. Contestas con otra pregunta: «¿Y tú por qué quieres saberlo?». Acusas a Dani sin pruebas.',
  t:[['desconfiada · desde · la bici','Se ha vuelto muy desconfiada desde que le robaron la bici.','«Yo antes dejaba la puerta abierta, ¿eh?»'],
@@ -90,23 +97,23 @@ const V=[
     ['la bici · el trastero · olvidarse','La bici está en el trastero: se olvidó de que la dejó allí.','«¿El trastero? Uy, hace años que no bajo.»']],
  e:[['Se ha puesto desconfiada','Se ha vuelto desconfiada','cambio'],['enfadada a Dani','enfadada con Dani','verbos'],['La bici es en el trastero','La bici está en el trastero','ser'],['por el ruido → para el ruido','por el ruido','porpara']],
  w:'aburrida · lista',m:[['When she talks, everyone yawns.','Marisa es aburrida.','Pues no la sientes a mi lado en la cena.'],['It’s raining and she has nothing to do.','Marisa está aburrida.','Que baje, que jugamos a las cartas.'],['She did the crossword in two minutes.','Marisa es lista.','Entonces, que me haga la declaración de la renta.'],['Coat on, keys in her hand.','Marisa está lista.','Pues corre, que el taxi espera.']],mt:'ser'},
-{id:'paco',z:'Leo',zd:'necesita público',n:'Paco',p:'3.º B',look:['#D9A27C','#2B2320','short','#1F2A44','tache'],
+{id:'paco',z:'Leo',zd:'necesita público',n:'Paco',p:'Arnavutköy',look:['#D9A27C','#2B2320','short','#1F2A44','tache'],
  q:'Paco baja la basura con traje. ¿Por qué?',
  role:'Eres Paco, 45 años, muy teatral. Hablas de «mis proyectos» y nunca dices cuáles. Si te preguntan por dinero, cambias de tema.',
  t:[['actor · camarero · bodas','Es actor, pero está de camarero en bodas.','«Trabajo mucho los sábados. Con público.»'],
     ['el traje · impresionar · Rocío','Se pone el traje para impresionar a Rocío.','«¿Rocío está en casa? Pregunto por preguntar.»'],
     ['sin dinero · el traje · el teatro','Se ha quedado sin dinero: el traje es del teatro.','«La etiqueta no la mires, por favor.»']],
  e:[['Está actor','Es actor','ser'],['Es de camarero','Está de camarero','ser'],['por impresionar','para impresionar','porpara'],['impresionar Rocío','impresionar a Rocío','prep'],['Se ha puesto sin dinero','Se ha quedado sin dinero','cambio']],
- w:'flores · Ana · Valencia',m:[['The flowers are a present. Ana gets them.','Ha comprado flores para Ana.','¡Qué suerte tiene Ana!'],['Ana is angry. She’s the reason he bought flowers for the house.','Ha comprado flores por Ana.','Uf, ¿qué le has hecho a Ana?'],['His train’s last stop is Valencia.','Sale para Valencia.','Tráeme naranjas.'],['His train goes through Valencia, but he stays on.','Pasa por Valencia.','¿Y no se baja ni a comer paella?']],mt:'porpara'},
-{id:'dani',z:'Piscis',zd:'vive en las nubes',n:'Dani',p:'3.º C',look:['#F0C8A8','#B5612C','curly','#2F8F83','phones'],
+ w:'flores · Ana · Esmirna',m:[['The flowers are a present. Ana gets them.','Ha comprado flores para Ana.','¡Qué suerte tiene Ana!'],['Ana is angry. She’s the reason he bought flowers for the house.','Ha comprado flores por Ana.','Uf, ¿qué le has hecho a Ana?'],['His bus’s last stop is İzmir.','Sale para Esmirna.','Tráeme un boyoz.'],['His bus goes through İzmir, but he stays on.','Pasa por Esmirna.','¿Y no se baja ni a comer un boyoz?']],mt:'porpara'},
+{id:'dani',z:'Piscis',zd:'vive en las nubes',n:'Dani',p:'Bebek',look:['#F0C8A8','#B5612C','curly','#2F8F83','phones'],
  q:'Dani nunca duerme en casa los martes.',
  role:'Eres Dani, 21 años, medio dormido. Dices «¿eh?» y «depende». Tienes miedo de que tu madre se entere.',
  t:[['DJ · hasta · las seis','Los martes está de DJ hasta las seis de la mañana.','«Los miércoles no madrugo, no.»'],
     ['su madre · pensar · la biblioteca','Su madre piensa que está en la biblioteca.','«¿Mi madre? ¿Has hablado con mi madre?»'],
-    ['famoso · el barrio de al lado','Se ha hecho famoso en el barrio de al lado.','«Allí me piden fotos. Aquí, silencio.»']],
+    ['famoso · Arnavutköy','Se ha hecho famoso en Arnavutköy.','«Allí me piden fotos. En Bebek, silencio.»']],
  e:[['Es de DJ','Está de DJ','ser'],['a las seis en la mañana','hasta las seis de la mañana','prep'],['Se ha puesto famoso','Se ha hecho famoso','cambio'],['En los martes','Los martes','prep']],
  w:'quedar · quedarse · Bea',m:[['He’s meeting Bea at nine.','Ha quedado con Bea a las nueve.','¿Y qué se va a poner?'],['He borrowed Bea’s umbrella and never gave it back.','Se ha quedado con el paraguas de Bea.','¡Qué cara! Con lo que llueve.'],['He and Bea agreed to talk tomorrow.','Ha quedado con Bea en hablar mañana.','Eso es que hoy han discutido.'],['He had a plan, but he didn’t go out.','Se ha quedado en casa.','Entonces es él el de la música.']],mt:'verbos'},
-{id:'rocio',z:'Cáncer',zd:'todo le llega al corazón',n:'Rocío',p:'2.º A',look:['#C98B62','#1E1718','long','#E2574C','hoops'],
+{id:'rocio',z:'Cáncer',zd:'todo le llega al corazón',n:'Rocío',p:'Arnavutköy',look:['#C98B62','#1E1718','long','#E2574C','hoops'],
  q:'Rocío ha roto con su novio. ¿Otra vez?',
  role:'Eres Rocío, 30 años. Dices que estás «perfectamente» y suspiras. Si te preguntan por la comida, te pones nerviosa.',
  t:[['discutir · una lasaña','Discutieron por una lasaña.','«Hay cosas que no se congelan.»'],
@@ -114,7 +121,7 @@ const V=[
     ['amigos · quedar · soñar','Han quedado en ser amigos, pero ella sueña con él.','«Yo duermo fenomenal. Bueno, menos ayer.»']],
  e:[['Discutieron para una lasaña','Discutieron por una lasaña','porpara'],['Se ha vuelto en un fanático','Se ha convertido en un fanático','cambio'],['sueña de él','sueña con él','verbos'],['Han quedado ser amigos','Han quedado en ser amigos','verbos']],
  w:'¿cómo ha cambiado?',m:[['She saw her ex. Her face changed colour.','Se puso roja.','¿Y él la vio?'],['Since the promotion, she gives everyone orders.','Se ha vuelto muy mandona.','A mí ya me ha dicho dónde aparcar.'],['She decided: no more meat.','Se ha hecho vegetariana.','Adiós a la lasaña, entonces.'],['She saw the new rent. Not one word.','Se quedó sin palabras.','Como todos en este barrio.']],mt:'cambio'},
-{id:'julian',z:'Virgo',zd:'educado y muy ordenado',n:'Don Julián',p:'2.º B',look:['#F1CDB2','#E6E8EE','bald','#5B6B4A','bow'],
+{id:'julian',z:'Virgo',zd:'educado y muy ordenado',n:'Don Julián',p:'Yeniköy',look:['#F1CDB2','#E6E8EE','bald','#5B6B4A','bow'],
  q:'Don Julián compra flores todos los viernes. ¿Para quién?',
  role:'Eres don Julián, 74 años, muy educado. Hablas de usted. Cuando oyes «Carmen», pierdes el hilo de la frase.',
  t:[['Carmen · atreverse · dar','Son para Carmen, la portera, pero no se atreve a dárselas.','«Se me mueren todas en el salón, señorita.»'],
@@ -122,7 +129,7 @@ const V=[
     ['rojo · cuando','Se pone rojo cuando la ve.','«Es la calefacción, que está muy alta.»']],
  e:[['Son por Carmen','Son para Carmen','porpara'],['no se atreve dar','no se atreve a dar','verbos'],['enamorado con ella','enamorado de ella','verbos'],['Se hace rojo','Se pone rojo','cambio'],['para diez años','desde hace diez años','prep']],
  w:'las ocho',m:[['He arrives at 8:00 exactly.','Llega a las ocho.','Pongo la mesa a menos cinco.'],['He arrives at 7:50, 8:10… who knows.','Llega hacia las ocho.','O sea, que cenamos a las nueve.'],['Not before 8. Impossible.','No llega hasta las ocho.','Entonces me da tiempo a ducharme.'],['He sat down at 8 and is still waiting.','Está esperando desde las ocho.','¡Pobre hombre, que alguien le abra!']],mt:'prep'},
-{id:'nuria',z:'Aries',zd:'empieza todo, no termina nada',n:'Nuria',p:'2.º C',look:['#E9B995','#D9A441','bob','#6C5BA8','paint'],
+{id:'nuria',z:'Aries',zd:'empieza todo, no termina nada',n:'Nuria',p:'Etiler',look:['#E9B995','#D9A441','bob','#6C5BA8','paint'],
  q:'Nuria ha pintado el piso tres veces este año.',
  role:'Eres Nuria, 38 años, llena de energía. Pides opinión sobre colores todo el tiempo y no escuchas la respuesta.',
  t:[['arrepentirse · el color','Siempre se arrepiente del color.','«Este verde… ¿no es muy verde?»'],
@@ -130,15 +137,15 @@ const V=[
     ['sin muebles · vender · la pintura','Se ha quedado sin muebles: los ha vendido para comprar pintura.','«Siéntate. Bueno, no hay dónde.»']],
  e:[['se arrepiente el color','se arrepiente del color','verbos'],['por no pensar','para no pensar','porpara'],['pensar sobre el trabajo','pensar en el trabajo','verbos'],['Se ha vuelto sin muebles','Se ha quedado sin muebles','cambio']],
  w:'acabar · pensar · su ex',m:[['She got home one minute ago.','Acaba de llegar.','Ya decía yo que olía a pintura.'],['She tried to cook. In the end: pizza.','Acabó por pedir una pizza.','Pues que me guarde un trozo.'],['Her ex is on her mind all day.','Piensa en su ex.','¡No! Con lo bien que estaba.'],['Her opinion of him? Terrible.','Piensa fatal de su ex.','En eso estamos todos de acuerdo.']],mt:'verbos'},
-{id:'erasmus',z:'Géminis',zd:'son dos, claro',n:'Luca y Mei',p:'1.º A',look:['#F3D3B4','#15151B','fringe','#E8A13A','star'],
- q:'Huele muy raro en el 1.º A.',
+{id:'erasmus',z:'Géminis',zd:'son dos, claro',n:'Luca y Mei',p:'Sarıyer',look:['#F3D3B4','#15151B','fringe','#E8A13A','star'],
+ q:'Huele muy raro en casa de Luca y Mei.',
  role:'Eres Luca (o Mei), estudiante Erasmus. Dices que «todo está bajo control». No dejas entrar a nadie en el baño.',
  t:[['oler · queso · doce kilos','Huele a queso: tienen doce kilos.','«¿Oler? Yo no huelo nada. ¿Tienes pan?»'],
     ['el queso · la fiesta · la azotea','El queso es para la fiesta, que es en la azotea.','«El sábado no hagas planes.»'],
     ['la bañera · una nevera','Han convertido la bañera en una nevera.','«Nos duchamos en el gimnasio.»']],
  e:[['Huele como queso','Huele a queso','verbos'],['La fiesta está en la azotea','La fiesta es en la azotea','ser'],['por la fiesta','para la fiesta','porpara'],['convertido la bañera a una nevera','convertido la bañera en una nevera','cambio']],
  w:'la azotea · bueno',m:[['Party location: the roof.','La fiesta es en la azotea.','¿Y si llueve?'],['Where’s the speaker? On the roof.','El altavoz está en la azotea.','Pues que alguien lo baje.'],['This guacamole, tonight: wow.','El guacamole está buenísimo.','¿Queda algo?'],['Avocado: healthy food, says every magazine.','El aguacate es muy bueno.','Bueno y carísimo.']],mt:'ser'},
-{id:'carmen',z:'Capricornio',zd:'trabaja y vigila',n:'Carmen, la portera',p:'1.º B',look:['#DDAA84','#6B2F2A','perm','#3E7CB1','keys'],
+{id:'carmen',z:'Capricornio',zd:'trabaja y vigila',n:'Carmen, la portera',p:'Yeniköy',look:['#DDAA84','#6B2F2A','perm','#3E7CB1','keys'],
  q:'Carmen dice que se jubila. ¿Seguro?',
  role:'Eres Carmen, la portera. Lo sabes todo y lo cuentas «sin querer». Apuntas cosas en una libreta mientras ella habla.',
  t:[['negarse · jubilarse','Se niega a jubilarse.','«¿Y quién va a vigilar esto? ¿Tú?»'],
@@ -162,7 +169,7 @@ const C=[
 const DAYS=[0,2,7],DAY=864e5,KEY='patio-irmak-v1';
 const fresh=()=>({g:[],f:[],p:[],done:{},scene:null,twist:'',own:null});
 let S=load();
-function load(){try{return Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)))}catch(_){return fresh()}}
+function load(){try{const s=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)));if(s.own)s.own.p='Etiler';return s}catch(_){return fresh()}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){toast('Este navegador no guarda datos')}render()}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -190,7 +197,7 @@ function garment(g,x,y,isNew,tilt){
 const pot=(f,x,y,n)=>`<g transform="translate(${x} ${y})"><g class="pot${n?' new':''}" data-f="${esc(f.id)}" tabindex="0" role="button" aria-label="${esc('Frase bonita: '+f.s)}" style="cursor:pointer"><path d="M10 -14Q4 -26 12 -34M14 -14Q16 -28 24 -32M12 -14V-40" stroke="#3E9A63" stroke-width="3" fill="none"/><g fill="#E5384F"><circle cx="12" cy="-42" r="7"/><circle cx="25" cy="-33" r="6"/><circle cx="3" cy="-33" r="6"/></g><path d="M0 -16H25L21 4H4Z" fill="#C9653C"/></g></g>`;
 const seen=new Set([...S.g,...S.f].map(o=>o.id));
 function facade(home=mode()==='casa'){
-  const tall=innerWidth<innerHeight*.95,cols=tall?2:3,cells=[...V,S.own||{id:'libre',n:'Se alquila',p:'1.º C'}],rows=Math.ceil(cells.length/cols),W=tall?860:1600,rh=282,H=rows*rh+132;
+  const tall=innerWidth<innerHeight*.95,cols=tall?2:3,cells=[...V,S.own||{id:'libre',n:'Se alquila',p:'Etiler'}],rows=Math.ceil(cells.length/cols),W=tall?860:1600,rh=282,H=rows*rh+132;
   document.body.classList.toggle('tall',tall);
   let o=`<rect width="${W}" height="${H}" fill="var(--wall)"/>`;
   for(let i=0;i<rows;i++)o+=`<rect y="${i*rh+rh-6}" width="${W}" height="6" fill="var(--wall2)"/>`;
@@ -205,6 +212,7 @@ function facade(home=mode()==='casa'){
     o+=`<path d="M${x} ${y}V${y+142}h-0" stroke="none"/><rect x="${x-44}" y="${y-7}" width="34" height="156" fill="#4A7B6A"/><rect x="${x+246}" y="${y-7}" width="34" height="156" fill="#4A7B6A"/>`;
     for(let k=0;k<11;k++)o+=`<path d="M${x-40} ${y+4+k*13}h26M${x+250} ${y+4+k*13}h26" stroke="#37614F" stroke-width="3"/>`;
     o+=`<rect x="${x-14}" y="${y+149}" width="264" height="9" fill="var(--trim)"/><rect x="${x-2}" y="${y-2}" width="${v.n.length*10+22}" height="25" fill="#17213A"/><text x="${x+8}" y="${y+16}">${esc(v.n)}</text></g>`;
+    const pw=v.p.length*9+24;o+=`<g pointer-events="none"><rect x="${x+118-pw/2}" y="${y+138}" width="${pw}" height="25" rx="4" fill="#B3202E" stroke="#fff" stroke-width="2"/><text x="${x+118}" y="${y+156}" text-anchor="middle" style="font:700 16px var(--b);fill:#fff">${esc(v.p)}</text></g>`;
     flowers.filter((_,k)=>k%cells.length===i).forEach((f,k)=>{o+=pot(f,x+(k%2?205-k*17:6+k*17),y+145,!seen.has(f.id))})});
   const per=Math.floor((W-80)/88),gs=active().slice(0,rows*per);
   for(let r=0;r<rows;r++){const y=r*rh+190;o+=`<path d="M0 ${y-4}Q${W/2} ${y+12} ${W} ${y-4}" stroke="#E9EEF7" stroke-width="2" fill="none"/>`}
@@ -225,46 +233,67 @@ function cup(c){
 const ago=d=>{const n=Math.round((today()-new Date(d).setHours(0,0,0,0))/DAY);return n<1?'Hoy':n===1?'Ayer':'Hace '+n+' días'};
 const newCup=who=>{const a=C.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return{k:'fal',id:uid(),seed:1+Math.floor(Math.random()*1e6),sy:a.slice(0,3),up:[],who}};
 
+/* ---------- instructions ---------- */
+const SEEN='patio-irmak-guia',wasSeen=k=>{try{return !!localStorage.getItem(SEEN+k)}catch(_){return false}},setSeen=k=>{try{localStorage.setItem(SEEN+k,'1')}catch(_){}};
+let intro=!wasSeen('-patio'),help=!wasSeen('-profe');
+const ICO={ropa:`<svg viewBox="0 -8 68 90" aria-hidden="true"><path d="${SHAPE.ser}" fill="#F3F5F9"/><path d="M24 34q8-9 17-2q9 1 5 10q2 9-9 8q-9 5-13-3q-8-5 0-13Z" fill="#6B4A2B" opacity=".75"/></svg>`,
+ flor:'<svg viewBox="-8 -52 44 58" aria-hidden="true"><path d="M10 -14Q4 -26 12 -34M14 -14Q16 -28 24 -32M12 -14V-40" stroke="#3E9A63" stroke-width="3" fill="none"/><g fill="#E5384F"><circle cx="12" cy="-42" r="7"/><circle cx="25" cy="-33" r="6"/><circle cx="3" cy="-33" r="6"/></g><path d="M0 -16H25L21 4H4Z" fill="#C9653C"/></svg>',
+ taza:'<svg viewBox="-56 -4 112 70" aria-hidden="true"><ellipse cy="52" rx="54" ry="11" fill="#fff" stroke="#2F5FA8" stroke-width="3"/><path d="M-32 14H32Q31 46 12 50H-12Q-31 46 -32 14Z" fill="#fff"/><path d="M-31 23H31" stroke="#D2374A" stroke-width="4"/><ellipse cy="14" rx="32" ry="7" fill="#3A2115" stroke="#D9B45A" stroke-width="3"/><path d="M32 20q18 0 14 13q-4 8-18 7" fill="none" stroke="#fff" stroke-width="6"/></svg>'};
+const introHTML=()=>`<div class="over one"><div class="sc intro"><p class="who">Cómo se juega</p><h2>Descubre los secretos de tus vecinos</h2><p class="do"><b>Objetivo:</b> encender todas las ventanas y no dejar ropa sucia. Lo consigues hablando: con ser y estar, por y para, las preposiciones y los verbos de cambio.</p>
+ <ol class="how"><li><span>Elige una ventana. Cada vecino tiene un misterio y tres secretos. Andrés hace de vecino.</span></li><li><span>Hazle preguntas. Cuando descubras un secreto, dilo en una frase con las palabras de la persiana.</span></li><li><span>Si la frase es correcta, Andrés sube la persiana. Con las tres arriba, la ventana se enciende.</span></li></ol>
+ <div class="leg"><div>${ICO.ropa}<span><b>Ropa sucia</b>Una frase tuya con un error. Para lavarla, dila bien.</span></div><div>${ICO.flor}<span><b>Geranio</b>Una frase tuya muy buena.</span></div><div>${ICO.taza}<span><b>El café</b>Lee el futuro en la taza.</span></div></div>
+ <button class="pb" id="go" type="button">Entrar en el patio</button></div></div>`;
+const homeIntro=()=>`<div class="over one"><div class="sc intro"><p class="who">Tu patio en casa</p><h2>Lava tu ropa antes de la próxima clase</h2><p class="do"><b>Objetivo:</b> corregir tus propias frases. Cada prenda sucia es una frase que dijiste con un error.</p>
+ <ol class="how"><li><span>Toca una prenda y busca el error.</span></li><li><span>Escribe la frase bien y añade otra nueva sobre tu vida.</span></li><li><span>Pulsa «Mandar a Andrés». Él te dice si está limpia.</span></li></ol>
+ <button class="pb" id="go" type="button">Entrar en el patio</button></div></div>`;
+const helpHTML=()=>`<div class="help"><p><b>Objetivo:</b> que Irmak hable y corrija sus errores de siempre. Nada se corrige solo: decides tú.</p><ol><li>En Zoom, comparte solo la ventana del patio. Esta es para ti.</li><li>Pulsa <b>Cotilleo</b> en un vecino. Lee tu papel y contesta como ese vecino.</li><li>Cuando ella diga un secreto bien, pulsa <b>Lo ha dicho</b>.</li><li>¿Un error? Escríbelo abajo y pulsa <b>Colgar</b>. ¿Una frase muy buena? Pulsa <b>Geranio</b>.</li><li>Empieza la clase siguiente en <b>Tendedero</b>: ella lava los errores que tocan ese día.</li></ol><button class="k p" data-a="help">Entendido</button></div>`;
+
 /* ---------- stage ---------- */
 let homeSel=null,homeData=null,homeText={};
-function sceneHTML(){
+const NAV='<div class="nav"><button type="button" data-n="back">← Volver al patio</button><button type="button" data-n="profe">Abrir ventana del profe</button></div>';
+function sceneHTML(){const h=sceneBody();return h?h.replace('class="over','class="has over')+NAV:''}
+function sceneBody(){
   const c=S.scene;if(!c)return'';
   if(c.k==='wash'){const g=S.g.find(q=>q.id===c.id);if(!g)return'';return `<div class="over one"><div class="sc"><p class="who">${c.ok?'¡Limpia!':'Trapos sucios'} · ${esc(TOPICS[tkey(g.t)][0])}</p><p class="dirty">${c.ok&&g.x?'«'+esc(g.x)+'»':'«'+esc(g.s)+'»'}</p>${c.ok?'':'<ol class="steps"><li>¿Qué está mal? Dilo bien.</li><li>¿Por qué?</li><li>Ahora, una frase nueva y verdadera sobre tu vida.</li></ol>'}</div></div>`}
   if(c.k==='pred'){const p=S.p.find(q=>q.id===c.id);return p?`<div class="over one"><div class="sc"><p class="who">${ago(p.d)}, la taza dijo:</p><p class="dirty">«${esc(p.s)}»</p><p class="do">¿Se ha cumplido? Cuéntalo todo.</p></div></div>`:''}
-  if(c.k==='fal'){const ella=c.who==='ella';return `<div class="over">${cup(c)}<div class="sc"><p class="who">El café de las cinco</p><h2>${ella?'Irmak lee la taza de Andrés':'Andrés lee la taza de Irmak'}</h2><p class="do">${c.up.length?'Una predicción por símbolo. Usa las palabras marcadas.':'Pide un deseo en silencio. Neyse halin, çıksın falın.'}</p>${c.up.map(i=>C[c.sy[i]]).map(q=>`<div class="sy"><span>${q[0]}</span><small>${q[1]} · ${q[2]}</small><em>${q[3]}</em></div>`).join('')}</div></div>`}
+  if(c.k==='fal'){const ella=c.who==='ella';return `<div class="over">${cup(c)}<div class="sc"><p class="who">El café de las cinco</p><h2>${ella?'Irmak lee la taza de Andrés':'Andrés lee la taza de Irmak'}</h2><p class="do">${c.up.length?'Una predicción por símbolo. Usa las palabras marcadas.':'Neyse halin, çıksın falın.'}</p>${c.up.length?'':`<ol class="todo"><li><b>Pide un deseo</b> en silencio.</li><li><b>Espera los símbolos.</b> Andrés los hace aparecer uno a uno.</li><li><b>${ella?'Di una predicción':'Escucha la predicción y pregunta detalles'}</b>${ella?' con cada símbolo y sus palabras.':'. ¿Te la crees?'}</li></ol>`}${c.up.map(i=>C[c.sy[i]]).map(q=>`<div class="sy"><span>${q[0]}</span><small>${q[1]} · ${q[2]}</small><em>${q[3]}</em></div>`).join('')}</div></div>`}
   if(c.k==='flor'){const f=S.f.find(q=>q.id===c.id);return f?`<div class="over one"><div class="sc"><p class="who">Una frase para guardar</p><p class="dirty">«${esc(f.s)}»</p></div></div>`:''}
   const v=byId(c.id);if(!v)return'';
   let r=`<p class="who">${esc(v.n)} · ${esc(v.p)}${v.z?' · '+v.z:''}</p>`;
-  if(c.k==='secret')r+=`<h2>${esc(v.q)}</h2><p class="do">Habla con tu vecino. Cuando sepas algo, dilo con estas palabras.</p><div class="bl">${v.t.map((t,i)=>`<div class="blind${c.up.includes(i)?' up':''}"><div>${c.up.includes(i)?esc(t[1]):''}</div><div class="sh">${t[0].split('·').map(w=>`<span>${esc(w.trim())}</span>`).join('')}</div></div>`).join('')}</div>`;
-  else r+=`<h2>${esc(v.w)}</h2><p class="do">Elige una en secreto. Dila en español, con una sola frase. Andrés solo entiende lo que dices.</p><div class="opts">${v.m.map((m,i)=>`<div class="opt${c.pick===i?' on':c.pick!=null?' dim':''}"><b>${'ABCD'[i]}</b>${esc(m[0])}</div>`).join('')}</div>${c.pick!=null?`<p class="say">«${esc(v.m[c.pick][2])}»</p>`:''}`;
+  if(c.k==='secret')r+=`<h2>${esc(v.q)}</h2><ol class="todo"><li><b>Pregunta a Andrés.</b> Ahora él es ${esc(v.n)}. Por ejemplo: «¿Qué ha pasado?», «¿Desde cuándo?», «¿Por qué?».</li><li><b>Busca tres secretos.</b> Las palabras de cada persiana son las pistas.</li><li><b>Di el secreto en una frase completa.</b> Si está bien, Andrés sube la persiana.</li></ol><div class="bl">${v.t.map((t,i)=>`<div class="blind${c.up.includes(i)?' up':''}"><div>${c.up.includes(i)?esc(t[1]):''}</div><div class="sh">${t[0].split('·').map(w=>`<span>${esc(w.trim())}</span>`).join('')}</div></div>`).join('')}</div>`;
+  else r+=`<h2>${esc(v.w)}</h2><ol class="todo"><li><b>Elige una situación</b> y no digas cuál.</li><li><b>Dila en español</b> con una sola frase.</li><li><b>Andrés elige</b> la que ha entendido. ¿Es la tuya?</li></ol><div class="opts">${v.m.map((m,i)=>`<div class="opt${c.pick===i?' on':c.pick!=null?' dim':''}"><b>${'ABCD'[i]}</b>${esc(m[0])}</div>`).join('')}</div>${c.pick!=null?`<p class="say">«${esc(v.m[c.pick][2])}»</p>`:''}`;
   return `<div class="over">${bigWin(v)}<div class="sc">${r}</div></div>`}
 let last='';
 function stage(){
   const d=due().length,sig=JSON.stringify([S.g,S.f,S.p.length,S.done,S.own,innerWidth<innerHeight*.95]);
   let st=document.getElementById('stage');
-  if(!st){app.innerHTML='<div id="stage"><div class="bar"><h1>El patio</h1><p id="cnt"></p><span class="sp"></span><button id="full" type="button">Pantalla completa</button><button id="open" type="button">Profe</button></div><div id="fac"></div><div id="ov"></div><div id="tw"></div></div>';
-    document.getElementById('open').onclick=()=>{const w=open(location.pathname+'#profe','patio-profe','width=560,height=860');if(!w)toast('Permite las ventanas emergentes')};
+  if(!st){app.innerHTML='<div id="stage"><div class="bar"><h1>El patio</h1><p id="cnt"></p><span class="sp"></span><button id="how" type="button">Cómo se juega</button><button id="full" type="button">Pantalla completa</button><button id="open" type="button">Profe</button></div><div id="fac"></div><div id="ov"></div><div id="tw"></div></div>';
+    const prof=()=>{const w=open(location.pathname+'#profe','patio-profe','width=560,height=860');if(!w)toast('Permite las ventanas emergentes')};document.getElementById('open').onclick=prof;
+    document.getElementById('ov').onclick=e=>{const n=e.target.closest('[data-n]');if(n)n.dataset.n==='back'?go(null):prof();else if(e.target.closest('.blind:not(.up)'))toast('Andrés sube la persiana desde su ventana de profe')};
+    document.getElementById('how').onclick=()=>{S.twist='';intro=true;S.scene?go(null):stage()};
     document.getElementById('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
     document.getElementById('fac').addEventListener('click',pick);document.getElementById('fac').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}})}
-  document.getElementById('cnt').textContent=`Calle de Lagasca, Madrid · ${d?d+(d===1?' prenda sucia':' prendas sucias'):'todo limpio'} · ${S.f.length} ${S.f.length===1?'geranio':'geranios'}`;
+  document.getElementById('cnt').textContent=`Estambul, junto al Bósforo · ${d?d+(d===1?' prenda sucia':' prendas sucias'):'todo limpio'} · ${S.f.length} ${S.f.length===1?'geranio':'geranios'}`;
   if(sig!==last){last=sig;document.getElementById('fac').innerHTML=facade()}
-  const ov=document.getElementById('ov'),h=sceneHTML(),key=S.scene&&S.scene.k+S.scene.id;
+  const ov=document.getElementById('ov'),guide=intro&&!S.scene,h=guide?introHTML():sceneHTML(),key=guide?'intro':S.scene&&S.scene.k+S.scene.id;
   // keep the node when only a blind moves, so the animation plays
   if(ov.dataset.k===key&&S.scene?.k==='fal'){ov.querySelectorAll('.sym').forEach((q,i)=>q.classList.toggle('on',S.scene.up.includes(i)));const d=document.createElement('div');d.innerHTML=h;ov.querySelector('.sc').replaceWith(d.querySelector('.sc'))}
   else if(ov.dataset.k===key&&S.scene?.k==='secret'){const v=byId(S.scene.id);ov.querySelectorAll('.blind').forEach((b,i)=>{const up=S.scene.up.includes(i);b.firstElementChild.textContent=up?v.t[i][1]:'';b.classList.toggle('up',up)})}
-  else ov.innerHTML=h;ov.dataset.k=key||'';
+  else if(!guide||ov.dataset.k!=='intro')ov.innerHTML=h;ov.dataset.k=key||'';
+  if(guide)document.getElementById('go').onclick=closeIntro;
   const tw=document.getElementById('tw');if(tw.dataset.t!==S.twist){tw.dataset.t=S.twist;tw.innerHTML=S.twist?`<div class="twist">${esc(S.twist)}</div>`:''}
 }
+function closeIntro(){intro=false;setSeen('-patio');stage()}
 function pick(e){const t=e.target.closest('[data-g],[data-f],[data-v],[data-c]');if(!t)return;if(t.dataset.c){go(newCup('ella'));return}
   if(t.dataset.g)go({k:'wash',id:t.dataset.g});else if(t.dataset.f)go({k:'flor',id:t.dataset.f});
   else if(t.dataset.v==='libre')toast('Este piso lo alquila el profe');else go({k:'secret',id:t.dataset.v,up:[]})}
-function go(sc){S.scene=sc;S.twist='';save()}
+function go(sc){if(sc)intro=false;S.scene=sc;S.twist='';save()}
 
 /* ---------- teacher ---------- */
 let tab='vec',topic='ser',draft={s:'',x:''};
 function profe(){
   const c=S.scene,v=c&&(c.k==='secret'||c.k==='pair')&&byId(c.id),ae=document.activeElement,fid=ae&&ae.id,pos=fid&&ae.selectionStart;
-  let h=`<div class="ph"><h1>Tu ventana secreta</h1>${c||S.twist?'<button class="k" data-a="close">Volver al patio</button>':''}<button class="k p" data-a="stage">Abrir el patio</button></div>`;
+  let h=`<div class="ph"><h1>Tu ventana secreta</h1>${c||S.twist?'<button class="k" data-a="close">Volver al patio</button>':''}<button class="k" data-a="help" aria-expanded="${help}">Cómo se usa</button><button class="k p" data-a="stage">Abrir el patio</button></div>${help?helpHTML():''}`;
   if(c&&c.k==='pred'){const p=S.p.find(q=>q.id===c.id);if(p)h+=`<h2>«${esc(p.s)}»</h2><p class="note">Pregúntale qué ha pasado de verdad y tira del hilo.</p><div class="rowb"><button class="k g" data-a="fate" data-i="si">Se ha cumplido</button><button class="k" data-a="fate" data-i="aun">Todavía no</button><button class="k r" data-a="fate" data-i="no">Qué va</button></div>`}
   else if(c&&c.k==='fal'){const ella=c.who==='ella';h+=`<h2>${ella?'Ella lee tu taza':'Tú lees su taza'}</h2><div class="role"><p>${ella?'<b>Ella es la experta.</b> Pide un deseo en voz alta y desconfía: «¿Seguro? ¿Dónde ves eso?». Así tiene que explicar.':'<b>Eres el adivino.</b> Di la predicción, despacio. Ella pregunta detalles y decide si te cree.'}</p></div><div class="chips"><button class="${ella?'on':''}" data-a="who" data-i="ella">Lee Irmak</button><button class="${ella?'':'on'}" data-a="who" data-i="yo">Leo yo</button><button data-a="fal">Otra taza</button></div>`+
     c.sy.map((k,i)=>`<div class="tr${c.up.includes(i)?' ok':''}"><div><b>${C[k][0]} → ${C[k][3]}</b><small>${ella?'Por ejemplo':'Di'}: «${esc(C[k][4])}»</small></div><button class="k ${c.up.includes(i)?'':'g'}" data-a="sym" data-i="${i}">${c.up.includes(i)?'Esconder':'Aparece'}</button></div>`).join('')+'<p class="note">Escribe abajo la mejor predicción y pulsa Destino. Otro día le preguntas si se ha cumplido.</p>'}
@@ -295,7 +324,7 @@ function profe(){
   if(fid){const n=document.getElementById(fid);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}}
 }
 const hang=(s,x,t)=>{S.g.push({id:uid(),s,x,t,lv:0,due:0,d:Date.now()});toast('Colgado en el tendedero')};
-const A={stage(){const w=open(location.pathname,'patio-escena');if(!w)toast('Permite las ventanas emergentes')},close(){go(null)},tab(i){tab=i;render()},topic(i){topic=i;render()},
+const A={help(){help=!help;setSeen('-profe');render()},stage(){const w=open(location.pathname,'patio-escena');if(!w)toast('Permite las ventanas emergentes')},close(){go(null)},tab(i){tab=i;render()},topic(i){topic=i;render()},
  secret(i){go({k:'secret',id:i,up:[]});scrollTo(0,0)},pair(i){topic=byId(i).mt;go({k:'pair',id:i,pick:null});scrollTo(0,0)},
  up(i){i=+i;const u=S.scene.up;S.scene.up=u.includes(i)?u.filter(q=>q!==i):[...u,i];if(S.scene.up.length===3){S.done[S.scene.id]=1;toast('¡Misterio resuelto! Su ventana se enciende.')}save()},
  pick(i){S.scene.pick=+i;save()},repick(){S.scene.pick=null;save()},
@@ -325,8 +354,9 @@ function home(){
   if(homeData===null){try{const b=location.hash.slice(6).replace(/-/g,'+').replace(/_/g,'/'),d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))));
       homeData=1;S=fresh();S.g=d.g.map(([s,t,lv],i)=>({id:'g'+i,s:String(s),t:tkey(t),lv:Math.min(2,Math.max(0,+lv||0)),due:0}));S.f=d.f.map((s,i)=>({id:'f'+i,s:String(s)}));S.p=(d.p||[]).map(s=>({s:String(s)}));(d.w||[]).forEach(k=>S.done[k]=1);[...S.g,...S.f].forEach(o=>seen.add(o.id))}
     catch(_){app.innerHTML='<div class="bar"><h1>El enlace está incompleto</h1><p>Pídele a Andrés que te lo mande otra vez.</p></div>';return}}
-  app.innerHTML=`<div id="stage"><div class="bar"><h1>Tu patio</h1><p>Toca una prenda sucia para lavarla.</p></div><div id="fac">${facade()}</div><div id="ov"></div></div>`;
+  app.innerHTML=`<div id="stage"><div class="bar"><h1>Tu patio</h1><p>Toca una prenda sucia para lavarla.</p><span class="sp"></span><button id="how" type="button">Cómo se juega</button></div><div id="fac">${facade()}</div><div id="ov"></div></div>`;
   const ov=document.getElementById('ov');
+  const guide=()=>{ov.innerHTML=homeIntro();document.getElementById('go').onclick=()=>{ov.innerHTML=''}};guide();document.getElementById('how').onclick=guide;
   const show=id=>{const g=S.g.find(q=>q.id===id),f=S.f.find(q=>q.id===id);if(!g&&!f)return;
     ov.innerHTML=`<div class="over one"><div class="sc"><p class="who">${g?'Dijiste…':'Tu frase'}</p><p class="dirty">«${esc((g||f).s)}»</p>${g?`<ol class="steps"><li>Busca el error.</li><li>Escribe la frase bien.</li><li>Añade una frase nueva y verdadera sobre tu vida.</li></ol><textarea id="ht" lang="es" aria-label="Tus frases" placeholder="Escribe aquí…"></textarea>`:''}<div class="rowb">${g?'<button class="pb" id="hs">Mandar a Andrés</button>':''}<button class="pb q" id="hc">Volver al patio</button></div></div></div>`;
     document.getElementById('hc').onclick=()=>{ov.innerHTML=''};
@@ -341,9 +371,9 @@ function render(){const m=mode();m==='profe'?profe():m==='casa'?home():stage();d
 document.addEventListener('click',e=>{if(mode()!=='profe')return;const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(!['del','delf','delp'].includes(a))armed=null;A[a](b.dataset.i)});
 document.addEventListener('input',e=>{if(e.target.id==='ds')draft.s=e.target.value;if(e.target.id==='dx')draft.x=e.target.value});
 document.addEventListener('submit',e=>{if(e.target.id!=='own')return;e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
-  S.own={id:'propio',n:d.n,p:'1.º C',q:d.q,role:'Este papel es tuyo.',look:['#E3B08A','#3B2A22','short','#C2487A','hoops'],t:[0,1,2].map(i=>[d['k'+i],d['t'+i],'']),e:[]};delete S.done.propio;save();toast('Ya tiene vecino')});
+  S.own={id:'propio',n:d.n,p:'Etiler',q:d.q,role:'Este papel es tuyo.',look:['#E3B08A','#3B2A22','short','#C2487A','hoops'],t:[0,1,2].map(i=>[d['k'+i],d['t'+i],'']),e:[]};delete S.done.propio;save();toast('Ya tiene vecino')});
 document.addEventListener('keydown',e=>{if(mode()==='profe'&&e.key==='Enter'){if(e.target.id==='giro'){const t=e.target.value.trim();e.target.value='';S.twist=t;save()}if(e.target.id==='ds'||e.target.id==='dx')A.hang()}
-  if(e.key==='Escape'){if(mode()==='casa')document.getElementById('ov').innerHTML='';else if(S.scene)go(null)}});
+  if(e.key==='Escape'){if(mode()==='casa')document.getElementById('ov').innerHTML='';else if(S.scene)go(null);else if(mode()==='stage'&&intro)closeIntro()}});
 addEventListener('storage',e=>{if(e.key===KEY&&mode()!=='casa'){S=load();render()}});
 addEventListener('hashchange',()=>location.reload());
 let rz;addEventListener('resize',()=>{if(mode()!=='stage')return;clearTimeout(rz);rz=setTimeout(render,200)});
